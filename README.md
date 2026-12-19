@@ -29,6 +29,20 @@ Appen bruker stemmen som ligger på enheten.
 
 Finner appen ingen norsk stemme, vises en advarsel.
 
+## For voksne
+
+**Åpne voksenmodus:** hold fingeren på det lille tannhjulet nederst til høyre i 3 sekunder (ringen fylles), og trykk så 3 – 1 – 4 i riktig rekkefølge. Barnet kommer ikke inn ved et uhell. Trykk **Ferdig** for å gå ut igjen.
+
+**Rediger et ord:** trykk på et bilde. Du kan endre ordet, ordklasse (fargen), lydord, merke det som favoritt (★), bytte bilde, ta bilde med kameraet, eller spille inn din egen stemme (inntil 5 sekunder). Tomme plasser (+) kan få et nytt ord eller en ny mappe. **Skjul** beholder plassen som et tomt hull, og **Tøm rute** fjerner ordet. **Flytt** bytter plass på to ruter, så bruk den sjelden: barnet lærer seg hvor ordene står.
+
+**Bildesøk:** søket i symbolene virker uten nett. Et eget søk i ARASAAC (krever nett, kun ikke-kommersiell bruk) finnes også. Det er det eneste nettkallet i appen, og det skjer bare i voksenmodus.
+
+**Først–så:** ⏵-knappen åpner en skjerm med to store plasser. Velg bilder, og trykk «Ferdig, gi til barnet».
+
+**Flytt oppsettet til en annen enhet:** Innstillinger → Eksporter lager en fil (`snakkebrett-<dato>.json`). På den andre enheten: Innstillinger → Importer. Eksporter etter endringer, for nettleseren kan slette lokale data (særlig på iOS).
+
+**Tips:** bestem oppsettet sammen med barnehagen og logopeden, og endre det sjelden.
+
 ## Tips
 
 Bruk **Guidet tilgang** (iPad: Innstillinger → Tilgjengelighet → Guidet tilgang) eller skjermfesting på Android, så barnet ikke havner ut av appen.
@@ -41,6 +55,7 @@ Ingen byggesteg og ingen npm: vanlig HTML, CSS og ES-moduler.
 python3 -m http.server 8765        # åpne http://localhost:8765/
 python3 -I tools/build_symbols.py  # henter Mulberry-symboler og lager data/standard.json
 python3 -I tools/check.py          # validerer data/standard.json
+# eksport/import-test: åpne http://localhost:8765/tools/test_export.html (tittelen blir «ALLE BESTÅTT»)
 ```
 
 Testparametere: `?board=dyr&fase=fase1-2`.
