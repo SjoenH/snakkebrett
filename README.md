@@ -1,6 +1,17 @@
 # Snakkebrett
 
-Et norsk kommunikasjonsbrett for barn som ikke snakker, og som bruker PECS og andre visuelle hjelpemidler. Laget for et barn på fire år, men det passer for alle som trenger bilder som snakker.
+**Bilder som snakker.** Et gratis norsk kommunikasjonsbrett (ASK) for barn som ikke snakker ennå, og som bruker PECS og andre visuelle hjelpemidler. Laget for et barn på fire år, men det passer for alle som trenger bilder som snakker.
+
+**[Åpne appen](https://ahmedoabdi.github.io/snakkebrett/)** · **[Om produktet](https://ahmedoabdi.github.io/snakkebrett/info/)** · [Forskningen bak](docs/forskning.md)
+
+Virker på iPad, iPhone, Android, Chromebook og PC. Ingen konto, ingen reklame, og ingen data forlater enheten.
+
+<p>
+  <img src="info/bilder/brett.png" width="68%" alt="Snakkebrett på nettbrett: setningsstripe, kjerneord og store bilder for spise, drikke, leke og mappene Mat, Drikke, Dyr og Følelser.">
+  <img src="info/bilder/mobil.png" width="22%" alt="Det samme brettet på mobil.">
+</p>
+
+## Hva appen gjør
 
 - **Trykk på et bilde, så sier appen ordet høyt** på norsk. Dyrene sier også lyden sin («Hund … voff voff»).
 - **Faste plasser:** hvert bilde ligger på samme sted på alle enheter og alle skjermstørrelser, slik at barnet kan lære plasseringen i kroppen (motorisk planlegging).
@@ -9,12 +20,17 @@ Et norsk kommunikasjonsbrett for barn som ikke snakker, og som bruker PECS og an
 - **Faser:** fase 1–2 (få store bilder), fase 3, fase 4 (setningsstripe, standard) og fase 5–6.
 - **Rolig:** ingen blinking, ingen reklame, ingen lyder ved navigering.
 - **Ingen data sendes noe sted.** Appen virker uten nett etter første besøk.
+- **Lærer barnet å kommunisere:** en veileder for alle seks PECS-fasene, modellering for voksne, kommunikasjonsfristelser, treningsøkter med hint-nedtrapping og fremgang som kan deles med logoped.
+- **Dagtavle:** visuelt dagsprogram med «nå» og «så», tidtaker og TV-visning.
+- **Utskrift:** PECS-kort i 5 cm og dagplan med de samme symbolene.
 
 Hvorfor valgene er tatt: se [docs/forskning.md](docs/forskning.md).
 
+<img src="info/bilder/dag.png" width="49%" alt="Dagtavle på nettbrett med nå-bilde, så-bilde og resten av dagen."> <img src="info/bilder/kort.png" width="49%" alt="Utskrift av PECS-kort med setningsstripe.">
+
 ## Installer
 
-Åpne GitHub Pages-lenken for dette repoet (under «About» til høyre).
+Åpne **https://ahmedoabdi.github.io/snakkebrett/** på enheten barnet skal bruke.
 
 - **iPad / iPhone:** åpne siden i Safari → Del → **Legg til på Hjem-skjerm**.
 - **Android / Chrome:** meny → **Installer app** (eller «Legg til på startskjermen»).
@@ -77,10 +93,13 @@ Ingen byggesteg og ingen npm: vanlig HTML, CSS og ES-moduler.
 python3 -m http.server 8765        # åpne http://localhost:8765/
 python3 -I tools/build_symbols.py  # henter Mulberry-symboler og lager data/standard.json
 python3 -I tools/check.py          # validerer data/standard.json
-# eksport/import-test: åpne http://localhost:8765/tools/test_export.html (tittelen blir «ALLE BESTÅTT»)
+# tester: åpne http://localhost:8765/tools/test_export.html og tools/test_dagtavle.html (tittelen blir «ALLE BESTÅTT»)
+# produktsiden ligger i info/ (http://localhost:8765/info/)
 ```
 
-Testparametere: `?board=dyr&fase=fase1-2`.
+Testparametere: `?board=dyr&fase=fase1-2`, `?vis=dag`, `?vis=tavle`.
+
+GitHub Pages publiseres av `.github/workflows/pages.yml`, som kopierer en fast liste med filer og mapper. Nye filer i roten må legges til der.
 
 ## Lisens
 
