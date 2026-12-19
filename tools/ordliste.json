@@ -776,5 +776,82 @@
   "cls": "neg",
   "board": "_",
   "src": "egen:ikke"
+ },
+ {
+  "id": "dagen",
+  "label": "dagen",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:dagen"
+ },
+ {
+  "id": "endring",
+  "label": "endring",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:endring"
+ },
+ {
+  "id": "frokost",
+  "label": "frokost",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:frokost"
+ },
+ {
+  "id": "middag",
+  "label": "middag",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:middag"
+ },
+ {
+  "id": "kveldsmat",
+  "label": "kveldsmat",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:kveldsmat"
+ },
+ {
+  "id": "tur",
+  "label": "tur",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:tur"
+ },
+ {
+  "id": "buss",
+  "label": "buss",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:buss"
+ },
+ {
+  "id": "lege",
+  "label": "lege",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:lege"
+ },
+ {
+  "id": "tannlege",
+  "label": "tannlege",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:tannlege"
+ },
+ {
+  "id": "besok",
+  "label": "besøk",
+  "cls": "noun",
+  "board": "_",
+  "src": "egen:besok"
+ },
+ {
+  "id": "vente",
+  "label": "vente",
+  "cls": "verb",
+  "board": "_",
+  "src": "egen:vente"
  }
 ]

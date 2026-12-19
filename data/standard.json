@@ -570,6 +570,61 @@
    "label": "ikke",
    "img": "symbols/egne/ikke.svg",
    "cls": "neg"
+  },
+  "dagen": {
+   "label": "dagen",
+   "img": "symbols/egne/dagen.svg",
+   "cls": "noun"
+  },
+  "endring": {
+   "label": "endring",
+   "img": "symbols/egne/endring.svg",
+   "cls": "noun"
+  },
+  "frokost": {
+   "label": "frokost",
+   "img": "symbols/egne/frokost.svg",
+   "cls": "noun"
+  },
+  "middag": {
+   "label": "middag",
+   "img": "symbols/egne/middag.svg",
+   "cls": "noun"
+  },
+  "kveldsmat": {
+   "label": "kveldsmat",
+   "img": "symbols/egne/kveldsmat.svg",
+   "cls": "noun"
+  },
+  "tur": {
+   "label": "tur",
+   "img": "symbols/egne/tur.svg",
+   "cls": "noun"
+  },
+  "buss": {
+   "label": "buss",
+   "img": "symbols/egne/buss.svg",
+   "cls": "noun"
+  },
+  "lege": {
+   "label": "lege",
+   "img": "symbols/egne/lege.svg",
+   "cls": "noun"
+  },
+  "tannlege": {
+   "label": "tannlege",
+   "img": "symbols/egne/tannlege.svg",
+   "cls": "noun"
+  },
+  "besok": {
+   "label": "besøk",
+   "img": "symbols/egne/besok.svg",
+   "cls": "noun"
+  },
+  "vente": {
+   "label": "vente",
+   "img": "symbols/egne/vente.svg",
+   "cls": "verb"
   }
  },
  "boards": {
