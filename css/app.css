@@ -58,8 +58,8 @@ body { touch-action: manipulation; user-select: none; -webkit-user-select: none;
 #strip-cards .card .lbl { font-size: 10px; }
 #strip button { flex: none; width: clamp(48px, 9vmin, 72px); font-size: 24px; border: 2px solid #D8D3C8;
   background: #fff; border-radius: 12px; color: var(--ink); touch-action: manipulation; }
-#warn { flex: none; background: #FFF3CD; border-radius: 8px; padding: 4px 8px; font-size: 13px; }
-footer { flex: none; text-align: center; font-size: 12px; line-height: 16px; }
+#warn { background: #FFF3CD; border-radius: 6px; padding: 1px 6px; }
+footer { flex: none; text-align: center; font-size: 11px; line-height: 16px; white-space: nowrap; overflow: hidden; }
 footer a { color: #6b6658; }
 @media (prefers-reduced-motion: reduce) { .card.hit { transition: none; } }
 
