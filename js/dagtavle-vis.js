@@ -37,9 +37,10 @@ export async function openDag(app, { mode = "dag", demo = false, onClose } = {})
   const card = (s, cls, extra = "") => {
     const y = sym(s.sym);
     if (!y) return "";
+    const longest = Math.max(4, ...String(y.label).split(/\s+/).map((w) => w.length)); // small cards shrink long words to fit, see dagtavle.css
     const clock = tv && dt.innst.visTid && s.start ? `<small class="tid">${esc(s.start)}</small>` : "";
     return `<button type="button" class="dcard ${y.cls} ${cls}" data-sid="${esc(s.id)}" data-sym="${esc(s.sym)}">
-      <img alt="" src="${esc(y.img)}"><span class="dl">${esc(y.label)}</span>${clock}
+      <img alt="" src="${esc(y.img)}"><span class="dl" style="--n:${longest}">${esc(y.label)}</span>${clock}
       ${s.endret ? (sym("endring") ? `<img class="endr" alt="endring" src="${esc(sym("endring").img)}">` : `<span class="endr txt" title="endring">⇄</span>`) : ""}${extra}</button>`;
   };
   const disc = (frac) => `<svg class="disc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#e4dfd3"/>
