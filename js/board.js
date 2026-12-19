@@ -29,7 +29,7 @@ export function renderBoard(el, vocab, boardId, opts) {
       || board.cells.filter((c) => c && !vocab.symbols[c].to).slice(0, 4));
   }
   for (const id of board.cells) {
-    if (!id || (allowed && !allowed.has(id))) {
+    if (!id || (allowed && !allowed.has(id) && id !== "tilbake")) {
       const g = document.createElement("div");
       g.className = "gap";
       el.append(g);
