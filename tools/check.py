@@ -27,5 +27,24 @@ for k, b in B.items():
     for c in b["cells"]:
         if c is not None and c not in S:
             err.append(f"board {k}: unknown symbol {c}")
+v = json.load(open(os.path.join(ROOT, "data/veiledning.json"), encoding="utf-8"))
+if len(v.get("faser", [])) != 6:
+    err.append("veiledning: need 6 faser")
+PRESET_KEYS = {"fase1-2", "fase3", "fase4", "fase5-6"}
+for i, f in enumerate(v.get("faser", []), 1):
+    for k in ("tittel", "mal", "unnga", "kriterium", "app"):
+        if not str(f.get(k, "")).strip():
+            err.append(f"veiledning fase {i}: {k} empty")
+    if f.get("nr") != i:
+        err.append(f"veiledning fase {i}: bad nr")
+    if f.get("app") not in PRESET_KEYS:
+        err.append(f"veiledning fase {i}: bad app preset")
+    if not 3 <= len(f.get("slik", [])) <= 5 or not all(str(x).strip() for x in f.get("slik", [])):
+        err.append(f"veiledning fase {i}: slik needs 3-5 non-empty steps")
+for b in B:
+    if not [x for x in v.get("fristelser", {}).get(b, []) if str(x).strip()]:
+        err.append(f"veiledning: no fristelser for board {b}")
+if not 8 <= len(v.get("tips", [])) <= 10:
+    err.append("veiledning: need 8-10 tips")
 print("OK" if not err else "\n".join(err))
 sys.exit(1 if err else 0)

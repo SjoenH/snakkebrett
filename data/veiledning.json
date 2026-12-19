@@ -1,0 +1,156 @@
+{
+  "faser": [
+    {
+      "nr": 1,
+      "tittel": "Be om noe ved å trykke",
+      "app": "fase1-2",
+      "mal": "Barnet lærer at et bilde gir det det har lyst på: trykk på bildet, og tingen kommer med en gang.",
+      "slik": [
+        "Gjør en liten favoritt-test. Legg frem 5–6 ting, og se hva barnet strekker seg etter eller vil ha mer av. Merk dem med ★ i appen.",
+        "Vis én favoritt som barnet ser og vil ha. Bare ett eller to bilder er synlige på brettet.",
+        "Bruk to voksne. Partneren sitter foran barnet med tingen. Hjelperen sitter bak barnet og fører hånden til bildet.",
+        "Partneren gir tingen med en gang barnet trykker, og sier navnet på den: «Ball!».",
+        "Gi mindre og mindre håndhjelp: først hånden, så albuen, så en lett berøring, til slutt ingenting."
+      ],
+      "unnga": "Ikke spør «Hva vil du ha?» og ikke si «trykk her». Hjelp med hendene, ikke med ord. Ikke bruk ting barnet er likegyldig til.",
+      "kriterium": "Barnet trykker selv i ca. 8 av 10 forsøk, i 2–3 økter på rad, og med flere ulike favoritter."
+    },
+    {
+      "nr": 2,
+      "tittel": "Avstand og utholdenhet",
+      "app": "fase1-2",
+      "mal": "Barnet bruker bildet også når brettet og den voksne ikke er rett foran det.",
+      "slik": [
+        "Flytt brettet litt lenger bort for hver økt. Barnet må gå eller strekke seg for å trykke.",
+        "Flytt deg selv litt bort. Barnet må gå til deg og se på deg etter at det har trykket.",
+        "Bytt hvem som er partner: mamma, pappa, assistent, søsken, andre voksne.",
+        "Bytt sted: stua, kjøkkenet, barnehagen, ute.",
+        "Vent litt før du hjelper. Hjelp bare hvis barnet står helt fast."
+      ],
+      "unnga": "Ikke gjør det vanskelig i alle ting samtidig. Endre én ting av gangen: avstand, person eller sted.",
+      "kriterium": "Barnet går selv til brettet og trykker, på flere steder og med flere personer."
+    },
+    {
+      "nr": 3,
+      "tittel": "Velge mellom bilder",
+      "app": "fase3",
+      "mal": "Barnet ser forskjell på bildene og velger det det faktisk vil ha.",
+      "slik": [
+        "Start med to bilder: en favoritt og noe barnet ikke bryr seg om.",
+        "Når det går bra, bruk to favoritter. Bytt plass på dem av og til i øvelsen.",
+        "Sjekk valget: gi barnet det det trykket på. Tar det noe annet, vis at bildet og tingen hører sammen, og prøv igjen.",
+        "Øk antall bilder litt etter litt. Bruk gjerne flere temaer og kjerneord."
+      ],
+      "unnga": "Ikke gi barnet noe annet enn det som ble valgt, selv om det er «bedre». Ikke gjør valgene for mange for fort.",
+      "kriterium": "Barnet velger riktig bilde i ca. 8 av 10 forsøk, i flere økter."
+    },
+    {
+      "nr": 4,
+      "tittel": "Setning: «Jeg vil ha …»",
+      "app": "fase4",
+      "mal": "Barnet setter sammen en setning på stripen: «jeg vil ha» og så tingen.",
+      "slik": [
+        "Stripen starter med «jeg vil ha» på plass. Barnet legger til bildet av tingen.",
+        "Hjelp barnet å trykke på stripen, så appen leser setningen høyt.",
+        "Les setningen selv mens du peker på hvert bilde, og gi tingen med en gang.",
+        "Gi mindre hjelp etter hvert, slik at barnet bygger setningen helt selv."
+      ],
+      "unnga": "Ikke rett på barnets uttale eller be barnet «si det på nytt». Det er bildene og tingen som teller.",
+      "kriterium": "Barnet bygger setningen selv i ca. 8 av 10 forsøk."
+    },
+    {
+      "nr": 5,
+      "tittel": "Svare på «Hva vil du ha?»",
+      "app": "fase5-6",
+      "mal": "Barnet bruker setningen også når en voksen spør, og ikke bare når det selv tar initiativ.",
+      "slik": [
+        "Hold frem noe barnet vil ha, og spør «Hva vil du ha?». Pek samtidig på «jeg vil ha».",
+        "Vent litt før du peker, litt lenger for hver gang (først 1 sekund, så 2, så 3).",
+        "Til slutt peker du ikke, og barnet starter setningen selv.",
+        "Bytt ofte både ting, sted og person."
+      ],
+      "unnga": "Ikke spør hele tiden. La barnet også få be om ting uten spørsmål.",
+      "kriterium": "Barnet svarer med setning på spørsmålet uten at du peker."
+    },
+    {
+      "nr": 6,
+      "tittel": "Kommentere",
+      "app": "fase5-6",
+      "mal": "Barnet bruker bildene til å fortelle, ikke bare til å be om ting: «jeg ser», «jeg hører», «det er».",
+      "slik": [
+        "Snakk og pek på brettet i leken: «Jeg ser en bil», «Jeg hører en hund».",
+        "Gjør det ofte i rolige, trygge stunder, ikke bare når barnet vil ha noe.",
+        "Legg merke til når barnet kommenterer. Svar interessert og gjenta det barnet sa.",
+        "Legg til nye ord etter hvert, uten å flytte de gamle."
+      ],
+      "unnga": "Ikke krev kommentarer og ikke test barnet. Modellering virker best når det er hyggelig.",
+      "kriterium": "Dette er et mål å jobbe med over tid. Det er ingen fast grense for når barnet er «ferdig»."
+    }
+  ],
+  "fristelser": {
+    "hjem": [
+      "Legg en favorittting i sikte, men utenfor rekkevidde, og vent forventningsfullt.",
+      "Start en kjent aktivitet og stopp midt i. Vent 5–10 sekunder.",
+      "Gi barnet en ting det ikke kan bruke alene, for eksempel en pakke som er vanskelig å åpne.",
+      "Gi litt av noe, og gi mer først når barnet ber om mer."
+    ],
+    "folelser": [
+      "Sett ord på barnets følelser ved å peke: «Du er SINT».",
+      "Pek på hvordan du selv har det: «Jeg er TRØTT».",
+      "Se på bilder eller en bok sammen, og pek på følelsene til personene.",
+      "Pek på «vondt» når barnet viser at noe er vondt, og spør hvor."
+    ],
+    "mat": [
+      "Gi små biter, så barnet må be om mer.",
+      "Gi yoghurt uten skje, og vent.",
+      "Legg maten i en gjennomsiktig boks barnet ikke får opp selv.",
+      "Gi litt av en favoritt og la resten ligge synlig.",
+      "Spis sammen, og pek på det du selv spiser."
+    ],
+    "drikke": [
+      "Hell bare litt i koppen, så barnet må be om mer.",
+      "Sett drikken synlig, men utenfor rekkevidde.",
+      "Gi barnet en tom kopp, og vent på at det ber om å få den fylt."
+    ],
+    "leke": [
+      "Blås såpebobler, stopp, og vent med forventningsfullt blikk i 5–10 sekunder.",
+      "Legg en favorittleke i en gjennomsiktig boks barnet ikke får opp.",
+      "Bygg et tårn, og stopp før du setter på den siste klossen.",
+      "Rull ballen, og vent til barnet ber om at du gjør det igjen.",
+      "Gi bare én kloss eller én puslebrikke om gangen."
+    ],
+    "dyr": [
+      "Gjem dyr i en pose og ta frem ett av gangen. Lag lyden sammen.",
+      "Pek på dyret og lag lyden, og vent på at barnet gjør det samme.",
+      "La dyret «gjemme seg», og pek på «se» når du finner det."
+    ],
+    "stell": [
+      "Bruk brettet i samme rutine hver dag (bad, påkledning).",
+      "Gi barnet valget mellom to klær, og la det peke.",
+      "Stopp midt i rutinen, for eksempel før du tørker hendene, og vent.",
+      "Pek på hva som skjer nå og hva som skjer etterpå."
+    ],
+    "folk": [
+      "Bruk bilder av ekte personer.",
+      "Pek på hvem som skal komme eller dra, for eksempel «pappa» eller «ha det».",
+      "Sett frem et bilde av en kjent person, og vent på at barnet ber om dem."
+    ],
+    "steder": [
+      "Pek på hvor dere skal før dere går.",
+      "Bruk brettet når dere kommer frem: «Vi er på butikken».",
+      "La barnet velge mellom to steder en gang iblant."
+    ]
+  },
+  "tips": [
+    "Snakk og pek samtidig. Ikke krev at barnet trykker.",
+    "Modeller ett ord mer enn barnet bruker. Bruker barnet ett ord, bruk to.",
+    "Vent 5–10 sekunder før du hjelper. Se på barnet og vis at du venter.",
+    "Svar på alle trykk, også de som virker feil, som om de var ment.",
+    "Ha brettet alltid tilgjengelig. Det er barnets stemme, ikke en belønning.",
+    "Ikke ta brettet bort som straff.",
+    "Følg barnets interesse. Snakk om det barnet allerede ser på eller leker med.",
+    "Bruk brettet selv hele dagen, ikke bare i øvelser. Barn lærer språk ved å høre det rundt seg.",
+    "Kommenter mer enn du spør. «Se, en bil!» virker bedre enn «Hva er det?».",
+    "Gjør det gøy. Korte, hyggelige stunder er bedre enn lange økter."
+  ]
+}
