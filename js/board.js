@@ -31,8 +31,7 @@ export function renderBoard(el, vocab, boardId, opts) {
   el.replaceChildren();
   let allowed = null;
   if (opts.limited) {
-    allowed = new Set(opts.visible[boardId]
-      || board.cells.filter((c) => c && !vocab.symbols[c].to).slice(0, 4));
+    allowed = new Set(opts.visible[boardId] || defaultVisible(board, vocab));
   }
   board.cells.forEach((id, idx) => {
     const sym = id && vocab.symbols[id];
@@ -75,4 +74,11 @@ export function attachTouch(root, onActivate, getDebounce) {
     setTimeout(() => c.classList.remove("hit"), 120);
   });
   root.addEventListener("contextmenu", (e) => e.preventDefault());
+}
+
+// PECS phase 1-2 default: the child's favourites on this board, otherwise one picture.
+export function defaultVisible(board, vocab) {
+  const items = board.cells.filter((c) => c && !vocab.symbols[c].to);
+  const fav = items.filter((c) => vocab.symbols[c].fav);
+  return fav.length ? fav : items.slice(0, 1);
 }

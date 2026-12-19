@@ -1,3 +1,4 @@
+import { defaultVisible } from "./board.js";
 // Teaching tools for adults: coach (Veileder), modelling mode, training sessions, progress, vocabulary growth.
 // All data stays on the device. The child's view never shows progress, scores or rewards.
 import { saveSettings, getLog, logTap, logModel, getOkter, addOkt } from "./store.js";
@@ -312,7 +313,7 @@ async function viewProgress(f, go, o) {
 // ---- vocabulary that grows ----
 function hiddenCells() {
   const v = app.vocab, s = app.settings, b = v.boards[app.boardId];
-  const allowed = s.preset.limited ? new Set(s.visible[app.boardId] || b.cells.filter((c) => c && !v.symbols[c].to).slice(0, 4)) : null;
+  const allowed = s.preset.limited ? new Set(s.visible[app.boardId] || defaultVisible(b, v)) : null;
   const list = b.cells.filter((c) => c && c !== "tilbake" && !v.symbols[c].to && ((allowed && !allowed.has(c)) || v.symbols[c].hidden));
   const core = (c) => (v.core.includes(c) ? 1 : 0);
   const fav = (c) => (v.symbols[c].fav ? 1 : 0);

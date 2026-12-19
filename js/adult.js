@@ -1,3 +1,4 @@
+import { defaultVisible } from "./board.js";
 // Adult mode: hold-to-open lock, gate, banner and the edit sheet.
 import { getUser, saveUser, saveSettings, mediaPut, newId, PRESETS } from "./store.js";
 import { resizeImage, recordingSupported, startRecording } from "./media.js";
@@ -284,7 +285,7 @@ export async function toggleVisible(id) {
   const s = app.settings;
   if (s.preset.limited) {
     const b = app.vocab.boards[app.boardId];
-    const cur = new Set(s.visible[app.boardId] || b.cells.filter((c) => c && !app.vocab.symbols[c].to).slice(0, 4));
+    const cur = new Set(s.visible[app.boardId] || defaultVisible(b, app.vocab));
     if (cur.has(id)) cur.delete(id); else cur.add(id);
     const visible = Object.assign({}, s.visible, { [app.boardId]: [...cur] });
     await saveSettings({ visible });

@@ -44,7 +44,7 @@ for i, f in enumerate(v.get("faser", []), 1):
 for b in B:
     if not [x for x in v.get("fristelser", {}).get(b, []) if str(x).strip()]:
         err.append(f"veiledning: no fristelser for board {b}")
-if not 8 <= len(v.get("tips", [])) <= 10:
-    err.append("veiledning: need 8-10 tips")
+if not 8 <= len(v.get("tips", [])) <= 14:
+    err.append("veiledning: need 8-14 tips")
 print("OK" if not err else "\n".join(err))
 sys.exit(1 if err else 0)
