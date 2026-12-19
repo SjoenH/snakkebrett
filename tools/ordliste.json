@@ -1,0 +1,836 @@
+[
+ {
+  "id": "jeg",
+  "label": "jeg",
+  "search": "jeg",
+  "cls": "pronoun",
+  "board": "core",
+  "en": "I"
+ },
+ {
+  "id": "vil-ha",
+  "label": "vil ha",
+  "search": "ville",
+  "cls": "verb",
+  "board": "core",
+  "en": "want"
+ },
+ {
+  "id": "mer",
+  "label": "mer",
+  "search": "mer",
+  "cls": "desc",
+  "board": "core",
+  "en": "more"
+ },
+ {
+  "id": "ferdig",
+  "label": "ferdig",
+  "search": "ferdig",
+  "cls": "desc",
+  "board": "core",
+  "en": "finished",
+  "aid": 5358
+ },
+ {
+  "id": "hjelp",
+  "label": "hjelp",
+  "search": "hjelp",
+  "cls": "verb",
+  "board": "core",
+  "en": "help",
+  "aid": 4570
+ },
+ {
+  "id": "stopp",
+  "label": "stopp",
+  "search": "stoppe",
+  "cls": "neg",
+  "board": "core",
+  "en": "stop",
+  "aid": 7195
+ },
+ {
+  "id": "ja",
+  "label": "ja",
+  "search": "ja",
+  "cls": "social",
+  "board": "core",
+  "en": "yes"
+ },
+ {
+  "id": "nei",
+  "label": "nei",
+  "search": "nei",
+  "cls": "neg",
+  "board": "core",
+  "en": "no"
+ },
+ {
+  "id": "spise",
+  "label": "spise",
+  "search": "spise",
+  "cls": "verb",
+  "board": "hjem",
+  "en": "eat"
+ },
+ {
+  "id": "drikke-v",
+  "label": "drikke",
+  "search": "drikke",
+  "cls": "verb",
+  "board": "hjem",
+  "en": "drink"
+ },
+ {
+  "id": "leke-v",
+  "label": "leke",
+  "search": "leke",
+  "cls": "verb",
+  "board": "hjem",
+  "en": "play"
+ },
+ {
+  "id": "ga",
+  "label": "gå",
+  "search": "gå",
+  "cls": "verb",
+  "board": "hjem",
+  "en": "walk"
+ },
+ {
+  "id": "se",
+  "label": "se",
+  "search": "se",
+  "cls": "verb",
+  "board": "hjem",
+  "en": "look",
+  "aid": 2474
+ },
+ {
+  "id": "apne",
+  "label": "åpne",
+  "search": "åpne",
+  "cls": "verb",
+  "board": "hjem",
+  "en": "open"
+ },
+ {
+  "id": "gi-meg",
+  "label": "gi meg",
+  "search": "gi meg",
+  "cls": "verb",
+  "board": "hjem",
+  "en": "give",
+  "aid": 17038
+ },
+ {
+  "id": "hei",
+  "label": "hei",
+  "search": "hei",
+  "cls": "social",
+  "board": "hjem",
+  "en": "hello",
+  "aid": 6009
+ },
+ {
+  "id": "ha-det",
+  "label": "ha det",
+  "search": "ha det",
+  "cls": "social",
+  "board": "hjem",
+  "en": "goodbye",
+  "aid": 5896
+ },
+ {
+  "id": "liker",
+  "label": "liker",
+  "search": "liker",
+  "cls": "social",
+  "board": "hjem",
+  "en": "like",
+  "aid": 21917
+ },
+ {
+  "id": "liker-ikke",
+  "label": "ikke liker",
+  "search": "ikke liker",
+  "cls": "neg",
+  "board": "hjem",
+  "en": "dislike"
+ },
+ {
+  "id": "vondt",
+  "label": "vondt",
+  "search": "vondt",
+  "cls": "desc",
+  "board": "hjem",
+  "en": "pain",
+  "also": [
+   "folelser"
+  ],
+  "aid": 2367
+ },
+ {
+  "id": "mat",
+  "label": "Mat",
+  "search": "mat",
+  "cls": "folder",
+  "board": "hjem",
+  "en": "food",
+  "to": "mat"
+ },
+ {
+  "id": "drikke",
+  "label": "Drikke",
+  "search": "drikke",
+  "cls": "folder",
+  "board": "hjem",
+  "en": "drink",
+  "to": "drikke"
+ },
+ {
+  "id": "leke",
+  "label": "Leke",
+  "search": "leke",
+  "cls": "folder",
+  "board": "hjem",
+  "en": "toy",
+  "to": "leke"
+ },
+ {
+  "id": "dyr",
+  "label": "Dyr",
+  "search": "dyr",
+  "cls": "folder",
+  "board": "hjem",
+  "en": "animals",
+  "to": "dyr",
+  "aid": 6901
+ },
+ {
+  "id": "folelser",
+  "label": "Følelser",
+  "search": "følelser",
+  "cls": "folder",
+  "board": "hjem",
+  "en": "emotions",
+  "to": "folelser"
+ },
+ {
+  "id": "stell",
+  "label": "Stell",
+  "search": "stell",
+  "cls": "folder",
+  "board": "hjem",
+  "en": "hygiene",
+  "to": "stell",
+  "aid": 8977
+ },
+ {
+  "id": "folk",
+  "label": "Folk",
+  "search": "familie",
+  "cls": "folder",
+  "board": "hjem",
+  "en": "family",
+  "to": "folk"
+ },
+ {
+  "id": "steder",
+  "label": "Steder",
+  "search": "sted",
+  "cls": "folder",
+  "board": "hjem",
+  "en": "place",
+  "to": "steder",
+  "aid": 32598
+ },
+ {
+  "id": "tilbake",
+  "label": "tilbake",
+  "search": "tilbake",
+  "cls": "folder",
+  "board": "_",
+  "en": "back",
+  "to": "hjem",
+  "aid": 6248
+ },
+ {
+  "id": "eple",
+  "label": "eple",
+  "search": "eple",
+  "cls": "noun",
+  "board": "mat",
+  "en": "apple"
+ },
+ {
+  "id": "banan",
+  "label": "banan",
+  "search": "banan",
+  "cls": "noun",
+  "board": "mat",
+  "en": "banana"
+ },
+ {
+  "id": "brod",
+  "label": "brød",
+  "search": "brød",
+  "cls": "noun",
+  "board": "mat",
+  "en": "bread"
+ },
+ {
+  "id": "kjeks",
+  "label": "kjeks",
+  "search": "kjeks",
+  "cls": "noun",
+  "board": "mat",
+  "en": "biscuit"
+ },
+ {
+  "id": "yoghurt",
+  "label": "yoghurt",
+  "search": "yoghurt",
+  "cls": "noun",
+  "board": "mat",
+  "en": "yogurt"
+ },
+ {
+  "id": "pasta",
+  "label": "pasta",
+  "search": "pasta",
+  "cls": "noun",
+  "board": "mat",
+  "en": "pasta"
+ },
+ {
+  "id": "polse",
+  "label": "pølse",
+  "search": "pølse",
+  "cls": "noun",
+  "board": "mat",
+  "en": "sausage"
+ },
+ {
+  "id": "ost",
+  "label": "ost",
+  "search": "ost",
+  "cls": "noun",
+  "board": "mat",
+  "en": "cheese",
+  "aid": 2541
+ },
+ {
+  "id": "is",
+  "label": "is",
+  "search": "iskrem",
+  "cls": "noun",
+  "board": "mat",
+  "en": "ice cream"
+ },
+ {
+  "id": "grot",
+  "label": "grøt",
+  "search": "grøt",
+  "cls": "noun",
+  "board": "mat",
+  "en": "porridge",
+  "aid": 2328
+ },
+ {
+  "id": "gulrot",
+  "label": "gulrot",
+  "search": "gulrot",
+  "cls": "noun",
+  "board": "mat",
+  "en": "carrot"
+ },
+ {
+  "id": "druer",
+  "label": "druer",
+  "search": "druer",
+  "cls": "noun",
+  "board": "mat",
+  "en": "grapes"
+ },
+ {
+  "id": "vann",
+  "label": "vann",
+  "search": "vann",
+  "cls": "noun",
+  "board": "drikke",
+  "en": "water"
+ },
+ {
+  "id": "melk",
+  "label": "melk",
+  "search": "melk",
+  "cls": "noun",
+  "board": "drikke",
+  "en": "milk"
+ },
+ {
+  "id": "saft",
+  "label": "saft",
+  "search": "saft",
+  "cls": "noun",
+  "board": "drikke",
+  "en": "squash drink"
+ },
+ {
+  "id": "juice",
+  "label": "juice",
+  "search": "juice",
+  "cls": "noun",
+  "board": "drikke",
+  "en": "juice"
+ },
+ {
+  "id": "kakao",
+  "label": "kakao",
+  "search": "kakao",
+  "cls": "noun",
+  "board": "drikke",
+  "en": "cocoa"
+ },
+ {
+  "id": "ball",
+  "label": "ball",
+  "search": "ball",
+  "cls": "noun",
+  "board": "leke",
+  "en": "ball"
+ },
+ {
+  "id": "klosser",
+  "label": "klosser",
+  "search": "klosser",
+  "cls": "noun",
+  "board": "leke",
+  "en": "building blocks",
+  "aid": 4921
+ },
+ {
+  "id": "bil",
+  "label": "bil",
+  "search": "bil",
+  "cls": "noun",
+  "board": "leke",
+  "en": "toy car"
+ },
+ {
+  "id": "bok",
+  "label": "bok",
+  "search": "bok",
+  "cls": "noun",
+  "board": "leke",
+  "en": "book"
+ },
+ {
+  "id": "nettbrett",
+  "label": "nettbrett",
+  "search": "nettbrett",
+  "cls": "noun",
+  "board": "leke",
+  "en": "tablet",
+  "aid": 28099
+ },
+ {
+  "id": "sapebobler",
+  "label": "såpebobler",
+  "search": "såpebobler",
+  "cls": "noun",
+  "board": "leke",
+  "en": "soap bubbles",
+  "aid": 6945
+ },
+ {
+  "id": "puslespill",
+  "label": "puslespill",
+  "search": "puslespill",
+  "cls": "noun",
+  "board": "leke",
+  "en": "puzzle"
+ },
+ {
+  "id": "tegne",
+  "label": "tegne",
+  "search": "tegne",
+  "cls": "verb",
+  "board": "leke",
+  "en": "draw",
+  "aid": 8088
+ },
+ {
+  "id": "huske",
+  "label": "huske",
+  "search": "huske",
+  "cls": "noun",
+  "board": "leke",
+  "en": "swing"
+ },
+ {
+  "id": "sklie",
+  "label": "sklie",
+  "search": "sklie",
+  "cls": "noun",
+  "board": "leke",
+  "en": "slide"
+ },
+ {
+  "id": "trampoline",
+  "label": "trampoline",
+  "search": "trampoline",
+  "cls": "noun",
+  "board": "leke",
+  "en": "trampoline"
+ },
+ {
+  "id": "synge",
+  "label": "synge",
+  "search": "synge",
+  "cls": "verb",
+  "board": "leke",
+  "en": "sing"
+ },
+ {
+  "id": "musikk",
+  "label": "musikk",
+  "search": "musikk",
+  "cls": "noun",
+  "board": "leke",
+  "en": "music"
+ },
+ {
+  "id": "kitle",
+  "label": "kitle",
+  "search": "kitle",
+  "cls": "verb",
+  "board": "leke",
+  "en": "tickle"
+ },
+ {
+  "id": "hund",
+  "label": "hund",
+  "search": "hund",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "dog",
+  "sound": "voff voff"
+ },
+ {
+  "id": "katt",
+  "label": "katt",
+  "search": "katt",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "cat",
+  "sound": "mjau"
+ },
+ {
+  "id": "ku",
+  "label": "ku",
+  "search": "ku",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "cow",
+  "sound": "mø"
+ },
+ {
+  "id": "gris",
+  "label": "gris",
+  "search": "gris",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "pig",
+  "sound": "nøff nøff"
+ },
+ {
+  "id": "sau",
+  "label": "sau",
+  "search": "sau",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "sheep",
+  "sound": "bæ"
+ },
+ {
+  "id": "hest",
+  "label": "hest",
+  "search": "hest",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "horse",
+  "sound": "ihaha"
+ },
+ {
+  "id": "and",
+  "label": "and",
+  "search": "and",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "duck",
+  "sound": "kvakk kvakk"
+ },
+ {
+  "id": "fugl",
+  "label": "fugl",
+  "search": "fugl",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "bird",
+  "sound": "pip pip"
+ },
+ {
+  "id": "love",
+  "label": "løve",
+  "search": "løve",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "lion",
+  "sound": "brøl"
+ },
+ {
+  "id": "ugle",
+  "label": "ugle",
+  "search": "ugle",
+  "cls": "noun",
+  "board": "dyr",
+  "en": "owl",
+  "sound": "ho ho"
+ },
+ {
+  "id": "glad",
+  "label": "glad",
+  "search": "glad",
+  "cls": "desc",
+  "board": "folelser",
+  "en": "happy"
+ },
+ {
+  "id": "lei-meg",
+  "label": "lei meg",
+  "search": "lei",
+  "cls": "desc",
+  "board": "folelser",
+  "en": "sad"
+ },
+ {
+  "id": "sint",
+  "label": "sint",
+  "search": "sint",
+  "cls": "desc",
+  "board": "folelser",
+  "en": "angry"
+ },
+ {
+  "id": "redd",
+  "label": "redd",
+  "search": "redd",
+  "cls": "desc",
+  "board": "folelser",
+  "en": "scared"
+ },
+ {
+  "id": "sliten",
+  "label": "sliten",
+  "search": "sliten",
+  "cls": "desc",
+  "board": "folelser",
+  "en": "tired"
+ },
+ {
+  "id": "trott",
+  "label": "trøtt",
+  "search": "søvnig",
+  "cls": "desc",
+  "board": "folelser",
+  "en": "sleepy",
+  "aid": 6959
+ },
+ {
+  "id": "do",
+  "label": "do",
+  "search": "toalett",
+  "cls": "noun",
+  "board": "stell",
+  "en": "toilet"
+ },
+ {
+  "id": "bleie",
+  "label": "bleie",
+  "search": "bleie",
+  "cls": "noun",
+  "board": "stell",
+  "en": "diaper"
+ },
+ {
+  "id": "vaske-hender",
+  "label": "vaske hender",
+  "search": "vaske hender",
+  "cls": "verb",
+  "board": "stell",
+  "en": "wash hands"
+ },
+ {
+  "id": "bade",
+  "label": "bade",
+  "search": "bade",
+  "cls": "verb",
+  "board": "stell",
+  "en": "bathe"
+ },
+ {
+  "id": "pusse-tenner",
+  "label": "pusse tenner",
+  "search": "pusse tenner",
+  "cls": "verb",
+  "board": "stell",
+  "en": "brush teeth"
+ },
+ {
+  "id": "sove",
+  "label": "sove",
+  "search": "sove",
+  "cls": "verb",
+  "board": "stell",
+  "en": "sleep"
+ },
+ {
+  "id": "pa-med-klaer",
+  "label": "på med klær",
+  "search": "ta på klær",
+  "cls": "verb",
+  "board": "stell",
+  "en": "get dressed"
+ },
+ {
+  "id": "sko",
+  "label": "sko",
+  "search": "sko",
+  "cls": "noun",
+  "board": "stell",
+  "en": "shoes"
+ },
+ {
+  "id": "mamma",
+  "label": "mamma",
+  "search": "mamma",
+  "cls": "noun",
+  "board": "folk",
+  "en": "mother"
+ },
+ {
+  "id": "pappa",
+  "label": "pappa",
+  "search": "pappa",
+  "cls": "noun",
+  "board": "folk",
+  "en": "father"
+ },
+ {
+  "id": "sosken",
+  "label": "søsken",
+  "search": "bror",
+  "cls": "noun",
+  "board": "folk",
+  "en": "sibling"
+ },
+ {
+  "id": "bestemor",
+  "label": "bestemor",
+  "search": "bestemor",
+  "cls": "noun",
+  "board": "folk",
+  "en": "grandmother"
+ },
+ {
+  "id": "bestefar",
+  "label": "bestefar",
+  "search": "bestefar",
+  "cls": "noun",
+  "board": "folk",
+  "en": "grandfather"
+ },
+ {
+  "id": "venn",
+  "label": "venn",
+  "search": "venn",
+  "cls": "noun",
+  "board": "folk",
+  "en": "friend"
+ },
+ {
+  "id": "laerer",
+  "label": "lærer",
+  "search": "lærer",
+  "cls": "noun",
+  "board": "folk",
+  "en": "teacher"
+ },
+ {
+  "id": "ute",
+  "label": "ute",
+  "search": "ute",
+  "cls": "noun",
+  "board": "steder",
+  "en": "outside"
+ },
+ {
+  "id": "hjemme",
+  "label": "hjemme",
+  "search": "hjem",
+  "cls": "noun",
+  "board": "steder",
+  "en": "home"
+ },
+ {
+  "id": "barnehage",
+  "label": "barnehage",
+  "search": "barnehage",
+  "cls": "noun",
+  "board": "steder",
+  "en": "kindergarten"
+ },
+ {
+  "id": "bil-tur",
+  "label": "bil",
+  "search": "bil",
+  "cls": "noun",
+  "board": "steder",
+  "en": "car"
+ },
+ {
+  "id": "butikk",
+  "label": "butikk",
+  "search": "butikk",
+  "cls": "noun",
+  "board": "steder",
+  "en": "shop"
+ },
+ {
+  "id": "lekeplass",
+  "label": "lekeplass",
+  "search": "lekeplass",
+  "cls": "noun",
+  "board": "steder",
+  "en": "playground"
+ },
+ {
+  "id": "seng",
+  "label": "seng",
+  "search": "seng",
+  "cls": "noun",
+  "board": "steder",
+  "en": "bed"
+ },
+ {
+  "id": "snakke",
+  "label": "snakke",
+  "search": "snakke",
+  "cls": "noun",
+  "board": "_",
+  "en": "speak"
+ }
+]

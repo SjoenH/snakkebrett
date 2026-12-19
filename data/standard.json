@@ -1,0 +1,775 @@
+{
+ "schema": 1,
+ "home": "hjem",
+ "core": [
+  "jeg",
+  "vil-ha",
+  "mer",
+  "ferdig",
+  "hjelp",
+  "stopp",
+  "ja",
+  "nei"
+ ],
+ "symbols": {
+  "jeg": {
+   "label": "jeg",
+   "img": "symbols/2617.png",
+   "cls": "pronoun"
+  },
+  "vil-ha": {
+   "label": "vil ha",
+   "img": "symbols/5441.png",
+   "cls": "verb"
+  },
+  "mer": {
+   "label": "mer",
+   "img": "symbols/5508.png",
+   "cls": "desc"
+  },
+  "ferdig": {
+   "label": "ferdig",
+   "img": "symbols/5358.png",
+   "cls": "desc"
+  },
+  "hjelp": {
+   "label": "hjelp",
+   "img": "symbols/4570.png",
+   "cls": "verb"
+  },
+  "stopp": {
+   "label": "stopp",
+   "img": "symbols/7195.png",
+   "cls": "neg"
+  },
+  "ja": {
+   "label": "ja",
+   "img": "symbols/5583.png",
+   "cls": "social"
+  },
+  "nei": {
+   "label": "nei",
+   "img": "symbols/5525.png",
+   "cls": "neg"
+  },
+  "spise": {
+   "label": "spise",
+   "img": "symbols/2349.png",
+   "cls": "verb"
+  },
+  "drikke-v": {
+   "label": "drikke",
+   "img": "symbols/2276.png",
+   "cls": "verb"
+  },
+  "leke-v": {
+   "label": "leke",
+   "img": "symbols/9813.png",
+   "cls": "verb"
+  },
+  "ga": {
+   "label": "gå",
+   "img": "symbols/36473.png",
+   "cls": "verb"
+  },
+  "se": {
+   "label": "se",
+   "img": "symbols/2474.png",
+   "cls": "verb"
+  },
+  "apne": {
+   "label": "åpne",
+   "img": "symbols/6875.png",
+   "cls": "verb"
+  },
+  "gi-meg": {
+   "label": "gi meg",
+   "img": "symbols/17038.png",
+   "cls": "verb"
+  },
+  "hei": {
+   "label": "hei",
+   "img": "symbols/6009.png",
+   "cls": "social"
+  },
+  "ha-det": {
+   "label": "ha det",
+   "img": "symbols/5896.png",
+   "cls": "social"
+  },
+  "liker": {
+   "label": "liker",
+   "img": "symbols/21917.png",
+   "cls": "social"
+  },
+  "liker-ikke": {
+   "label": "ikke liker",
+   "img": "symbols/37183.png",
+   "cls": "neg"
+  },
+  "vondt": {
+   "label": "vondt",
+   "img": "symbols/2367.png",
+   "cls": "desc"
+  },
+  "mat": {
+   "label": "Mat",
+   "img": "symbols/4610.png",
+   "cls": "folder",
+   "to": "mat"
+  },
+  "drikke": {
+   "label": "Drikke",
+   "img": "symbols/2276.png",
+   "cls": "folder",
+   "to": "drikke"
+  },
+  "leke": {
+   "label": "Leke",
+   "img": "symbols/9813.png",
+   "cls": "folder",
+   "to": "leke"
+  },
+  "dyr": {
+   "label": "Dyr",
+   "img": "symbols/6901.png",
+   "cls": "folder",
+   "to": "dyr"
+  },
+  "folelser": {
+   "label": "Følelser",
+   "img": "symbols/11476.png",
+   "cls": "folder",
+   "to": "folelser"
+  },
+  "stell": {
+   "label": "Stell",
+   "img": "symbols/8977.png",
+   "cls": "folder",
+   "to": "stell"
+  },
+  "folk": {
+   "label": "Folk",
+   "img": "symbols/2392.png",
+   "cls": "folder",
+   "to": "folk"
+  },
+  "steder": {
+   "label": "Steder",
+   "img": "symbols/32598.png",
+   "cls": "folder",
+   "to": "steder"
+  },
+  "tilbake": {
+   "label": "tilbake",
+   "img": "symbols/6248.png",
+   "cls": "folder",
+   "to": "hjem"
+  },
+  "eple": {
+   "label": "eple",
+   "img": "symbols/2462.png",
+   "cls": "noun"
+  },
+  "banan": {
+   "label": "banan",
+   "img": "symbols/2530.png",
+   "cls": "noun"
+  },
+  "brod": {
+   "label": "brød",
+   "img": "symbols/2494.png",
+   "cls": "noun"
+  },
+  "kjeks": {
+   "label": "kjeks",
+   "img": "symbols/2402.png",
+   "cls": "noun"
+  },
+  "yoghurt": {
+   "label": "yoghurt",
+   "img": "symbols/2618.png",
+   "cls": "noun"
+  },
+  "pasta": {
+   "label": "pasta",
+   "img": "symbols/8652.png",
+   "cls": "noun"
+  },
+  "polse": {
+   "label": "pølse",
+   "img": "symbols/2335.png",
+   "cls": "noun"
+  },
+  "ost": {
+   "label": "ost",
+   "img": "symbols/2541.png",
+   "cls": "noun"
+  },
+  "is": {
+   "label": "is",
+   "img": "symbols/2420.png",
+   "cls": "noun"
+  },
+  "grot": {
+   "label": "grøt",
+   "img": "symbols/2328.png",
+   "cls": "noun"
+  },
+  "gulrot": {
+   "label": "gulrot",
+   "img": "symbols/2619.png",
+   "cls": "noun"
+  },
+  "druer": {
+   "label": "druer",
+   "img": "symbols/3247.png",
+   "cls": "noun"
+  },
+  "vann": {
+   "label": "vann",
+   "img": "symbols/2248.png",
+   "cls": "noun"
+  },
+  "melk": {
+   "label": "melk",
+   "img": "symbols/2445.png",
+   "cls": "noun"
+  },
+  "saft": {
+   "label": "saft",
+   "img": "symbols/2962.png",
+   "cls": "noun"
+  },
+  "juice": {
+   "label": "juice",
+   "img": "symbols/2624.png",
+   "cls": "noun"
+  },
+  "kakao": {
+   "label": "kakao",
+   "img": "symbols/39636.png",
+   "cls": "noun"
+  },
+  "ball": {
+   "label": "ball",
+   "img": "symbols/2269.png",
+   "cls": "noun"
+  },
+  "klosser": {
+   "label": "klosser",
+   "img": "symbols/4921.png",
+   "cls": "noun"
+  },
+  "bil": {
+   "label": "bil",
+   "img": "symbols/2339.png",
+   "cls": "noun"
+  },
+  "bok": {
+   "label": "bok",
+   "img": "symbols/2364.png",
+   "cls": "noun"
+  },
+  "nettbrett": {
+   "label": "nettbrett",
+   "img": "symbols/28099.png",
+   "cls": "noun"
+  },
+  "sapebobler": {
+   "label": "såpebobler",
+   "img": "symbols/6945.png",
+   "cls": "noun"
+  },
+  "puslespill": {
+   "label": "puslespill",
+   "img": "symbols/2540.png",
+   "cls": "noun"
+  },
+  "tegne": {
+   "label": "tegne",
+   "img": "symbols/8088.png",
+   "cls": "verb"
+  },
+  "huske": {
+   "label": "huske",
+   "img": "symbols/39566.png",
+   "cls": "noun"
+  },
+  "sklie": {
+   "label": "sklie",
+   "img": "symbols/4759.png",
+   "cls": "noun"
+  },
+  "trampoline": {
+   "label": "trampoline",
+   "img": "symbols/23891.png",
+   "cls": "noun"
+  },
+  "synge": {
+   "label": "synge",
+   "img": "symbols/2315.png",
+   "cls": "verb"
+  },
+  "musikk": {
+   "label": "musikk",
+   "img": "symbols/2746.png",
+   "cls": "noun"
+  },
+  "kitle": {
+   "label": "kitle",
+   "img": "symbols/5480.png",
+   "cls": "verb"
+  },
+  "hund": {
+   "label": "hund",
+   "img": "symbols/2517.png",
+   "cls": "noun",
+   "sound": "voff voff"
+  },
+  "katt": {
+   "label": "katt",
+   "img": "symbols/2406.png",
+   "cls": "noun",
+   "sound": "mjau"
+  },
+  "ku": {
+   "label": "ku",
+   "img": "symbols/2609.png",
+   "cls": "noun",
+   "sound": "mø"
+  },
+  "gris": {
+   "label": "gris",
+   "img": "symbols/2327.png",
+   "cls": "noun",
+   "sound": "nøff nøff"
+  },
+  "sau": {
+   "label": "sau",
+   "img": "symbols/2489.png",
+   "cls": "noun",
+   "sound": "bæ"
+  },
+  "hest": {
+   "label": "hest",
+   "img": "symbols/2294.png",
+   "cls": "noun",
+   "sound": "ihaha"
+  },
+  "and": {
+   "label": "and",
+   "img": "symbols/2563.png",
+   "cls": "noun",
+   "sound": "kvakk kvakk"
+  },
+  "fugl": {
+   "label": "fugl",
+   "img": "symbols/2490.png",
+   "cls": "noun",
+   "sound": "pip pip"
+  },
+  "love": {
+   "label": "løve",
+   "img": "symbols/2449.png",
+   "cls": "noun",
+   "sound": "brøl"
+  },
+  "ugle": {
+   "label": "ugle",
+   "img": "symbols/2671.png",
+   "cls": "noun",
+   "sound": "ho ho"
+  },
+  "glad": {
+   "label": "glad",
+   "img": "symbols/3245.png",
+   "cls": "desc"
+  },
+  "lei-meg": {
+   "label": "lei meg",
+   "img": "symbols/2606.png",
+   "cls": "desc"
+  },
+  "sint": {
+   "label": "sint",
+   "img": "symbols/2374.png",
+   "cls": "desc"
+  },
+  "redd": {
+   "label": "redd",
+   "img": "symbols/2261.png",
+   "cls": "desc"
+  },
+  "sliten": {
+   "label": "sliten",
+   "img": "symbols/2314.png",
+   "cls": "desc"
+  },
+  "trott": {
+   "label": "trøtt",
+   "img": "symbols/6959.png",
+   "cls": "desc"
+  },
+  "do": {
+   "label": "do",
+   "img": "symbols/2430.png",
+   "cls": "noun"
+  },
+  "bleie": {
+   "label": "bleie",
+   "img": "symbols/2863.png",
+   "cls": "noun"
+  },
+  "vaske-hender": {
+   "label": "vaske hender",
+   "img": "symbols/30506.png",
+   "cls": "verb"
+  },
+  "bade": {
+   "label": "bade",
+   "img": "symbols/2271.png",
+   "cls": "verb"
+  },
+  "pusse-tenner": {
+   "label": "pusse tenner",
+   "img": "symbols/2326.png",
+   "cls": "verb"
+  },
+  "sove": {
+   "label": "sove",
+   "img": "symbols/2369.png",
+   "cls": "verb"
+  },
+  "pa-med-klaer": {
+   "label": "på med klær",
+   "img": "symbols/2781.png",
+   "cls": "verb"
+  },
+  "sko": {
+   "label": "sko",
+   "img": "symbols/2622.png",
+   "cls": "noun"
+  },
+  "mamma": {
+   "label": "mamma",
+   "img": "symbols/2458.png",
+   "cls": "noun"
+  },
+  "pappa": {
+   "label": "pappa",
+   "img": "symbols/2497.png",
+   "cls": "noun"
+  },
+  "sosken": {
+   "label": "søsken",
+   "img": "symbols/2423.png",
+   "cls": "noun"
+  },
+  "bestemor": {
+   "label": "bestemor",
+   "img": "symbols/2243.png",
+   "cls": "noun"
+  },
+  "bestefar": {
+   "label": "bestefar",
+   "img": "symbols/2244.png",
+   "cls": "noun"
+  },
+  "venn": {
+   "label": "venn",
+   "img": "symbols/2255.png",
+   "cls": "noun"
+  },
+  "laerer": {
+   "label": "lærer",
+   "img": "symbols/2457.png",
+   "cls": "noun"
+  },
+  "ute": {
+   "label": "ute",
+   "img": "symbols/5475.png",
+   "cls": "noun"
+  },
+  "hjemme": {
+   "label": "hjemme",
+   "img": "symbols/6964.png",
+   "cls": "noun"
+  },
+  "barnehage": {
+   "label": "barnehage",
+   "img": "symbols/39661.png",
+   "cls": "noun"
+  },
+  "bil-tur": {
+   "label": "bil",
+   "img": "symbols/2339.png",
+   "cls": "noun"
+  },
+  "butikk": {
+   "label": "butikk",
+   "img": "symbols/29993.png",
+   "cls": "noun"
+  },
+  "lekeplass": {
+   "label": "lekeplass",
+   "img": "symbols/2859.png",
+   "cls": "noun"
+  },
+  "seng": {
+   "label": "seng",
+   "img": "symbols/2304.png",
+   "cls": "noun"
+  },
+  "snakke": {
+   "label": "snakke",
+   "img": "symbols/6518.png",
+   "cls": "noun"
+  }
+ },
+ "boards": {
+  "hjem": {
+   "title": "Hjem",
+   "cols": 5,
+   "rows": 4,
+   "cells": [
+    "spise",
+    "drikke-v",
+    "leke-v",
+    "ga",
+    "se",
+    "apne",
+    "gi-meg",
+    "hei",
+    "ha-det",
+    "liker",
+    "liker-ikke",
+    "vondt",
+    "mat",
+    "drikke",
+    "leke",
+    "dyr",
+    "folelser",
+    "stell",
+    "folk",
+    "steder"
+   ]
+  },
+  "folelser": {
+   "title": "Følelser",
+   "cols": 5,
+   "rows": 4,
+   "cells": [
+    "tilbake",
+    "vondt",
+    "glad",
+    "lei-meg",
+    "sint",
+    "redd",
+    "sliten",
+    "trott",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "mat": {
+   "title": "Mat",
+   "cols": 5,
+   "rows": 4,
+   "cells": [
+    "tilbake",
+    "eple",
+    "banan",
+    "brod",
+    "kjeks",
+    "yoghurt",
+    "pasta",
+    "polse",
+    "ost",
+    "is",
+    "grot",
+    "gulrot",
+    "druer",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "drikke": {
+   "title": "Drikke",
+   "cols": 5,
+   "rows": 4,
+   "cells": [
+    "tilbake",
+    "vann",
+    "melk",
+    "saft",
+    "juice",
+    "kakao",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "leke": {
+   "title": "Leke",
+   "cols": 5,
+   "rows": 4,
+   "cells": [
+    "tilbake",
+    "ball",
+    "klosser",
+    "bil",
+    "bok",
+    "nettbrett",
+    "sapebobler",
+    "puslespill",
+    "tegne",
+    "huske",
+    "sklie",
+    "trampoline",
+    "synge",
+    "musikk",
+    "kitle",
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "dyr": {
+   "title": "Dyr",
+   "cols": 5,
+   "rows": 4,
+   "cells": [
+    "tilbake",
+    "hund",
+    "katt",
+    "ku",
+    "gris",
+    "sau",
+    "hest",
+    "and",
+    "fugl",
+    "love",
+    "ugle",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "stell": {
+   "title": "Stell",
+   "cols": 5,
+   "rows": 4,
+   "cells": [
+    "tilbake",
+    "do",
+    "bleie",
+    "vaske-hender",
+    "bade",
+    "pusse-tenner",
+    "sove",
+    "pa-med-klaer",
+    "sko",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "folk": {
+   "title": "Folk",
+   "cols": 5,
+   "rows": 4,
+   "cells": [
+    "tilbake",
+    "mamma",
+    "pappa",
+    "sosken",
+    "bestemor",
+    "bestefar",
+    "venn",
+    "laerer",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "steder": {
+   "title": "Steder",
+   "cols": 5,
+   "rows": 4,
+   "cells": [
+    "tilbake",
+    "ute",
+    "hjemme",
+    "barnehage",
+    "bil-tur",
+    "butikk",
+    "lekeplass",
+    "seng",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}
