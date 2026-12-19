@@ -18,6 +18,7 @@ Virker på iPad, iPhone, Android, Chromebook og PC. Ingen konto, ingen reklame, 
 - **Kjerneord** («jeg», «vil ha», «mer», «ferdig», «hjelp» …) ligger alltid på samme sted, og mappene Mat, Drikke, Leke, Dyr, Følelser, Stell, Folk og Steder har egne brett.
 - **Setningsstripe** i PECS-stil: «jeg vil ha» + bilde. Trykk på stripen for å høre hele setningen.
 - **Faser:** fase 1–2 (få store bilder), fase 3, fase 4 (setningsstripe, standard) og fase 5–6.
+- **Hudfarge:** velg lys eller mørk hud (med svart krøllete hår) på alle bilder med mennesker, så barnet kjenner seg igjen (Innstillinger → Hudfarge på personer).
 - **Rolig:** ingen blinking, ingen reklame, ingen lyder ved navigering.
 - **Ingen data sendes noe sted.** Appen virker uten nett etter første besøk.
 - **Lærer barnet å kommunisere:** en veileder for alle seks PECS-fasene, modellering for voksne, kommunikasjonsfristelser, treningsøkter med hint-nedtrapping og fremgang som kan deles med logoped.
@@ -93,7 +94,8 @@ Ingen byggesteg og ingen npm: vanlig HTML, CSS og ES-moduler.
 python3 -m http.server 8765        # åpne http://localhost:8765/
 python3 -I tools/build_symbols.py  # henter Mulberry-symboler og lager data/standard.json
 python3 -I tools/check.py          # validerer data/standard.json
-# tester: åpne http://localhost:8765/tools/test_export.html og tools/test_dagtavle.html (tittelen blir «ALLE BESTÅTT»)
+python3 -I tools/hudfarge.py       # lager hudfarge-variantene i symbols/hud-*/ og data/hud.json
+# tester: åpne http://localhost:8765/tools/test_export.html, tools/test_dagtavle.html og tools/test_hud.html (tittelen blir «ALLE BESTÅTT»)
 # produktsiden ligger i info/ (http://localhost:8765/info/)
 ```
 

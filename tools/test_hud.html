@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<base href="../">
+<title>kjører …</title>
+<body style="font:20px monospace;padding:20px"><pre id="out">kjører …</pre>
+<script type="module">
+// Skin tone: images of people swap to symbols/hud-<tone>/, everything else stays. Result in the title (ALLE BESTÅTT / FEIL).
+import { loadUser, getUser, saveSettings, loadVocab, kvSet } from "./js/store.js";
+const log = [];
+const check = (n, ok) => log.push((ok ? "PASS " : "FAIL ") + n);
+try {
+  await kvSet("user", null);
+  await loadUser();
+  let v = await loadVocab();
+  const jeg = Object.values(v.symbols).find((s) => s.imgRaw === "symbols/egne/jeg.svg");
+  check("light by default", jeg && jeg.img === "symbols/egne/jeg.svg");
+  await saveSettings({ hud: "mork" });
+  v = await loadVocab();
+  const by = (raw) => Object.values(v.symbols).find((s) => s.imgRaw === raw);
+  check("jeg is dark", by("symbols/egne/jeg.svg").img === "symbols/hud-mork/egne/jeg.svg");
+  check("raw path stays light", by("symbols/egne/jeg.svg").imgRaw === "symbols/egne/jeg.svg");
+  const pasta = by("symbols/mulberry/pasta.svg");
+  check("food untouched", !pasta || pasta.img === "symbols/mulberry/pasta.svg");
+  check("dark file exists", (await fetch("symbols/hud-mork/egne/jeg.svg")).ok && (await fetch("symbols/hud-mork/mulberry/eat-to.svg")).ok);
+  const b = v.bundled.find((x) => x.imgRaw === "symbols/egne/jeg.svg");
+  check("search shows dark, saves light", b && b.img.startsWith("symbols/hud-mork/") && b.imgRaw === "symbols/egne/jeg.svg");
+  getUser().symbols["u-x"] = { label: "x", cls: "noun", img: "symbols/hud-mork/egne/jeg.svg" };
+  await saveSettings({ hud: "lys" });
+  v = await loadVocab();
+  check("old dark path shown light again", v.symbols["u-x"].img === "symbols/egne/jeg.svg");
+} catch (e) { log.push("FAIL exception " + e); }
+await kvSet("user", null);
+const ok = log.every((l) => l.startsWith("PASS"));
+document.title = ok ? "ALLE BESTÅTT" : "FEIL";
+document.getElementById("out").textContent = document.title + "\n" + log.join("\n");
+</script>

@@ -149,3 +149,6 @@ body.modeller #app { outline: 5px solid #1f9d8a; outline-offset: -5px; }
 .coach .tools , .dagedit .tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .btnlink { font: inherit; padding: 8px 12px; border-radius: 10px; border: 2px solid #ccc; background: #fff; color: var(--ink); text-decoration: none; }
 .coach svg { width: 100%; height: auto; }
+.hudvalg { display: flex; flex-wrap: wrap; gap: 8px; }
+.hudvalg .hud { align-items: center; gap: 8px; border: 2px solid #e4dfd3; border-radius: 10px; padding: 4px 10px 4px 6px; }
+.hudvalg .hud img { width: 56px; height: 56px; }
