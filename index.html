@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Snakkebrett</title>
+<meta name="theme-color" content="#F6F4EF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Snakkebrett">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <div id="strip" hidden>
+    <div id="strip-cards" role="button" aria-label="Si setningen"></div>
+    <button id="strip-back" type="button" aria-label="Fjern siste">⌫</button>
+    <button id="strip-clear" type="button" aria-label="Tøm">✕</button>
+  </div>
+  <div id="core" hidden></div>
+  <div id="warn" hidden>Fant ingen norsk stemme på denne enheten. Se «Om».</div>
+  <main id="board"></main>
+  <footer><a href="om.html">Om Snakkebrett</a></footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
