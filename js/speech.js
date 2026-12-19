@@ -22,12 +22,32 @@ function pick() {
   }
 }
 
-export function initSpeech(settings) {
+export function configureSpeech(settings) {
   if (!("speechSynthesis" in window)) return;
   rate = Math.min(1.3, Math.max(0.5, settings.rate || 0.9));
   preferredURI = settings.voiceURI || null;
   pick();
+}
+
+export function initSpeech(settings) {
+  if (!("speechSynthesis" in window)) return;
+  configureSpeech(settings);
   speechSynthesis.addEventListener("voiceschanged", pick);
+}
+
+// Voices for the settings list, Norwegian first.
+export function listVoices() {
+  const isNo = (v) => /^(nb|no)/i.test(v.lang.replace("_", "-"));
+  return speechSynthesis.getVoices().slice().sort((a, b) => isNo(b) - isNo(a));
+}
+
+export function testVoice(uri, text) {
+  const v = speechSynthesis.getVoices().find((x) => x.voiceURI === uri);
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "nb-NO";
+  u.rate = rate;
+  speechSynthesis.speak(u);
 }
 
 export function hasNorwegianVoice() {

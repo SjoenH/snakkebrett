@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<base href="../">
+<title>kjører …</title>
+<body style="font:20px monospace;padding:20px"><pre id="out">kjører …</pre>
+<script type="module">
+// Round-trip test: write user data + a media blob, export, wipe, import, compare.
+// Open via the dev server (http://localhost:8765/tools/test_export.html). Result goes to the title and the page.
+import { loadUser, getUser, saveUser, kvGet, kvSet, mediaPut, mediaGet, mediaClear, loadVocab } from "./js/store.js";
+import { buildExport, applyImport, validateImport } from "./js/sync.js";
+const log = [];
+const check = (name, ok) => log.push((ok ? "PASS " : "FAIL ") + name);
+try {
+  await mediaClear();
+  await kvSet("user", null);
+  await loadUser();
+  const u = getUser();
+  u.symbols["u-test"] = { label: "Testord", cls: "noun", img: "media:m-test", sound: "lyd", fav: true };
+  u.boards["hjem"] = { cells: Array(20).fill(null) };
+  u.settings.firstThen = { first: "u-test", then: "eple", done: true };
+  await saveUser();
+  await mediaPut("m-test", new Blob(["hallo bilde"], { type: "image/jpeg" }));
+  const before = JSON.stringify(getUser());
+
+  const exported = JSON.parse(JSON.stringify(await buildExport(false)));
+  check("export has app/schema", exported.app === "snakkebrett" && exported.schema === 1);
+  check("export has media data URL", exported.media["m-test"].startsWith("data:image/jpeg;base64,"));
+
+  await mediaClear();
+  await kvSet("user", { schema: 1, symbols: {}, boards: {}, settings: {} });
+  check("wiped", (await mediaGet("m-test")) === undefined);
+
+  await applyImport(exported);
+  const after = await kvGet("user");
+  check("user data identical", JSON.stringify(after) === before);
+  const blob = await mediaGet("m-test");
+  check("media blob restored", blob && (await blob.text()) === "hallo bilde" && blob.type === "image/jpeg");
+  await loadUser();
+  const v = await loadVocab();
+  check("vocab merges imported symbol", v.symbols["u-test"] && v.symbols["u-test"].fav === true && v.symbols["u-test"].img.startsWith("blob:"));
+
+  for (const bad of [{ app: "x" }, { app: "snakkebrett", schema: 2, user: {} }, null]) {
+    let threw = false;
+    try { validateImport(bad); } catch (e) { threw = true; }
+    check("rejects " + JSON.stringify(bad), threw);
+  }
+  await mediaClear();
+  await kvSet("user", null);
+} catch (e) {
+  log.push("FAIL exception " + e);
+}
+const ok = log.every((l) => l.startsWith("PASS"));
+document.title = ok ? "ALLE BESTÅTT" : "FEIL";
+document.getElementById("out").textContent = document.title + "\n" + log.join("\n");
+</script>
