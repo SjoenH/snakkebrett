@@ -1,0 +1,79 @@
+/* Dagtavle: calm, only a short fade */
+#dagvis { position: fixed; inset: 0; z-index: 10; background: var(--bg); overflow: hidden; }
+.dag { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 12px 12px; position: relative; }
+.dback { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; align-self: flex-start; padding: 4px 12px 4px 4px;
+  border: 3px solid var(--folder); border-radius: 12px; background: var(--folder-t); font-weight: 700; cursor: pointer; flex: none; }
+.dback img { width: 40px; height: 40px; }
+.dadult { position: absolute; top: 10px; right: 12px; display: flex; gap: 6px; }
+.dadult button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 2px solid #ccc; background: #fff; }
+.drow { flex: 1; min-height: 0; display: flex; gap: 12px; align-items: stretch; }
+@media (orientation: portrait) { .drow { flex-direction: column; } }
+.dcard { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 0; min-height: 0; padding: 4px; cursor: pointer; background: var(--t, #fff); border: 6px solid var(--c, #ccc); border-radius: 16px;
+  animation: dfade .3s ease-out; }
+.dcard:focus-visible, .dtick:focus-visible { outline: 5px solid #5668af; outline-offset: 3px; }
+@keyframes dfade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dcard { animation: none; } }
+.dcard img:not(.endr) { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; pointer-events: none; }
+.dcard .dl { flex: none; font-weight: 700; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 0 .1em; }
+.dcard .tid { font-size: 14px; color: #555; }
+.dcard .endr { position: absolute; top: 4px; right: 4px; width: 34px; height: 34px; background: #fff; border-radius: 50%; border: 2px solid #8a8578; }
+.dcard .endr.txt { display: flex; align-items: center; justify-content: center; font-size: 22px; color: #5a554a; }
+.dcard .ferdigq { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 8px; padding: 0 10px; font-size: 18px; color: #6b6658; }
+.dcur { flex: 4 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.dcur .dcard.cur { flex: 1; border-width: 12px; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #8a8578; font-size: clamp(22px, 5vmin, 56px); }
+.dctl { flex: none; display: flex; align-items: center; justify-content: center; gap: 24px; height: clamp(70px, 16vmin, 140px); }
+@media (orientation: portrait) { .dcur { flex-direction: row; flex: 5 1 0; } .dctl { flex-direction: column; height: auto; width: clamp(80px, 20vmin, 160px); } }
+.dtimer { height: 100%; aspect-ratio: 1; max-height: 130px; max-width: 130px; }
+.dtimer .disc { width: 100%; height: 100%; display: block; }
+.dtimer.zero .disc circle:first-child { fill: #d9d9d9; }
+.dtick { all: unset; box-sizing: border-box; height: 100%; aspect-ratio: 1.6; max-height: 130px; display: flex; align-items: center; justify-content: center; gap: 4px;
+  border: 5px solid var(--desc); background: var(--desc-t); border-radius: 18px; cursor: pointer; font-size: 40px; color: #3a8a3a; font-weight: 700; }
+.dtick img { height: 80%; width: auto; }
+.dnext { flex: 2.2 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
+.dnext .dcard { flex: 1; font-size: clamp(16px, 3.4vmin, 36px); }
+.sa { text-align: center; font-weight: 700; color: #6b6658; font-size: clamp(16px, 3vmin, 30px); flex: none; }
+.dlater { flex: 1.6 1 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; min-width: 0; min-height: 0; }
+@media (orientation: portrait) { .dlater { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); } }
+.dlater .dcard { flex: 1 1 0; font-size: clamp(11px, 1.8vmin, 20px); }
+.dferdig { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; min-height: 0; max-width: 18%; }
+@media (orientation: portrait) { .dferdig { max-width: none; flex: 0 0 14%; } }
+.dfl { flex: 1; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+@media (orientation: portrait) { .dfl { flex-direction: row; } }
+.dfl .dcard { flex: 1 1 0; font-size: 12px; }
+.cap { text-align: center; font-size: 13px; color: #6b6658; font-weight: 700; flex: none; }
+.dcard.done { filter: grayscale(1); opacity: .5; }
+.dcard.faint { opacity: .5; }
+.dmsg { margin: auto; font-size: clamp(22px, 5vmin, 48px); font-weight: 700; color: #6b6658; text-align: center; }
+.dimorgen { flex: none; display: flex; gap: 8px; align-items: center; height: 18vmin; font-size: 18px; }
+.dimorgen .dcard { height: 100%; aspect-ratio: 1; font-size: 12px; }
+/* infoboard / TV */
+body.tvmode.idle { cursor: none; }
+.tv { padding-top: 0; gap: 14px; }
+.dband { flex: none; height: 2.2vh; margin: 0 -12px; }
+.dhead { flex: none; font-size: 5vh; }
+.tvmain { flex: 1; min-height: 0; display: flex; gap: 3vw; align-items: stretch; }
+.tvnow { flex: 3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; position: relative; }
+.tvnow .dcard.cur { flex: 1; border-width: 1.4vh; font-size: 7vh; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #8a8578; }
+.tvnow .dtimer { position: absolute; top: 12px; left: 12px; height: 14vh; }
+.tvnow .dtick { position: absolute; right: 12px; bottom: 14vh; height: 14vh; }
+.tvnext { flex: 1.3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.tvnext .dcard { flex: 1; font-size: 4.5vh; }
+.tvrest { flex: none; display: flex; gap: 8px; height: 19vh; }
+.tvrest .dcard { flex: 1 1 0; font-size: 2.4vh; border-width: .7vh; }
+.tvrest .dcard.here { outline: 5px solid #8a8578; outline-offset: 2px; }
+/* editor */
+.dagedit .dsteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dagedit .dsteps li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; border: 2px solid #e4dfd3; border-radius: 10px; padding: 4px 6px; }
+.dagedit .dsteps img { width: 40px; height: 40px; object-fit: contain; }
+.dagedit .dsteps b { min-width: 6em; flex: 1; font-size: 14px; }
+.dagedit .dsteps input[type=time] { width: 6.5em; } .dagedit .dsteps input[type=number] { width: 4.5em; } .dagedit .dsteps input[data-f=notat] { width: 7em; }
+.dagedit .dsteps input { font: inherit; font-size: 13px; padding: 4px; border: 2px solid #ccc; border-radius: 6px; }
+.dagedit .dsteps button { padding: 2px 8px; }
+.dagedit .endmark { font-size: 11px; background: #FFF3CD; border-radius: 6px; padding: 0 6px; }
+.dagedit .phases.wd { flex-wrap: wrap; }
+@media (orientation: portrait) {
+  .dctl { width: clamp(90px, 22vmin, 170px); gap: 16px; }
+  .dctl .dtick { height: auto; width: 100%; aspect-ratio: 1; max-height: none; }
+  .dctl .dtimer { height: auto; width: 100%; max-width: none; max-height: none; }
+}

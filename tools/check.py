@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate data/standard.json."""
-import json, os, sys
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLS = {"pronoun", "verb", "noun", "desc", "social", "neg", "folder"}
@@ -46,5 +46,17 @@ for b in B:
         err.append(f"veiledning: no fristelser for board {b}")
 if not 8 <= len(v.get("tips", [])) <= 14:
     err.append("veiledning: need 8-14 tips")
+ex = json.load(open(os.path.join(ROOT, "data/eksempeluke.json"), encoding="utf-8"))
+if set(ex) != {"ukedag", "helg"}:
+    err.append("eksempeluke: keys must be ukedag, helg")
+for part, lst in ex.items():
+    if not lst:
+        err.append(f"eksempeluke {part}: empty")
+    for st in lst:
+        if st["sym"] not in S or "to" in S[st["sym"]]:
+            err.append(f"eksempeluke {part}: bad sym {st['sym']}")
+src = open(os.path.join(ROOT, "js/dagtavle-store.js"), encoding="utf-8").read()
+if [m for m in re.findall(r'k: "(\w+)", navn', src)] != ["man", "tir", "ons", "tor", "fre", "lor", "son"]:
+    err.append("dagtavle-store: weekday keys must be man..son")
 print("OK" if not err else "\n".join(err))
 sys.exit(1 if err else 0)

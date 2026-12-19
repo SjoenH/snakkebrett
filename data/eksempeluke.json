@@ -1,0 +1,28 @@
+{
+  "ukedag": [
+    { "sym": "pa-med-klaer" },
+    { "sym": "spise", "notat": "frokost" },
+    { "sym": "pusse-tenner" },
+    { "sym": "bil-tur" },
+    { "sym": "barnehage" },
+    { "sym": "hjemme" },
+    { "sym": "spise", "notat": "middag" },
+    { "sym": "leke-v" },
+    { "sym": "bade" },
+    { "sym": "pusse-tenner" },
+    { "sym": "sove" }
+  ],
+  "helg": [
+    { "sym": "pa-med-klaer" },
+    { "sym": "spise", "notat": "frokost" },
+    { "sym": "pusse-tenner" },
+    { "sym": "ute" },
+    { "sym": "lekeplass" },
+    { "sym": "hjemme" },
+    { "sym": "spise", "notat": "middag" },
+    { "sym": "leke-v" },
+    { "sym": "bade" },
+    { "sym": "pusse-tenner" },
+    { "sym": "sove" }
+  ]
+}

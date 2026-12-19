@@ -5,6 +5,8 @@ import { initStrip, configureStrip, addToStrip } from "./strip.js";
 import { initAdult, adultTap, enterAdult, exitAdult, openEdit } from "./adult.js";
 import { openSettings } from "./settingsui.js";
 import { openFirstThen } from "./firstthen.js";
+import { openDag } from "./dagtavle-vis.js";
+import { openDagEditor } from "./dagtavle-edit.js";
 import { initLaere, openCoach, recordTap, applyGuide, startSession, setModelling } from "./laere.js";
 
 const $ = (id) => document.getElementById(id);
@@ -71,6 +73,9 @@ async function init() {
   attachTouch($("core"), onActivate, deb);
   initAdult(app);
   initLaere(app);
+  const showDag = (mode) => openDag(app, { mode, demo: params.get("demo") === "1" });
+  $("b-dag").addEventListener("click", () => openDagEditor(app, { onShow: () => showDag("dag") }));
+  $("f-dag").addEventListener("click", (e) => { e.preventDefault(); showDag("dag"); });
   $("b-settings").addEventListener("click", () => openSettings(app));
   $("b-first").addEventListener("click", () => openFirstThen(app, { onGiveToChild: () => { exitAdult(); } }));
 
@@ -89,6 +94,10 @@ async function init() {
   if (dbg === "trening") { startSession(1, params.get("demo") === "1"); }
   if (dbg === "fremgang") { enterAdult(); openCoach("fremgang", { demo: params.get("demo") === "1" }); }
   if (dbg === "modeller") setModelling(true);
+
+  if (dbg === "dagtavle") { enterAdult(); openDagEditor(app, { onShow: () => showDag("dag") }); }
+  if (params.get("vis") === "dag") showDag("dag");
+  if (params.get("vis") === "tavle") showDag("tavle");
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

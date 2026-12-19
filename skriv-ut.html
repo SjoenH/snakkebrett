@@ -27,7 +27,12 @@
   .strip .slot { flex: 1; height: var(--s); border: .4mm dotted #aaa; border-radius: 2.5mm; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 4mm; }
   .credit { font-size: 8pt; color: #666; margin-top: 8mm; }
   .pc, .cell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  @page { size: A4; margin: 10mm; }
+  .ptitle { margin: 0 0 4mm; }
+  .pocket { margin-top: 6mm; width: 70mm; height: 24mm; border: .5mm dashed #777; border-radius: 3mm; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 6mm; color: #777; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2mm; }
+  .wcol { display: flex; flex-direction: column; gap: 1mm; align-items: center; break-inside: avoid; }
+  .whead { width: 100%; text-align: center; font-weight: 700; font-size: 3.5mm; padding: 1mm 0; border-radius: 1.5mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wcol .cell { padding: .6mm; background: none; }
   @media print {
     .ctl, .noprint { display: none !important; }
     .sheetp { padding: 0; }

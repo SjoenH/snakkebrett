@@ -42,6 +42,19 @@ Appen er ikke bare en talende tavle. Veilederen i voksenmodus bygger på metoder
 
 Treningsøktene (**Selvstendig / Litt hjelp / Full hjelp**) gjør hint-nedtrappingen synlig. De vises bare for voksne, aldri for barnet. Appen foreslår «Klar for fase X?» når siste tre økter har minst 80 % selvstendige forsøk, men bytter aldri fase selv. Fremgang kan deles som CSV med logoped. Alt ligger bare på enheten.
 
+## Dagtavle
+
+Dagtavlen er et visuelt dagsprogram med de samme symbolene, stemmen og sikkerhetskopien som resten av appen.
+
+| Funn | Kilde | I appen |
+|---|---|---|
+| Visuelle aktivitetsplaner oppfyller kravene til evidensbasert praksis for personer med autisme. De gir mer oppgaveaktivitet og lettere overganger. | Knight, Sartini & Spriggs 2015 (systematisk oversikt); Steinbrenner mfl. 2020 (visuell støtte) | Barnet ser dagen som en rad med bilder, og hva som skjer nå og så. |
+| Strukturert undervisning (TEACCH): planen viser hva som skjer, hvor lenge og hva som kommer etterpå, og har et tydelig sted for «ferdig». | Mesibov & Shea | «Nå» og «så», valgfri tid i minutter, og en «Ferdig»-stripe der avkryssede bilder blir stående. |
+| Visuelle tidtakere gir mindre problematferd ved overganger. | Dettmer mfl. 2000 | Tiden vises som en rød sektor som blir mindre, uten tall og uten tikking. Tidtakeren krysser aldri av selv. |
+| Forbered barnet på endringer, i stedet for å overraske det. | Vanlig anbefaling i visuell støtte | Endrede steg får et lite «endring»-merke på forhånd. Rekkefølgen er alltid sann. |
+
+Rekkefølgen er viktigere enn klokka, så klokkeslett vises bare for voksne (og på TV hvis du slår det på). Ingen belønninger, stjerner eller poeng vises for barnet.
+
 ## Valg vi har tatt
 
 - **Nettapp (PWA)** som installeres på hjemskjermen på iPad, iPhone, Android, Chromebook og PC. Den virker uten nett etter første oppstart.
@@ -67,3 +80,6 @@ Treningsøktene (**Selvstendig / Litt hjelp / Full hjelp**) gjør hint-nedtrappi
 - Kasari, C. mfl. (2014). Communication interventions for minimally verbal children with autism: a sequential multiple assignment randomized trial. *J Am Acad Child Adolesc Psychiatry*, 53(6).
 - Steinbrenner, J. R. mfl. (2020). *Evidence-based practices for children, youth, and young adults with autism.* UNC, National Clearinghouse on Autism Evidence and Practice.
 - Wetherby, A. & Prizant, B. Communication temptations.
+- Knight, V., Sartini, E. & Spriggs, A. D. (2015). Evaluating visual activity schedules as evidence-based practice for individuals with autism spectrum disorders. *J Autism Dev Disord*, 45.
+- Mesibov, G. & Shea, V. (2010). The TEACCH program in the era of evidence-based practice. *J Autism Dev Disord*, 40.
+- Dettmer, S. mfl. (2000). Using visual schedules to ease transitions for students with autism. *Focus on Autism and Other Developmental Disabilities*, 15.

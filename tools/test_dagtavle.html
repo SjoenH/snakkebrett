@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<base href="../">
+<title>kjører …</title>
+<body style="font:20px monospace;padding:20px"><pre id="out">kjører …</pre>
+<script type="module">
+// Pure logic of the day schedule. Open via the dev server; the result is in the title (ALLE BESTÅTT / FEIL).
+import { emptyDt, dagForDt, lagreMalDt, lagreDagDt, tilbakestillDagDt, naaIndex, tick, untick, canTick, timerFrac, isoDate, weekKey } from "./js/dagtavle-store.js";
+const log = [];
+const check = (n, ok) => log.push((ok ? "PASS " : "FAIL ") + n);
+try {
+  const dt = emptyDt();
+  const mon = new Date(2026, 11, 21, 9, 30); // Monday 21 December 2026
+  check("weekday key is man", weekKey(mon) === "man" && weekKey(new Date(2026, 11, 27)) === "son");
+  const S = (id, extra) => Object.assign({ id, sym: "spise" }, extra);
+  lagreMalDt(dt, "man", [S("a"), S("b"), S("c")]);
+  check("template used when no override", dagForDt(dt, mon).steps.length === 3 && !dagForDt(dt, mon).endret);
+  lagreDagDt(dt, "2026-12-21", [S("c"), S("a"), S("n")]);
+  const d = dagForDt(dt, mon);
+  check("day override wins", d.endret && d.steps.map((s) => s.id).join("") === "can");
+  check("new and moved steps flagged", d.steps[2].endret === true && d.steps.filter((s) => s.endret).length >= 2);
+  check("other Monday still template", dagForDt(dt, new Date(2026, 11, 28)).steps.length === 3);
+  tilbakestillDagDt(dt, "2026-12-21");
+  check("tilbakestillDag back to template", dagForDt(dt, mon).steps.map((s) => s.id).join("") === "abc" && !dagForDt(dt, mon).endret);
+
+  const steps = [S("a", { start: "08:00" }), S("b", { start: "09:00" }), S("c", { start: "12:00" })];
+  check("nå: first not done", naaIndex(steps, { done: [] }, mon, false) === 0 && naaIndex(steps, { done: ["a"] }, mon, false) === 1);
+  check("nå: all done is -1", naaIndex(steps, { done: ["a", "b", "c"] }, mon, false) === -1);
+  check("nå: follows clock", naaIndex(steps, { done: [] }, mon, true) === 1 && naaIndex(steps, { done: ["a", "b"] }, new Date(2026, 11, 21, 12, 5), true) === 2);
+  check("nå: clock before first start falls back", naaIndex(steps, { done: [] }, new Date(2026, 11, 21, 7, 0), true) === 0);
+  check("nå: auto without times ignored", naaIndex([S("a"), S("b")], { done: ["a"] }, mon, true) === 1);
+
+  const map = {};
+  check("tick ok", tick(map, "x", "a", 10000) === true);
+  check("2 s cooldown blocks double tap", tick(map, "x", "b", 11000) === false && map.x.done.length === 1);
+  check("cooldown over", canTick(map.x, 12100) && tick(map, "x", "b", 12100) === true);
+  check("untick removes last", untick(map, "x") && map.x.done.join("") === "a");
+  check("timer shrinks", timerFrac({ min: 10 }, 1000, 1000 + 5 * 60000) === 0.5 && timerFrac({ min: 10 }, 1000, 99 * 60000) === 0 && timerFrac({}, 1000, 2000) === null);
+  check("isoDate local", isoDate(mon) === "2026-12-21");
+} catch (e) { log.push("FAIL exception " + e); }
+const ok = log.every((l) => l.startsWith("PASS"));
+document.title = ok ? "ALLE BESTÅTT" : "FEIL";
+document.getElementById("out").textContent = log.join("\n");
+</script>

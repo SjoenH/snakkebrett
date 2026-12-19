@@ -136,16 +136,16 @@ body.modeller #app { outline: 5px solid #1f9d8a; outline-offset: -5px; }
 #train span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #train button { font: inherit; font-size: 12px; min-height: 30px; padding: 2px 8px; border-radius: 6px; border: 1px solid #d8d3c8;
   background: transparent; color: #8a8578; touch-action: manipulation; }
-.coach .note { background: #E8F3FC; border-radius: 8px; padding: 6px 10px; margin: 0; font-size: 14px; }
-.coach .small { font-size: 12px; color: #6b6658; margin: 4px 0 0; }
+.coach .note , .dagedit .note { background: #E8F3FC; border-radius: 8px; padding: 6px 10px; margin: 0; font-size: 14px; }
+.coach .small , .dagedit .small { font-size: 12px; color: #6b6658; margin: 4px 0 0; }
 .coach .suggest { background: #EDF8E7; border-radius: 8px; padding: 6px 10px; margin: 0; font-weight: 700; }
 .coach .vcard { border: 2px solid #e4dfd3; border-radius: 10px; padding: 8px 12px; }
 .coach .vcard h3 { margin: 0 0 4px; font-size: 16px; }
 .coach .vcard p, .coach .vcard ol, .coach .vcard ul { margin: 4px 0; font-size: 14px; line-height: 1.4; }
 .coach .vcard ol, .coach .vcard ul { padding-left: 20px; }
-.coach .phases { display: flex; gap: 6px; }
-.coach .phases button { flex: 1; font-weight: 700; }
-.coach .phases button.on { background: #5668af; color: #fff; border-color: #5668af; }
-.coach .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.coach .phases , .dagedit .phases { display: flex; gap: 6px; }
+.coach .phases button , .dagedit .phases button { flex: 1; font-weight: 700; }
+.coach .phases button.on , .dagedit .phases button.on { background: #5668af; color: #fff; border-color: #5668af; }
+.coach .tools , .dagedit .tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .btnlink { font: inherit; padding: 8px 12px; border-radius: 10px; border: 2px solid #ccc; background: #fff; color: var(--ink); text-decoration: none; }
 .coach svg { width: 100%; height: auto; }
