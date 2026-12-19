@@ -60,7 +60,13 @@ body.tvmode.idle { cursor: none; }
 .tvnext { flex: 1.3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .tvnext .dcard { flex: 1; font-size: 4.5vh; }
 .tvrest { flex: none; display: flex; gap: 8px; height: 19vh; }
-.tvrest .dcard { flex: 1 1 0; font-size: 2.4vh; border-width: .7vh; }
+.tvrest .dcard { flex: 1 1 0; font-size: 2.4vh; border-width: .7vh; container-type: inline-size; }
+/* small cards: whole words on up to three lines, never "…" and never hyphenated (a child reads whole words) */
+.dcard.sm .dl { white-space: normal; text-overflow: clip; overflow-wrap: normal; line-height: 1.1;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+/* TV strip and "later" grid: each label shrinks only as much as its longest word (--n letters, set in dagtavle-vis.js) needs */
+.dlater .dcard { container-type: inline-size; }
+.tvrest .dcard .dl, .dlater .dcard .dl { font-size: min(1em, calc(100cqi / (var(--n, 8) * .72))); }
 .tvrest .dcard.here { outline: 5px solid #8a8578; outline-offset: 2px; }
 /* editor */
 .dagedit .dsteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
