@@ -13,6 +13,7 @@ export function makeCard(id, sym, showLabels) {
     const l = document.createElement("span");
     l.className = "lbl";
     l.textContent = sym.label;
+    l.style.setProperty("--n", Math.max(4, ...String(sym.label).split(/\s+/).map((w) => w.length))); // see .lbl in app.css
     b.append(l);
   }
   if (sym.fav) {
