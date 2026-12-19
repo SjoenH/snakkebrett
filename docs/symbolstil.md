@@ -25,7 +25,7 @@ Våre egne symboler ligger i `symbols/egne/` og skal se ut som de hører sammen 
 
 ## Barnefiguren
 
-Brukes i glad, lei-meg, sint, redd, trott, vondt, liker, ikke-liker, ha-det og venn. Et fireårings proporsjoner (hodet cirka 40 % av høyden), rundt ansikt, kort hår, enkel t-skjorte, kjønnsnøytral. Samme hodeform og trekk i alle symboler. Bare uttrykk og kroppsholdning endres. Overdriv følelsen med øyenbryn og munn pluss en kroppshint (redd: hendene opp ved ansiktet, sint: knyttnever og brynene ned, lei meg: tåre, trøtt: halvlukkede øyne og gjesp, vondt: hånd på magen med smertestreker).
+Brukes i jeg (peker på egen brystkasse), vil-ha (begge armer ut, åpne hender, ivrig ansikt), glad, lei-meg, sint, redd, trott, vondt, liker, ikke-liker, ha-det og venn. Et fireårings proporsjoner (hodet cirka 40 % av høyden), rundt ansikt, kort hår, enkel t-skjorte, kjønnsnøytral. Samme hodeform og trekk i alle symboler. Bare uttrykk og kroppsholdning endres. Overdriv følelsen med øyenbryn og munn pluss en kroppshint (redd: hendene opp ved ansiktet, sint: knyttnever og brynene ned, lei meg: tåre, trøtt: halvlukkede øyne og gjesp, vondt: hånd på magen med smertestreker).
 
 ## Test
 

@@ -14,12 +14,12 @@
  "symbols": {
   "jeg": {
    "label": "jeg",
-   "img": "symbols/mulberry/i.svg",
+   "img": "symbols/egne/jeg.svg",
    "cls": "pronoun"
   },
   "vil-ha": {
    "label": "vil ha",
-   "img": "symbols/mulberry/want-to.svg",
+   "img": "symbols/egne/vil-ha.svg",
    "cls": "verb"
   },
   "mer": {

@@ -7,6 +7,8 @@
 | `symbols/egne/` | CC BY-SA 4.0 | © Snakkebrett-bidragsytere |
 | `icons/` | CC BY-SA 4.0 | © Snakkebrett-bidragsytere |
 
+`symbols/egne/` inneholder blant annet jeg og vil-ha (barnefiguren), som erstatter Mulberrys bokstav «I» og «want, to».
+
 Alle symbolene kan gjenbrukes fritt, også kommersielt, så lenge du krediterer og deler endringer under samme lisens (CC BY-SA 4.0). Lisensteksten ligger i `symbols/mulberry/LICENSE.txt` og `symbols/egne/LICENSE.txt`.
 
 ## ARASAAC

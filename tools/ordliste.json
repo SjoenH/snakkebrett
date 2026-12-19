@@ -4,14 +4,14 @@
   "label": "jeg",
   "cls": "pronoun",
   "board": "core",
-  "src": "mulberry:I"
+  "src": "egen:jeg"
  },
  {
   "id": "vil-ha",
   "label": "vil ha",
   "cls": "verb",
   "board": "core",
-  "src": "mulberry:want_,_to"
+  "src": "egen:vil-ha"
  },
  {
   "id": "mer",
