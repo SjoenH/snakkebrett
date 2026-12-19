@@ -120,7 +120,7 @@
   },
   "drikke": {
    "label": "Drikke",
-   "img": "symbols/mulberry/drinks.svg",
+   "img": "symbols/mulberry/water.svg",
    "cls": "folder",
    "to": "drikke"
   },
