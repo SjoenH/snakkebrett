@@ -39,7 +39,7 @@ Ingen byggesteg og ingen npm: vanlig HTML, CSS og ES-moduler.
 
 ```sh
 python3 -m http.server 8765        # åpne http://localhost:8765/
-python3 -I tools/build_symbols.py  # henter symboler fra ARASAAC og lager data/standard.json
+python3 -I tools/build_symbols.py  # henter Mulberry-symboler og lager data/standard.json
 python3 -I tools/check.py          # validerer data/standard.json
 ```
 
@@ -49,4 +49,8 @@ Testparametere: `?board=dyr&fase=fase1-2`.
 
 Koden er MIT-lisensiert, se [LICENSE](LICENSE).
 
-**Symbolene er © ARASAAC (Government of Aragón), forfatter Sergio Palao, og brukes under CC BY-NC-SA 4.0. Kun ikke-kommersiell bruk.** Se [arasaac.org](https://arasaac.org).
+**Symbolene** er [Mulberry-symboler](https://github.com/mulberrysymbols/mulberry-symbols) (CC BY-SA 4.0, © Steve Lee) og våre egne norske symboler (CC BY-SA 4.0, © Snakkebrett-bidragsytere). Alt kan gjenbrukes fritt, også kommersielt, med kreditering. Detaljer i [docs/LISENSER.md](docs/LISENSER.md).
+
+## Bidra med symboler
+
+Vil du tegne et symbol? Følg [docs/symbolstil.md](docs/symbolstil.md), legg SVG-filen i `symbols/egne/` og send en pull request.

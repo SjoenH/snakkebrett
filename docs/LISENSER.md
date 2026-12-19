@@ -1,0 +1,14 @@
+# Lisenser
+
+| Del | Lisens | Opphav |
+| --- | --- | --- |
+| Kode (`index.html`, `css/`, `js/`, `sw.js`, `tools/`) | MIT, se [LICENSE](../LICENSE) | Snakkebrett-forfatterne |
+| `symbols/mulberry/` | CC BY-SA 4.0 | © Steve Lee, [mulberrysymbols/mulberry-symbols](https://github.com/mulberrysymbols/mulberry-symbols), commit `fa94a93ca1b5357c0b6e0d9f8a81c426a1dfefdf` |
+| `symbols/egne/` | CC BY-SA 4.0 | © Snakkebrett-bidragsytere |
+| `icons/` | CC BY-SA 4.0 | © Snakkebrett-bidragsytere |
+
+Alle symbolene kan gjenbrukes fritt, også kommersielt, så lenge du krediterer og deler endringer under samme lisens (CC BY-SA 4.0). Lisensteksten ligger i `symbols/mulberry/LICENSE.txt` og `symbols/egne/LICENSE.txt`.
+
+## ARASAAC
+
+ARASAAC-symboler (CC BY-NC-SA 4.0, © Government of Aragón, forfatter Sergio Palao) er **ikke lenger med i repoet**. De fantes i de første commitene, og ligger fortsatt i git-historikken (kun ikke-kommersiell bruk, med kreditering). Senere kan voksenmodus tilby et *valgfritt* søk på nett i ARASAAC.

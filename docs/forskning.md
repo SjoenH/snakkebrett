@@ -31,7 +31,7 @@ Kort oppsummering av hva studier og eksisterende ASK-apper (alternativ og supple
 ## Valg vi har tatt
 
 - **Nettapp (PWA)** som installeres på hjemskjermen på iPad, iPhone, Android, Chromebook og PC. Den virker uten nett etter første oppstart.
-- **ARASAAC-symboler** med norske (bokmål) søkeord, pluss egne bilder tatt med kamera. Ekte bilder er ofte lettest å kjenne igjen for små barn.
+- **Mulberry-symboler (CC BY-SA) + egne norske symboler.** Alt kan gjenbrukes fritt, også kommersielt, med kreditering. Egne bilder tatt med kamera kommer senere, for ekte bilder er ofte lettest å kjenne igjen for små barn.
 - **Tale ved hvert trykk**: ordet sies med norsk talesyntese (nb-NO). En voksen kan spille inn sin egen stemme, eller en lyd som passer bildet (hunden sier «voff»).
 - **Rolig design**: ingen blinking, ingen reklame, ingen belønningsanimasjoner, store trykkflater og ingen konto.
 - **Ingen data forlater enheten.** Brettene flyttes mellom enheter med en eksportfil, slik at oppsettet blir helt likt overalt.
