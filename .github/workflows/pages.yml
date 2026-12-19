@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir _site
-          cp -r index.html om.html manifest.webmanifest sw.js css js data symbols icons _site/
+          cp -r index.html om.html skriv-ut.html manifest.webmanifest sw.js css js data symbols icons info _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

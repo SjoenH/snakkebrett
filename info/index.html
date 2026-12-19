@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snakkebrett – bilder som snakker</title>
+<meta name="description" content="Snakkebrett er et gratis norsk kommunikasjonsbrett (ASK) for barn som ikke snakker ennå. Bygget på PECS og forskning. Virker på iPad, Android og PC, uten nett, uten konto og uten reklame.">
+<meta property="og:title" content="Snakkebrett – bilder som snakker">
+<meta property="og:description" content="Gratis norsk kommunikasjonsbrett for barn som ikke snakker ennå. Bygget på PECS og forskning.">
+<meta property="og:image" content="bilder/brett.png">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #F6F4EF; --ink: #222; --soft: #5f5a4e; --line: #e4dfd3;
+    --pronoun: #FFE680; --pronoun-t: #FFF8D6;
+    --verb: #B5E3A1; --verb-t: #EDF8E7;
+    --noun: #FFCC99; --noun-t: #FFEFDF;
+    --desc: #A9D3F5; --desc-t: #E8F3FC;
+    --social: #F7B8D2; --social-t: #FDEBF3;
+    --neg: #F4A3A3; --neg-t: #FCE7E7;
+    --folder: #D9D2E9; --folder-t: #F3F0F8;
+    --accent: #2f6b3a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; }
+  a { color: var(--accent); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: rgba(246,244,239,.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; }
+  nav.links { margin-left: auto; display: flex; gap: 18px; font-size: 16px; }
+  nav.links a { color: var(--soft); text-decoration: none; }
+  nav.links a:hover { color: var(--ink); text-decoration: underline; }
+  @media (max-width: 720px) { nav.links a:not(.keep) { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 14px; font-weight: 700;
+    text-decoration: none; font-size: 18px; border: 4px solid var(--verb); background: var(--verb-t); color: var(--ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { filter: brightness(.97); }
+  .btn:focus-visible, a:focus-visible { outline: 4px solid #5668af; outline-offset: 3px; }
+
+  .hero { padding: 56px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.02em; }
+  .lead { font-size: 21px; color: #3a362e; margin: 0 0 26px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; font-size: 15px; }
+  .pills li { padding: 4px 12px; border-radius: 999px; background: #fff; border: 2px solid var(--line); color: var(--soft); }
+  .shots { position: relative; padding-right: 70px; padding-bottom: 30px; }
+  .shots .tablet { border-radius: 22px; border: 12px solid #2b2b2b; box-shadow: 0 18px 40px rgba(60,50,30,.18); overflow: hidden; }
+  .shots .phone { position: absolute; right: 0; bottom: 0; width: 30%; border-radius: 22px; border: 8px solid #2b2b2b;
+    box-shadow: 0 14px 30px rgba(60,50,30,.25); overflow: hidden; background: var(--bg); }
+
+  section { padding: 56px 0; }
+  section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.01em; }
+  .intro { font-size: 20px; color: #3a362e; max-width: 760px; margin: 0 0 32px; }
+  h3 { font-size: 21px; margin: 0 0 6px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .tile { background: var(--t, #fff); border: 5px solid var(--c, var(--line)); border-radius: 16px; padding: 20px 22px; }
+  .tile p { margin: 0; color: #3a362e; font-size: 17px; }
+  .c-pronoun { --c: var(--pronoun); --t: var(--pronoun-t); }
+  .c-verb { --c: var(--verb); --t: var(--verb-t); }
+  .c-noun { --c: var(--noun); --t: var(--noun-t); }
+  .c-desc { --c: var(--desc); --t: var(--desc-t); }
+  .c-social { --c: var(--social); --t: var(--social-t); }
+  .c-folder { --c: var(--folder); --t: var(--folder-t); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .split.rev > :first-child { order: 2; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .split.rev > :first-child { order: 0; } }
+  .frame { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(60,50,30,.12); overflow: hidden; background: var(--bg); }
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { padding: 6px 0 6px 34px; position: relative; }
+  ul.check li::before { content: "✓"; position: absolute; left: 4px; top: 5px; font-weight: 800; color: var(--accent); }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 22px; position: relative; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--pronoun); font-weight: 800; margin-bottom: 10px; }
+
+  table.res { width: 100%; border-collapse: collapse; font-size: 17px; }
+  table.res th, table.res td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  table.res th { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--soft); }
+  table.res td:last-child { color: var(--soft); font-size: 15px; white-space: nowrap; }
+  @media (max-width: 700px) { table.res td:last-child { white-space: normal; } }
+
+  .note { background: var(--desc-t); border: 3px solid var(--desc); border-radius: 16px; padding: 18px 22px; font-size: 17px; }
+  footer.bottom { padding: 36px 0 48px; color: var(--soft); font-size: 15px; }
+  footer.bottom p { margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../icons/icon.svg" alt="">Snakkebrett</a>
+    <nav class="links" aria-label="Innhold">
+      <a href="#funksjoner">Funksjoner</a>
+      <a href="#laering">Læring</a>
+      <a href="#dagtavle">Dagtavle</a>
+      <a href="#forskning">Forskning</a>
+      <a href="#kom-i-gang" class="keep">Kom i gang</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Bilder som snakker.</h1>
+      <p class="lead">Snakkebrett er et gratis norsk kommunikasjonsbrett for barn som ikke snakker ennå. Barnet trykker på et bilde, og appen sier ordet høyt. Det er bygget på PECS og på det forskningen sier om hvordan barn lærer å kommunisere.</p>
+      <div class="ctas">
+        <a class="btn primary" href="../">Åpne Snakkebrett</a>
+        <a class="btn" href="#kom-i-gang">Slik installerer du</a>
+      </div>
+      <ul class="pills">
+        <li>iPad og iPhone</li><li>Android</li><li>PC og Chromebook</li><li>Virker uten nett</li><li>Ingen konto</li><li>Ingen reklame</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <img class="tablet" src="bilder/brett.png" width="1180" height="800" alt="Snakkebrett på nettbrett: setningsstripe med «jeg vil ha», en rad med kjerneord som mer, ferdig, hjelp, stopp, ja og nei, og store bilder for spise, drikke, leke og mappene Mat, Drikke, Dyr og Følelser.">
+      <img class="phone" src="bilder/mobil.png" width="390" height="830" alt="Det samme brettet på mobil, med bildene på de samme plassene.">
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="hvem">
+  <div class="wrap">
+    <h2>For barn som trenger bilder for å si det de vil</h2>
+    <p class="intro">Snakkebrett ble laget for en fireåring med autisme som ikke snakker og som bruker PECS-perm. Det passer for alle som trenger alternativ og supplerende kommunikasjon (ASK), og for de voksne rundt dem.</p>
+    <div class="grid">
+      <div class="tile c-pronoun"><h3>Barnet</h3><p>Store, rolige bilder som alltid ligger på samme sted. Trykk, og appen sier ordet. Ingen blinking, ingen lyder ved navigering, ingen belønningsanimasjoner.</p></div>
+      <div class="tile c-verb"><h3>Foreldre</h3><p>En veileder som viser hva du gjør i hver PECS-fase, og hvordan du modellerer på brettet hjemme, ved middagsbordet og i leken.</p></div>
+      <div class="tile c-desc"><h3>Barnehage og logoped</h3><p>Samme oppsett på alle enheter, utskrivbare PECS-kort som ser ut som appen, og fremgang som kan deles med logoped eller PPT.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="funksjoner">
+  <div class="wrap">
+    <h2>Hva Snakkebrett gjør</h2>
+    <p class="intro">Fargene på kantene følger ordklassene, slik mange ASK-tavler gjør: gult for personer, grønt for handlinger, oransje for ting, blått for beskrivelser og rosa for sosiale ord.</p>
+    <div class="grid">
+      <div class="tile c-noun"><h3>Ord og lyd</h3><p>Hver knapp sier ordet med norsk stemme. Dyrene sier også lyden sin: «Hund … voff voff». Du kan spille inn din egen stemme eller den ekte lyden.</p></div>
+      <div class="tile c-verb"><h3>Faste plasser</h3><p>Hvert bilde ligger på samme sted på alle skjermer, så barnet kan lære plasseringen i kroppen. Ord skjules i stedet for å flyttes.</p></div>
+      <div class="tile c-pronoun"><h3>Kjerneord og setninger</h3><p>«jeg», «vil ha», «mer», «ferdig», «hjelp», «stopp» ligger alltid øverst. Setningsstripen bygger «jeg vil ha eple» som i PECS-permen.</p></div>
+      <div class="tile c-desc"><h3>Alle PECS-faser</h3><p>Fra ett stort favorittbilde i fase 1 til setninger og kommentarer i fase 5–6. Brettet vokser med barnet.</p></div>
+      <div class="tile c-social"><h3>Egne bilder</h3><p>Ta bilde av barnets egen kopp, bamse eller barnehagedør. Ekte bilder er ofte lettest å kjenne igjen for små barn.</p></div>
+      <div class="tile c-folder"><h3>Skriv ut PECS-kort</h3><p>Skriv ut kortene og setningsstripen i 5 cm PECS-størrelse, med de samme symbolene som i appen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="laering">
+  <div class="wrap split">
+    <div>
+      <h2>Lærer barnet å kommunisere, ikke bare å trykke</h2>
+      <p class="intro">En talende tavle alene er ikke nok. Barn lærer når voksne viser hvordan, og når hjelpen trappes ned i små steg. Veilederen i voksenmodus bygger på metodene med best dokumentasjon.</p>
+      <ul class="check">
+        <li><b>Modellering:</b> voksne trykker og snakker på samme brett. Trykkene telles ikke som barnets, og «Vis veien» viser hvor ordet ligger.</li>
+        <li><b>Seks faser</b> med mål, trinn, hva du bør unngå og når det er tid for neste fase.</li>
+        <li><b>Kommunikasjonsfristelser</b> for hvert brett: små situasjoner der barnet har en grunn til å be om noe.</li>
+        <li><b>Treningsøkter</b> med Selvstendig, Litt hjelp og Full hjelp, så du ser at hjelpen kan trappes ned.</li>
+        <li><b>Fremgang</b> som kan deles med logoped som en fil. Appen foreslår neste fase, men bytter aldri selv.</li>
+      </ul>
+    </div>
+    <img class="frame" src="bilder/kort.png" width="1180" height="760" alt="Utskriftsside med PECS-kort i 5 cm: en setningsstripe med «jeg» og «vil ha», og kort for eple, banan, brød, kjeks, yoghurt, pasta, pølse, ost, is og grøt.">
+  </div>
+</section>
+
+<section id="dagtavle">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <h2>Dagtavle: hva skjer nå, og hva skjer så?</h2>
+        <p class="intro">Et visuelt dagsprogram med de samme symbolene og den samme stemmen. Det gjør overgangene lettere, også når dagen blir annerledes.</p>
+        <ul class="check">
+          <li>Stort «nå»-bilde, mindre «så»-bilde, og resten av dagen under.</li>
+          <li>Barnet krysser av selv. Ferdige steg samles i en egen stripe.</li>
+          <li>Tidtaker som en rød sektor som krymper, uten tall og uten tikking.</li>
+          <li>Faste ukedager, og endringer for én dag merkes på forhånd.</li>
+          <li>TV- og veggvisning som kan leses på tre meters avstand. «Følg klokka» holder flere skjermer i takt.</li>
+        </ul>
+      </div>
+      <img class="frame" src="bilder/dag.png" width="1180" height="820" alt="Dagtavle på nettbrett: «på med klær» som stort nå-bilde, «spise» som så-bilde, og resten av dagen med pusse tenner, ute, lekeplass, hjemme, leke, bade og sove.">
+    </div>
+    <img class="frame" style="margin-top:36px" src="bilder/tavle.png" width="1280" height="720" alt="Dagtavle på TV med ukedag og dato øverst, stort nå-bilde, så-bilde og hele dagen som en stripe nederst.">
+  </div>
+</section>
+
+<section class="alt" id="forskning">
+  <div class="wrap">
+    <h2>Bygget på forskning</h2>
+    <p class="intro">Valgene i appen følger det studiene sier. Her er de viktigste funnene. Hele oversikten med kilder ligger i <a href="https://github.com/ahmedoabdi/snakkebrett/blob/main/docs/forskning.md">forskningsnotatet</a>.</p>
+    <table class="res">
+      <thead><tr><th>Funn</th><th>I Snakkebrett</th><th>Kilde</th></tr></thead>
+      <tbody>
+        <tr><td>PECS øker spontan kommunikasjon hos barn med autisme, sterkest for å be om ting.</td><td>Appen følger PECS-fasene.</td><td>Howlin mfl. 2007</td></tr>
+        <tr><td>ASK hemmer ikke tale. Ofte gir det en liten økning.</td><td>Tale ved hvert trykk, brukt sammen med vanlig tale.</td><td>Schlosser &amp; Wendt 2008</td></tr>
+        <tr><td>Når voksne modellerer på brettet, forstår og uttrykker barna mer.</td><td>Modelleringsmodus og «Vis veien».</td><td>Sennott, Light &amp; McNaughton 2016</td></tr>
+        <tr><td>Bildekort og nettbrett gir omtrent like stor fremgang.</td><td>Appen ligner PECS-permen, og kortene kan skrives ut.</td><td>Gilroy mfl. 2018</td></tr>
+        <tr><td>Faste plasser gjør trykket til en innøvd bevegelse.</td><td>Knapper flytter seg aldri.</td><td>LAMP-prinsippet</td></tr>
+        <tr><td>Visuelle dagsplaner gir lettere overganger.</td><td>Dagtavle med nå, så og tidtaker.</td><td>Knight mfl. 2015</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="personvern">
+  <div class="wrap split">
+    <div>
+      <h2>Ingen data forlater enheten</h2>
+      <p class="intro">Snakkebrett har ingen konto, ingen server og ingen sporing. Alt du legger inn, også bilder og opptak, ligger bare på enheten.</p>
+      <ul class="check">
+        <li>Virker uten nett etter første besøk.</li>
+        <li>Flytt oppsettet til barnehagen med en eksportfil, så blir brettet likt overalt.</li>
+        <li>Voksenmodus er låst bak et langt trykk og en kode, så barnet ikke endrer noe ved et uhell.</li>
+        <li>Det eneste nettkallet er et valgfritt bildesøk i ARASAAC, og bare i voksenmodus.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Snakkebrett erstatter ikke fagfolk</h3>
+      <p>Appen er et supplement til oppfølging fra logoped, PPT, Statped og NAV Hjelpemiddelsentral. Bestem oppsettet sammen med dem og barnehagen, og del gjerne fremgangen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="kom-i-gang">
+  <div class="wrap">
+    <h2>Kom i gang</h2>
+    <p class="intro">Snakkebrett er en nettapp. Du installerer den fra nettleseren, uten App Store eller Google Play.</p>
+    <ol class="steps">
+      <li><h3>Åpne appen</h3><p><a href="../">Åpne Snakkebrett</a> på enheten barnet skal bruke.</p></li>
+      <li><h3>Legg den på hjemskjermen</h3><p><b>iPad/iPhone:</b> Safari → Del → Legg til på Hjem-skjerm. <b>Android:</b> meny → Installer app. <b>PC:</b> installer-ikonet i adressefeltet.</p></li>
+      <li><h3>Sjekk norsk stemme</h3><p><b>iPad/iPhone:</b> Innstillinger → Tilgjengelighet → Opplest innhold → Stemmer → Norsk. <b>Android:</b> Google Talesyntese → Norsk.</p></li>
+      <li><h3>Start med favorittene</h3><p>Finn det barnet liker best, merk det med ★ i voksenmodus, og følg Veilederen fra fase 1.</p></li>
+    </ol>
+    <p class="ctas" style="margin-top:28px"><a class="btn primary" href="../">Åpne Snakkebrett</a>
+      <a class="btn" href="https://github.com/ahmedoabdi/snakkebrett#readme">Les hele bruksanvisningen</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <p><b>Snakkebrett</b> er gratis og åpen kildekode. <a href="https://github.com/ahmedoabdi/snakkebrett">Kildekoden ligger på GitHub</a>, der du også kan melde feil eller bidra med symboler.</p>
+    <p>Koden er MIT-lisensiert. Symbolene er <a href="https://github.com/mulberrysymbols/mulberry-symbols">Mulberry-symboler</a> (CC BY-SA 4.0, © Steve Lee) og Snakkebretts egne norske symboler (CC BY-SA 4.0).</p>
+  </div>
+</footer>
+</body>
+</html>
