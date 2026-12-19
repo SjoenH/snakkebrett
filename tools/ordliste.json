@@ -2,835 +2,779 @@
  {
   "id": "jeg",
   "label": "jeg",
-  "search": "jeg",
   "cls": "pronoun",
   "board": "core",
-  "en": "I"
+  "src": "mulberry:I"
  },
  {
   "id": "vil-ha",
   "label": "vil ha",
-  "search": "ville",
   "cls": "verb",
   "board": "core",
-  "en": "want"
+  "src": "mulberry:want_,_to"
  },
  {
   "id": "mer",
   "label": "mer",
-  "search": "mer",
   "cls": "desc",
   "board": "core",
-  "en": "more"
+  "src": "egen:mer"
  },
  {
   "id": "ferdig",
   "label": "ferdig",
-  "search": "ferdig",
   "cls": "desc",
   "board": "core",
-  "en": "finished",
-  "aid": 5358
+  "src": "egen:ferdig"
  },
  {
   "id": "hjelp",
   "label": "hjelp",
-  "search": "hjelp",
   "cls": "verb",
   "board": "core",
-  "en": "help",
-  "aid": 4570
+  "src": "mulberry:help_,_to"
  },
  {
   "id": "stopp",
   "label": "stopp",
-  "search": "stoppe",
   "cls": "neg",
   "board": "core",
-  "en": "stop",
-  "aid": 7195
+  "src": "egen:stopp"
  },
  {
   "id": "ja",
   "label": "ja",
-  "search": "ja",
   "cls": "social",
   "board": "core",
-  "en": "yes"
+  "src": "egen:ja"
  },
  {
   "id": "nei",
   "label": "nei",
-  "search": "nei",
   "cls": "neg",
   "board": "core",
-  "en": "no"
+  "src": "egen:nei"
  },
  {
   "id": "spise",
   "label": "spise",
-  "search": "spise",
   "cls": "verb",
   "board": "hjem",
-  "en": "eat"
+  "src": "mulberry:eat_,_to"
  },
  {
   "id": "drikke-v",
   "label": "drikke",
-  "search": "drikke",
   "cls": "verb",
   "board": "hjem",
-  "en": "drink"
+  "src": "mulberry:drink_,_to"
  },
  {
   "id": "leke-v",
   "label": "leke",
-  "search": "leke",
   "cls": "verb",
   "board": "hjem",
-  "en": "play"
+  "src": "mulberry:play_,_to"
  },
  {
   "id": "ga",
   "label": "gå",
-  "search": "gå",
   "cls": "verb",
   "board": "hjem",
-  "en": "walk"
+  "src": "mulberry:walk_,_to"
  },
  {
   "id": "se",
   "label": "se",
-  "search": "se",
   "cls": "verb",
   "board": "hjem",
-  "en": "look",
-  "aid": 2474
+  "src": "mulberry:look_,_to"
  },
  {
   "id": "apne",
   "label": "åpne",
-  "search": "åpne",
   "cls": "verb",
   "board": "hjem",
-  "en": "open"
+  "src": "mulberry:open_,_to"
  },
  {
   "id": "gi-meg",
   "label": "gi meg",
-  "search": "gi meg",
   "cls": "verb",
   "board": "hjem",
-  "en": "give",
-  "aid": 17038
+  "src": "mulberry:give_,_to"
  },
  {
   "id": "hei",
   "label": "hei",
-  "search": "hei",
   "cls": "social",
   "board": "hjem",
-  "en": "hello",
-  "aid": 6009
+  "src": "mulberry:hello"
  },
  {
   "id": "ha-det",
   "label": "ha det",
-  "search": "ha det",
   "cls": "social",
   "board": "hjem",
-  "en": "goodbye",
-  "aid": 5896
+  "src": "egen:ha-det"
  },
  {
   "id": "liker",
   "label": "liker",
-  "search": "liker",
   "cls": "social",
   "board": "hjem",
-  "en": "like",
-  "aid": 21917
+  "src": "egen:liker"
  },
  {
   "id": "liker-ikke",
   "label": "ikke liker",
-  "search": "ikke liker",
   "cls": "neg",
   "board": "hjem",
-  "en": "dislike"
+  "src": "egen:ikke-liker"
  },
  {
   "id": "vondt",
   "label": "vondt",
-  "search": "vondt",
   "cls": "desc",
   "board": "hjem",
-  "en": "pain",
   "also": [
    "folelser"
   ],
-  "aid": 2367
+  "src": "egen:vondt"
  },
  {
   "id": "mat",
   "label": "Mat",
-  "search": "mat",
   "cls": "folder",
   "board": "hjem",
-  "en": "food",
-  "to": "mat"
+  "to": "mat",
+  "src": "mulberry:food"
  },
  {
   "id": "drikke",
   "label": "Drikke",
-  "search": "drikke",
   "cls": "folder",
   "board": "hjem",
-  "en": "drink",
-  "to": "drikke"
+  "to": "drikke",
+  "src": "mulberry:drinks"
  },
  {
   "id": "leke",
   "label": "Leke",
-  "search": "leke",
   "cls": "folder",
   "board": "hjem",
-  "en": "toy",
-  "to": "leke"
+  "to": "leke",
+  "src": "mulberry:toys"
  },
  {
   "id": "dyr",
   "label": "Dyr",
-  "search": "dyr",
   "cls": "folder",
   "board": "hjem",
-  "en": "animals",
   "to": "dyr",
-  "aid": 6901
+  "src": "mulberry:dog"
  },
  {
   "id": "folelser",
   "label": "Følelser",
-  "search": "følelser",
   "cls": "folder",
   "board": "hjem",
-  "en": "emotions",
-  "to": "folelser"
+  "to": "folelser",
+  "src": "egen:glad"
  },
  {
   "id": "stell",
   "label": "Stell",
-  "search": "stell",
   "cls": "folder",
   "board": "hjem",
-  "en": "hygiene",
   "to": "stell",
-  "aid": 8977
+  "src": "mulberry:wash_hands_,_to"
  },
  {
   "id": "folk",
   "label": "Folk",
-  "search": "familie",
   "cls": "folder",
   "board": "hjem",
-  "en": "family",
-  "to": "folk"
+  "to": "folk",
+  "src": "mulberry:family"
  },
  {
   "id": "steder",
   "label": "Steder",
-  "search": "sted",
   "cls": "folder",
   "board": "hjem",
-  "en": "place",
   "to": "steder",
-  "aid": 32598
+  "src": "mulberry:house"
  },
  {
   "id": "tilbake",
   "label": "tilbake",
-  "search": "tilbake",
   "cls": "folder",
   "board": "_",
-  "en": "back",
   "to": "hjem",
-  "aid": 6248
+  "src": "egen:tilbake"
  },
  {
   "id": "eple",
   "label": "eple",
-  "search": "eple",
   "cls": "noun",
   "board": "mat",
-  "en": "apple"
+  "src": "mulberry:apple"
  },
  {
   "id": "banan",
   "label": "banan",
-  "search": "banan",
   "cls": "noun",
   "board": "mat",
-  "en": "banana"
+  "src": "mulberry:banana"
  },
  {
   "id": "brod",
   "label": "brød",
-  "search": "brød",
   "cls": "noun",
   "board": "mat",
-  "en": "bread"
+  "src": "mulberry:bread"
  },
  {
   "id": "kjeks",
   "label": "kjeks",
-  "search": "kjeks",
   "cls": "noun",
   "board": "mat",
-  "en": "biscuit"
+  "src": "mulberry:biscuits"
  },
  {
   "id": "yoghurt",
   "label": "yoghurt",
-  "search": "yoghurt",
   "cls": "noun",
   "board": "mat",
-  "en": "yogurt"
+  "src": "mulberry:yogurt"
  },
  {
   "id": "pasta",
   "label": "pasta",
-  "search": "pasta",
   "cls": "noun",
   "board": "mat",
-  "en": "pasta"
+  "src": "mulberry:pasta"
  },
  {
   "id": "polse",
   "label": "pølse",
-  "search": "pølse",
   "cls": "noun",
   "board": "mat",
-  "en": "sausage"
+  "src": "mulberry:hot_dog"
  },
  {
   "id": "ost",
   "label": "ost",
-  "search": "ost",
   "cls": "noun",
   "board": "mat",
-  "en": "cheese",
-  "aid": 2541
+  "src": "mulberry:cheese"
  },
  {
   "id": "is",
   "label": "is",
-  "search": "iskrem",
   "cls": "noun",
   "board": "mat",
-  "en": "ice cream"
+  "src": "mulberry:ice_cream"
  },
  {
   "id": "grot",
   "label": "grøt",
-  "search": "grøt",
   "cls": "noun",
   "board": "mat",
-  "en": "porridge",
-  "aid": 2328
+  "src": "mulberry:porridge"
  },
  {
   "id": "gulrot",
   "label": "gulrot",
-  "search": "gulrot",
   "cls": "noun",
   "board": "mat",
-  "en": "carrot"
+  "src": "mulberry:carrot"
  },
  {
   "id": "druer",
   "label": "druer",
-  "search": "druer",
   "cls": "noun",
   "board": "mat",
-  "en": "grapes"
+  "src": "mulberry:grapes"
+ },
+ {
+  "id": "matpakke",
+  "label": "matpakke",
+  "cls": "noun",
+  "board": "mat",
+  "src": "egen:matpakke"
+ },
+ {
+  "id": "brunost",
+  "label": "brunost",
+  "cls": "noun",
+  "board": "mat",
+  "src": "egen:brunost"
+ },
+ {
+  "id": "knekkebrod",
+  "label": "knekkebrød",
+  "cls": "noun",
+  "board": "mat",
+  "src": "egen:knekkebrod"
  },
  {
   "id": "vann",
   "label": "vann",
-  "search": "vann",
   "cls": "noun",
   "board": "drikke",
-  "en": "water"
+  "src": "mulberry:water"
  },
  {
   "id": "melk",
   "label": "melk",
-  "search": "melk",
   "cls": "noun",
   "board": "drikke",
-  "en": "milk"
+  "src": "mulberry:milk"
  },
  {
   "id": "saft",
   "label": "saft",
-  "search": "saft",
   "cls": "noun",
   "board": "drikke",
-  "en": "squash drink"
+  "src": "mulberry:squash"
  },
  {
   "id": "juice",
   "label": "juice",
-  "search": "juice",
   "cls": "noun",
   "board": "drikke",
-  "en": "juice"
+  "src": "mulberry:orange_juice"
  },
  {
   "id": "kakao",
   "label": "kakao",
-  "search": "kakao",
   "cls": "noun",
   "board": "drikke",
-  "en": "cocoa"
+  "src": "mulberry:hot_chocolate"
  },
  {
   "id": "ball",
   "label": "ball",
-  "search": "ball",
   "cls": "noun",
   "board": "leke",
-  "en": "ball"
+  "src": "mulberry:ball"
  },
  {
   "id": "klosser",
   "label": "klosser",
-  "search": "klosser",
   "cls": "noun",
   "board": "leke",
-  "en": "building blocks",
-  "aid": 4921
+  "src": "mulberry:bricks"
  },
  {
   "id": "bil",
   "label": "bil",
-  "search": "bil",
   "cls": "noun",
   "board": "leke",
-  "en": "toy car"
+  "src": "mulberry:car"
  },
  {
   "id": "bok",
   "label": "bok",
-  "search": "bok",
   "cls": "noun",
   "board": "leke",
-  "en": "book"
+  "src": "mulberry:read_book_,_to"
  },
  {
   "id": "nettbrett",
   "label": "nettbrett",
-  "search": "nettbrett",
   "cls": "noun",
   "board": "leke",
-  "en": "tablet",
-  "aid": 28099
+  "src": "egen:nettbrett"
  },
  {
   "id": "sapebobler",
   "label": "såpebobler",
-  "search": "såpebobler",
   "cls": "noun",
   "board": "leke",
-  "en": "soap bubbles",
-  "aid": 6945
+  "src": "mulberry:bubbles_blow"
  },
  {
   "id": "puslespill",
   "label": "puslespill",
-  "search": "puslespill",
   "cls": "noun",
   "board": "leke",
-  "en": "puzzle"
+  "src": "mulberry:jigsaw_puzzle"
  },
  {
   "id": "tegne",
   "label": "tegne",
-  "search": "tegne",
   "cls": "verb",
   "board": "leke",
-  "en": "draw",
-  "aid": 8088
+  "src": "mulberry:draw_,_to"
  },
  {
   "id": "huske",
   "label": "huske",
-  "search": "huske",
   "cls": "noun",
   "board": "leke",
-  "en": "swing"
+  "src": "mulberry:swing"
  },
  {
   "id": "sklie",
   "label": "sklie",
-  "search": "sklie",
   "cls": "noun",
   "board": "leke",
-  "en": "slide"
+  "src": "mulberry:slide"
  },
  {
   "id": "trampoline",
   "label": "trampoline",
-  "search": "trampoline",
   "cls": "noun",
   "board": "leke",
-  "en": "trampoline"
+  "src": "mulberry:trampoline"
  },
  {
   "id": "synge",
   "label": "synge",
-  "search": "synge",
   "cls": "verb",
   "board": "leke",
-  "en": "sing"
+  "src": "mulberry:sing_,_to"
  },
  {
   "id": "musikk",
   "label": "musikk",
-  "search": "musikk",
   "cls": "noun",
   "board": "leke",
-  "en": "music"
+  "src": "mulberry:music"
  },
  {
   "id": "kitle",
   "label": "kitle",
-  "search": "kitle",
   "cls": "verb",
   "board": "leke",
-  "en": "tickle"
+  "src": "mulberry:tickle_,_to"
+ },
+ {
+  "id": "akebrett",
+  "label": "akebrett",
+  "cls": "noun",
+  "board": "leke",
+  "src": "egen:akebrett"
+ },
+ {
+  "id": "ski",
+  "label": "ski",
+  "cls": "noun",
+  "board": "leke",
+  "src": "egen:ski"
+ },
+ {
+  "id": "sparkstotting",
+  "label": "sparkstøtting",
+  "cls": "noun",
+  "board": "leke",
+  "src": "egen:sparkstotting"
+ },
+ {
+  "id": "sno",
+  "label": "snø",
+  "cls": "noun",
+  "board": "leke",
+  "src": "egen:sno"
  },
  {
   "id": "hund",
   "label": "hund",
-  "search": "hund",
   "cls": "noun",
   "board": "dyr",
-  "en": "dog",
-  "sound": "voff voff"
+  "sound": "voff voff",
+  "src": "mulberry:dog"
  },
  {
   "id": "katt",
   "label": "katt",
-  "search": "katt",
   "cls": "noun",
   "board": "dyr",
-  "en": "cat",
-  "sound": "mjau"
+  "sound": "mjau",
+  "src": "mulberry:cat"
  },
  {
   "id": "ku",
   "label": "ku",
-  "search": "ku",
   "cls": "noun",
   "board": "dyr",
-  "en": "cow",
-  "sound": "mø"
+  "sound": "mø",
+  "src": "mulberry:cow"
  },
  {
   "id": "gris",
   "label": "gris",
-  "search": "gris",
   "cls": "noun",
   "board": "dyr",
-  "en": "pig",
-  "sound": "nøff nøff"
+  "sound": "nøff nøff",
+  "src": "mulberry:piglet"
  },
  {
   "id": "sau",
   "label": "sau",
-  "search": "sau",
   "cls": "noun",
   "board": "dyr",
-  "en": "sheep",
-  "sound": "bæ"
+  "sound": "bæ",
+  "src": "mulberry:sheep"
  },
  {
   "id": "hest",
   "label": "hest",
-  "search": "hest",
   "cls": "noun",
   "board": "dyr",
-  "en": "horse",
-  "sound": "ihaha"
+  "sound": "ihaha",
+  "src": "mulberry:horse"
  },
  {
   "id": "and",
   "label": "and",
-  "search": "and",
   "cls": "noun",
   "board": "dyr",
-  "en": "duck",
-  "sound": "kvakk kvakk"
+  "sound": "kvakk kvakk",
+  "src": "mulberry:duck"
  },
  {
   "id": "fugl",
   "label": "fugl",
-  "search": "fugl",
   "cls": "noun",
   "board": "dyr",
-  "en": "bird",
-  "sound": "pip pip"
+  "sound": "pip pip",
+  "src": "mulberry:bird"
  },
  {
   "id": "love",
   "label": "løve",
-  "search": "løve",
   "cls": "noun",
   "board": "dyr",
-  "en": "lion",
-  "sound": "brøl"
+  "sound": "brøl",
+  "src": "mulberry:lion"
  },
  {
   "id": "ugle",
   "label": "ugle",
-  "search": "ugle",
   "cls": "noun",
   "board": "dyr",
-  "en": "owl",
-  "sound": "ho ho"
+  "sound": "ho ho",
+  "src": "mulberry:owl"
  },
  {
   "id": "glad",
   "label": "glad",
-  "search": "glad",
   "cls": "desc",
   "board": "folelser",
-  "en": "happy"
+  "src": "egen:glad"
  },
  {
   "id": "lei-meg",
   "label": "lei meg",
-  "search": "lei",
   "cls": "desc",
   "board": "folelser",
-  "en": "sad"
+  "src": "egen:lei-meg"
  },
  {
   "id": "sint",
   "label": "sint",
-  "search": "sint",
   "cls": "desc",
   "board": "folelser",
-  "en": "angry"
+  "src": "egen:sint"
  },
  {
   "id": "redd",
   "label": "redd",
-  "search": "redd",
   "cls": "desc",
   "board": "folelser",
-  "en": "scared"
- },
- {
-  "id": "sliten",
-  "label": "sliten",
-  "search": "sliten",
-  "cls": "desc",
-  "board": "folelser",
-  "en": "tired"
+  "src": "egen:redd"
  },
  {
   "id": "trott",
   "label": "trøtt",
-  "search": "søvnig",
   "cls": "desc",
   "board": "folelser",
-  "en": "sleepy",
-  "aid": 6959
+  "src": "egen:trott"
  },
  {
   "id": "do",
   "label": "do",
-  "search": "toalett",
   "cls": "noun",
   "board": "stell",
-  "en": "toilet"
+  "src": "mulberry:toilet_,_go_to_the"
  },
  {
   "id": "bleie",
   "label": "bleie",
-  "search": "bleie",
   "cls": "noun",
   "board": "stell",
-  "en": "diaper"
+  "src": "mulberry:nappy"
  },
  {
   "id": "vaske-hender",
   "label": "vaske hender",
-  "search": "vaske hender",
   "cls": "verb",
   "board": "stell",
-  "en": "wash hands"
+  "src": "mulberry:wash_hands_,_to"
  },
  {
   "id": "bade",
   "label": "bade",
-  "search": "bade",
   "cls": "verb",
   "board": "stell",
-  "en": "bathe"
+  "src": "mulberry:bath"
  },
  {
   "id": "pusse-tenner",
   "label": "pusse tenner",
-  "search": "pusse tenner",
   "cls": "verb",
   "board": "stell",
-  "en": "brush teeth"
+  "src": "mulberry:brush_teeth_,_to"
  },
  {
   "id": "sove",
   "label": "sove",
-  "search": "sove",
   "cls": "verb",
   "board": "stell",
-  "en": "sleep"
+  "src": "mulberry:sleep_on_side_,_to"
  },
  {
   "id": "pa-med-klaer",
   "label": "på med klær",
-  "search": "ta på klær",
   "cls": "verb",
   "board": "stell",
-  "en": "get dressed"
+  "src": "mulberry:get_dressed_,_to"
  },
  {
   "id": "sko",
   "label": "sko",
-  "search": "sko",
   "cls": "noun",
   "board": "stell",
-  "en": "shoes"
+  "src": "mulberry:trainers"
+ },
+ {
+  "id": "lue",
+  "label": "lue",
+  "cls": "noun",
+  "board": "stell",
+  "src": "egen:lue"
+ },
+ {
+  "id": "votter",
+  "label": "votter",
+  "cls": "noun",
+  "board": "stell",
+  "src": "egen:votter"
+ },
+ {
+  "id": "flyverdress",
+  "label": "flyverdress",
+  "cls": "noun",
+  "board": "stell",
+  "src": "egen:flyverdress"
  },
  {
   "id": "mamma",
   "label": "mamma",
-  "search": "mamma",
   "cls": "noun",
   "board": "folk",
-  "en": "mother"
+  "src": "mulberry:mum_parent"
  },
  {
   "id": "pappa",
   "label": "pappa",
-  "search": "pappa",
   "cls": "noun",
   "board": "folk",
-  "en": "father"
+  "src": "mulberry:dad_parent"
  },
  {
   "id": "sosken",
   "label": "søsken",
-  "search": "bror",
   "cls": "noun",
   "board": "folk",
-  "en": "sibling"
+  "src": "mulberry:sister"
  },
  {
   "id": "bestemor",
   "label": "bestemor",
-  "search": "bestemor",
   "cls": "noun",
   "board": "folk",
-  "en": "grandmother"
+  "src": "mulberry:grandmother"
  },
  {
   "id": "bestefar",
   "label": "bestefar",
-  "search": "bestefar",
   "cls": "noun",
   "board": "folk",
-  "en": "grandfather"
+  "src": "mulberry:grandfather"
  },
  {
   "id": "venn",
   "label": "venn",
-  "search": "venn",
   "cls": "noun",
   "board": "folk",
-  "en": "friend"
+  "src": "egen:venn"
  },
  {
   "id": "laerer",
   "label": "lærer",
-  "search": "lærer",
   "cls": "noun",
   "board": "folk",
-  "en": "teacher"
+  "src": "mulberry:teacher_1a"
  },
  {
   "id": "ute",
   "label": "ute",
-  "search": "ute",
   "cls": "noun",
   "board": "steder",
-  "en": "outside"
+  "src": "mulberry:outside"
  },
  {
   "id": "hjemme",
   "label": "hjemme",
-  "search": "hjem",
   "cls": "noun",
   "board": "steder",
-  "en": "home"
+  "src": "mulberry:house"
  },
  {
   "id": "barnehage",
   "label": "barnehage",
-  "search": "barnehage",
   "cls": "noun",
   "board": "steder",
-  "en": "kindergarten"
+  "src": "egen:barnehage"
  },
  {
   "id": "bil-tur",
   "label": "bil",
-  "search": "bil",
   "cls": "noun",
   "board": "steder",
-  "en": "car"
+  "src": "mulberry:car_2"
  },
  {
   "id": "butikk",
   "label": "butikk",
-  "search": "butikk",
   "cls": "noun",
   "board": "steder",
-  "en": "shop"
+  "src": "mulberry:shop"
  },
  {
   "id": "lekeplass",
   "label": "lekeplass",
-  "search": "lekeplass",
   "cls": "noun",
   "board": "steder",
-  "en": "playground"
+  "src": "egen:lekeplass"
  },
  {
   "id": "seng",
   "label": "seng",
-  "search": "seng",
   "cls": "noun",
   "board": "steder",
-  "en": "bed"
+  "src": "mulberry:bed_time"
  },
  {
-  "id": "snakke",
-  "label": "snakke",
-  "search": "snakke",
-  "cls": "noun",
+  "id": "ikke",
+  "label": "ikke",
+  "cls": "neg",
   "board": "_",
-  "en": "speak"
+  "src": "egen:ikke"
  }
 ]

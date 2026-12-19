@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Fetch ARASAAC pictograms for tools/ordliste.json and write data/standard.json."""
-import json, os, sys, urllib.parse, urllib.request
+"""Fetch Mulberry symbols (CC BY-SA 4.0) and link own symbols for tools/ordliste.json and write data/standard.json."""
+import json, os, re, sys, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-API = "https://api.arasaac.org/v1/pictograms/"
 COLS, ROWS = 5, 4
 CORE_IDS = ["jeg", "vil-ha", "mer", "ferdig", "hjelp", "stopp", "ja", "nei"]
 TITLES = {"hjem": "Hjem", "mat": "Mat", "drikke": "Drikke", "leke": "Leke", "dyr": "Dyr",
@@ -16,45 +15,43 @@ def get(url):
         return r.read()
 
 
-def first_id(path):
-    try:
-        data = json.loads(get(API + path))
-    except Exception:
-        return None
-    return data[0]["_id"] if isinstance(data, list) and data else None
+MULBERRY = ("https://raw.githubusercontent.com/mulberrysymbols/mulberry-symbols/"
+            "fa94a93ca1b5357c0b6e0d9f8a81c426a1dfefdf/EN/")
 
 
-def lookup(e):
-    if e.get("aid"):
-        return e["aid"]
-    q = urllib.parse.quote(e["search"])
-    for p in (f"nb/bestsearch/{q}", f"nb/search/{q}"):
-        i = first_id(p)
-        if i:
-            return i
-    if e.get("en"):
-        return first_id("en/bestsearch/" + urllib.parse.quote(e["en"]))
-    return None
+def safe(stem):
+    t = stem.lower().replace("_,_to", "-to")
+    t = re.sub(r"[^a-z0-9-]", "-", t)
+    return re.sub(r"-+", "-", t)
+
+
+def resolve(e):
+    """Return the relative image path for an ordliste entry, downloading if needed."""
+    kind, name = e["src"].split(":", 1)
+    if kind == "egen":
+        rel = f"symbols/egne/{name}.svg"
+        return rel if os.path.exists(os.path.join(ROOT, rel)) else None
+    rel = f"symbols/mulberry/{safe(name)}.svg"
+    f = os.path.join(ROOT, rel)
+    if not os.path.exists(f):
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        try:
+            open(f, "wb").write(get(MULBERRY + urllib.parse.quote(name) + ".svg"))
+        except Exception:
+            return None
+    return rel
 
 
 def main():
     words = json.load(open(os.path.join(ROOT, "tools/ordliste.json"), encoding="utf-8"))
-    os.makedirs(os.path.join(ROOT, "symbols"), exist_ok=True)
     symbols, boards, misses, table = {}, {}, [], []
     for e in words:
-        aid = lookup(e)
-        if not aid:
+        rel = resolve(e)
+        if not rel:
             misses.append(e["id"])
             continue
-        f = os.path.join(ROOT, "symbols", f"{aid}.png")
-        if not os.path.exists(f):
-            try:
-                open(f, "wb").write(get(f"https://static.arasaac.org/pictograms/{aid}/{aid}_300.png"))
-            except Exception:
-                misses.append(e["id"] + " (download)")
-                continue
-        table.append((e["id"], aid))
-        s = {"label": e["label"], "img": f"symbols/{aid}.png", "cls": e["cls"]}
+        table.append((e["id"], rel))
+        s = {"label": e["label"], "img": rel, "cls": e["cls"]}
         if e.get("sound"):
             s["sound"] = e["sound"]
         if e.get("to"):

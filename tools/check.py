@@ -15,6 +15,8 @@ for c in d["core"]:
 for k, s in S.items():
     if s["cls"] not in CLS:
         err.append(f"{k}: bad cls {s['cls']}")
+    if not s["img"].startswith(("symbols/mulberry/", "symbols/egne/")):
+        err.append(f"{k}: img outside mulberry/egne")
     if not os.path.exists(os.path.join(ROOT, s["img"])):
         err.append(f"{k}: missing image {s['img']}")
     if "to" in s and s["to"] not in B:

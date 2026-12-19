@@ -1,5 +1,5 @@
 // Cache-first service worker: the app works offline after the first visit.
-const CACHE = "snakkebrett-v1";
+const CACHE = "snakkebrett-v3";
 const SHELL = ["./", "index.html", "om.html", "manifest.webmanifest", "css/app.css",
   "js/main.js", "js/store.js", "js/speech.js", "js/board.js", "js/strip.js",
   "icons/icon-192.png", "icons/icon-512.png", "data/standard.json"];
