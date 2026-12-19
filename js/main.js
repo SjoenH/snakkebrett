@@ -1,44 +1,85 @@
-import { loadVocab, loadSettings } from "./store.js";
-import { initSpeech, speakSymbol, hasNorwegianVoice } from "./speech.js";
+import { loadVocab, loadSettings, loadUser, logTap } from "./store.js";
+import { initSpeech, configureSpeech, speakSymbol, hasNorwegianVoice } from "./speech.js";
 import { renderBoard, makeCard, attachTouch } from "./board.js";
-import { createStrip } from "./strip.js";
+import { initStrip, configureStrip, addToStrip } from "./strip.js";
+import { initAdult, adultTap, enterAdult, exitAdult, openEdit } from "./adult.js";
+import { openSettings } from "./settingsui.js";
+import { openFirstThen } from "./firstthen.js";
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+
+const app = {
+  vocab: null, settings: null, boardId: null, adult: false, moveFrom: null,
+  async reload() {
+    app.vocab = await loadVocab();
+    app.settings = await loadSettings();
+    const root = $("app");
+    root.className = app.settings.fase;
+    document.body.classList.toggle("no-labels", !app.settings.showLabels);
+    configureSpeech(app.settings);
+    configureStrip(app.vocab, app.settings);
+    app.render();
+  },
+  render() {
+    if (!app.vocab.boards[app.boardId]) app.boardId = app.vocab.home;
+    const s = app.settings;
+    renderBoard($("board"), app.vocab, app.boardId, { limited: s.preset.limited, visible: s.visible,
+      showLabels: s.showLabels, adult: app.adult, moveFrom: app.moveFrom && app.moveFrom.boardId === app.boardId ? app.moveFrom.idx : null });
+    const core = $("core");
+    core.hidden = !s.preset.core;
+    if (s.preset.core) {
+      const ids = app.vocab.core.filter((id) => app.vocab.symbols[id]);
+      core.style.setProperty("--ncore", ids.length);
+      core.replaceChildren(...ids.map((id) => {
+        const c = makeCard(id, app.vocab.symbols[id], s.showLabels);
+        c.dataset.core = "1";
+        return c;
+      }));
+    }
+  },
+  setBoard(id) { app.boardId = id; app.render(); },
+};
+
+function onActivate(id, idx, card) {
+  if (app.adult) {
+    adultTap({ id, idx, core: !!card.dataset.core });
+    return;
+  }
+  const sym = app.vocab.symbols[id];
+  if (!sym) return;
+  speakSymbol(sym);
+  if (app.settings.log) logTap(id);
+  if (sym.to && app.vocab.boards[sym.to]) app.setBoard(sym.to);
+  else addToStrip(id);
+}
 
 async function init() {
-  const vocab = await loadVocab();
-  const settings = loadSettings();
-  const preset = settings.preset;
-  initSpeech(settings);
-  document.body.classList.toggle("no-labels", !settings.showLabels);
-  document.getElementById("app").classList.add(settings.fase);
+  await loadUser();
+  initStrip();
+  initSpeech(await loadSettings());
+  app.boardId = params.get("board");
+  await app.reload();
+  if (!app.vocab.boards[app.boardId]) app.boardId = app.vocab.home;
+  app.render();
 
-  const strip = createStrip(vocab, settings);
-  const boardEl = document.getElementById("board");
-  const coreEl = document.getElementById("core");
-  let boardId = new URLSearchParams(location.search).get("board");
-  if (!vocab.boards[boardId]) boardId = vocab.home;
+  const deb = () => (app.adult ? 0 : app.settings.debounceMs);
+  attachTouch($("board"), onActivate, deb);
+  attachTouch($("core"), onActivate, deb);
+  initAdult(app);
+  $("b-settings").addEventListener("click", () => openSettings(app));
+  $("b-first").addEventListener("click", () => openFirstThen(app, { onGiveToChild: () => { exitAdult(); } }));
 
-  const show = () => renderBoard(boardEl, vocab, boardId,
-    { limited: preset.limited, visible: settings.visible, showLabels: settings.showLabels });
-  show();
-
-  if (preset.core) {
-    coreEl.hidden = false;
-    coreEl.style.setProperty("--ncore", vocab.core.length);
-    coreEl.replaceChildren(...vocab.core.map((id) => makeCard(id, vocab.symbols[id], settings.showLabels)));
-  }
-
-  function activate(id) {
-    const sym = vocab.symbols[id];
-    speakSymbol(sym);
-    if (sym.to && vocab.boards[sym.to]) { boardId = sym.to; show(); }
-    else strip.add(id);
-  }
-  attachTouch(boardEl, activate, settings.debounceMs);
-  attachTouch(coreEl, activate, settings.debounceMs);
-
-  const warn = () => { document.getElementById("warn").hidden = hasNorwegianVoice() || !("speechSynthesis" in window); };
+  const warn = () => { $("warn").hidden = hasNorwegianVoice() || !("speechSynthesis" in window); };
   setTimeout(warn, 1500);
   if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", () => setTimeout(warn, 300));
+
+  // Testing only: ?debug=voksen | forstsa | rediger | innstillinger
+  const dbg = params.get("debug");
+  if (dbg === "voksen") enterAdult();
+  if (dbg === "forstsa") { enterAdult(); openFirstThen(app, { onGiveToChild: exitAdult }); }
+  if (dbg === "rediger") { enterAdult(); openEdit({ id: app.vocab.boards[app.boardId].cells[1], idx: 1, boardId: app.boardId }); }
+  if (dbg === "innstillinger") { enterAdult(); openSettings(app); }
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

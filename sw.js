@@ -1,7 +1,7 @@
 // Cache-first service worker: the app works offline after the first visit.
-const CACHE = "snakkebrett-v3";
+const CACHE = "snakkebrett-v4";
 const SHELL = ["./", "index.html", "om.html", "manifest.webmanifest", "css/app.css",
-  "js/main.js", "js/store.js", "js/speech.js", "js/board.js", "js/strip.js",
+  "js/main.js", "js/store.js", "js/speech.js", "js/board.js", "js/strip.js", "js/adult.js", "js/settingsui.js", "js/firstthen.js", "js/media.js", "js/sync.js",
   "icons/icon-192.png", "icons/icon-512.png", "data/standard.json"];
 
 self.addEventListener("install", (e) => {

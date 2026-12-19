@@ -15,6 +15,12 @@ export function makeCard(id, sym, showLabels) {
     l.textContent = sym.label;
     b.append(l);
   }
+  if (sym.fav) {
+    const f = document.createElement("span");
+    f.className = "fav";
+    f.textContent = "★";
+    b.append(f);
+  }
   return b;
 }
 
@@ -28,19 +34,28 @@ export function renderBoard(el, vocab, boardId, opts) {
     allowed = new Set(opts.visible[boardId]
       || board.cells.filter((c) => c && !vocab.symbols[c].to).slice(0, 4));
   }
-  for (const id of board.cells) {
-    if (!id || (allowed && !allowed.has(id) && id !== "tilbake")) {
-      const g = document.createElement("div");
-      g.className = "gap";
-      el.append(g);
+  board.cells.forEach((id, idx) => {
+    const sym = id && vocab.symbols[id];
+    const keep = id === "tilbake";
+    const hidden = sym && !keep && ((allowed && !allowed.has(id)) || sym.hidden);
+    let node;
+    if (sym && !hidden) {
+      node = makeCard(id, sym, opts.showLabels);
+    } else if (opts.adult) {
+      if (sym) { node = makeCard(id, sym, opts.showLabels); node.classList.add("dim"); }
+      else { node = document.createElement("button"); node.type = "button"; node.className = "card empty"; node.dataset.id = ""; node.textContent = "+"; }
     } else {
-      el.append(makeCard(id, vocab.symbols[id], opts.showLabels));
+      node = document.createElement("div");
+      node.className = "gap";
     }
-  }
+    node.dataset.idx = idx;
+    if (opts.moveFrom === idx) node.classList.add("moving");
+    el.append(node);
+  });
 }
 
 // Activate on pointerup inside the same card as pointerdown; ignore quick repeats.
-export function attachTouch(root, onActivate, debounceMs) {
+export function attachTouch(root, onActivate, getDebounce) {
   const last = new Map();
   let down = null;
   const cardOf = (e) => e.target.closest && e.target.closest(".card");
@@ -51,11 +66,11 @@ export function attachTouch(root, onActivate, debounceMs) {
     const started = down;
     down = null;
     if (!c || c !== started) return;
-    const id = c.dataset.id;
+    const key = c.dataset.id || "i" + c.dataset.idx;
     const now = performance.now();
-    if (now - (last.get(id) || -1e9) < debounceMs) return;
-    last.set(id, now);
-    onActivate(id);
+    if (now - (last.get(key) || -1e9) < getDebounce()) return;
+    last.set(key, now);
+    onActivate(c.dataset.id, c.dataset.idx === undefined ? -1 : Number(c.dataset.idx), c);
     c.classList.add("hit");
     setTimeout(() => c.classList.remove("hit"), 120);
   });
