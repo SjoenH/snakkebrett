@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skriv ut PECS-kort – Snakkebrett</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  html, body { height: auto; overflow: auto; }
+  body { user-select: text; -webkit-user-select: text; }
+  .ctl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 2px solid #e4dfd3; }
+  .ctl select, .ctl button { font: inherit; padding: 6px 10px; }
+  .sheetp { padding: 8px 16px 40px; }
+  .grid { display: flex; flex-wrap: wrap; align-content: flex-start; }
+  .cell { --m: #777; --s: 50mm; box-sizing: content-box; width: var(--s); height: var(--s); padding: 3mm; break-inside: avoid;
+    background:
+      linear-gradient(var(--m), var(--m)) 0 0 / 2.5mm .2mm no-repeat, linear-gradient(var(--m), var(--m)) 0 0 / .2mm 2.5mm no-repeat,
+      linear-gradient(var(--m), var(--m)) 100% 0 / 2.5mm .2mm no-repeat, linear-gradient(var(--m), var(--m)) 100% 0 / .2mm 2.5mm no-repeat,
+      linear-gradient(var(--m), var(--m)) 0 100% / 2.5mm .2mm no-repeat, linear-gradient(var(--m), var(--m)) 0 100% / .2mm 2.5mm no-repeat,
+      linear-gradient(var(--m), var(--m)) 100% 100% / 2.5mm .2mm no-repeat, linear-gradient(var(--m), var(--m)) 100% 100% / .2mm 2.5mm no-repeat; }
+  .pc { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #fff; border: 1.2mm solid var(--c, #ccc); border-radius: 2.5mm; padding: 1mm; }
+  .pc img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  .pc b { font-size: calc(var(--s) / 7); line-height: 1.2; text-align: center; padding-top: 1mm; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .strip { --s: 50mm; border: .3mm dashed #777; border-radius: 2mm; padding: 3mm; margin-bottom: 6mm; display: flex; align-items: center; gap: 2mm; break-inside: avoid; width: 100%; }
+  .strip .cell { flex: none; }
+  .strip .slot { flex: 1; height: var(--s); border: .4mm dotted #aaa; border-radius: 2.5mm; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 4mm; }
+  .credit { font-size: 8pt; color: #666; margin-top: 8mm; }
+  .pc, .cell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 10mm; }
+  @media print {
+    .ctl, .noprint { display: none !important; }
+    .sheetp { padding: 0; }
+    .credit { position: fixed; bottom: 0; left: 0; right: 0; margin: 0; text-align: center; }
+  }
+</style>
+</head>
+<body style="overflow:auto;height:auto">
+<div class="ctl">
+  <label>Brett <select id="u-board"></select></label>
+  <label>Kortstørrelse <select id="u-size"><option value="50">5 cm (PECS-standard)</option><option value="35">3,5 cm</option></select></label>
+  <label><input type="checkbox" id="u-strip" checked> Med setningsstripe «jeg vil ha»</label>
+  <button type="button" id="u-print">Skriv ut</button>
+  <a href="./">← Tilbake til brettet</a>
+</div>
+<div class="sheetp">
+  <div id="u-out"></div>
+  <p class="credit">Symboler: Mulberry (CC BY-SA 4.0, © Steve Lee) og Snakkebretts egne symboler (CC BY-SA 4.0). Bilder du selv har lagt til kan ha andre vilkår.</p>
+</div>
+<script type="module" src="js/skrivut.js"></script>
+</body>
+</html>
