@@ -14,7 +14,19 @@ export const PRESETS = {
 };
 
 const DEFAULTS = { fase: "fase4", showLabels: true, rate: 0.9, voiceURI: null, debounceMs: 400,
-  visible: {}, firstThen: null, laerefase: null, log: false, lastExport: null };
+  visible: {}, firstThen: null, laerefase: null, log: false, lastExport: null, hud: "lys" };
+
+// Skin tone for symbols that show people. data/hud.json lists the images that have a
+// variant in symbols/hud-<tone>/ (made by tools/hudfarge.py).
+export const HUD = { lys: "Lys", mork: "Mørk hud, svart krøllete hår" };
+let hudList = null;
+async function hudPath(img, tone) {
+  if (typeof img !== "string" || !img.startsWith("symbols/")) return img;
+  img = img.replace(/^symbols\/hud-[a-z]+\//, "symbols/"); // stored paths are always the light original
+  if (!tone || tone === "lys") return img;
+  if (!hudList) hudList = await (await fetch("data/hud.json")).json();
+  return (hudList[tone] || []).includes(img) ? img.replace("symbols/", `symbols/hud-${tone}/`) : img;
+}
 
 // ---- IndexedDB helpers ----
 let dbp = null;
@@ -106,8 +118,10 @@ export async function loadVocab() {
   for (const [id, ov] of Object.entries(user.boards)) {
     v.boards[id] = Object.assign({}, v.boards[id] || {}, ov);
   }
+  const tone = user.settings.hud || "lys";
   for (const s of Object.values(v.symbols)) {
     s.imgRaw = s.img;
+    s.img = await hudPath(s.img, tone);
     s.audioRaw = s.audio || null;
     s.img = (await resolveMedia(s.img)) || "icons/icon-192.png";
     s.audio = await resolveMedia(s.audio);
@@ -120,7 +134,7 @@ export async function loadVocab() {
   for (const [id, s] of Object.entries(base.symbols)) {
     if (s.to || seen.has(s.img)) continue;
     seen.add(s.img);
-    v.bundled.push({ id, label: s.label, img: s.img });
+    v.bundled.push({ id, label: s.label, img: await hudPath(s.img, tone), imgRaw: s.img });
   }
   return v;
 }

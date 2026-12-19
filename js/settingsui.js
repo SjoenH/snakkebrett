@@ -1,5 +1,5 @@
 // Settings sheet (adult mode): phase, voice, speed, labels, delay, usage log, export/import, about.
-import { PRESETS, saveSettings, getLog, clearLog, kvSet, getUser } from "./store.js";
+import { PRESETS, HUD, saveSettings, getLog, clearLog, kvSet, getUser } from "./store.js";
 import { listVoices, testVoice, hasNorwegianVoice } from "./speech.js";
 import { exportFile, applyImport, validateImport } from "./sync.js";
 
@@ -23,6 +23,12 @@ export async function openSettings(app) {
       <button type="button" id="s-test">▶ Test</button>
       ${hasNorwegianVoice() ? "" : `<p class="warn">Fant ingen norsk stemme. Se tipsene under «For voksne» i README.</p>`}
       <label>Talehastighet <input type="range" id="s-rate" min="0.5" max="1.3" step="0.05" value="${s.rate}"> <span id="s-rate-v">${s.rate}</span></label>
+    </fieldset>
+    <fieldset><legend>Hudfarge på personer</legend>
+      <p><small>Velg det som ligner barnet. Gjelder alle bilder med mennesker, også dagtavlen og utskrift.</small></p>
+      <div class="hudvalg">${Object.entries(HUD).map(([k, navn]) =>
+        `<label class="row hud"><input type="radio" name="hud" value="${k}" ${k === (s.hud || "lys") ? "checked" : ""}>
+         <img alt="" src="${k === "lys" ? "symbols/egne/jeg.svg" : `symbols/hud-${k}/egne/jeg.svg`}"><span>${esc(navn)}</span></label>`).join("")}</div>
     </fieldset>
     <label class="row"><input type="checkbox" id="s-labels" ${s.showLabels ? "checked" : ""}> Vis tekst under bildene</label>
     <label>Trykkforsinkelse <input type="range" id="s-deb" min="200" max="1000" step="50" value="${s.debounceMs}"> <span id="s-deb-v">${s.debounceMs} ms</span></label>
@@ -52,6 +58,7 @@ export async function openSettings(app) {
   q("#s-test").addEventListener("click", () => testVoice(q("#s-voice").value || s.voiceURI, "Hei, dette er Snakkebrett."));
   q("#s-rate").addEventListener("input", (e) => { q("#s-rate-v").textContent = e.target.value; });
   q("#s-rate").addEventListener("change", (e) => apply({ rate: Number(e.target.value) }));
+  dlg.querySelectorAll('input[name="hud"]').forEach((r) => r.addEventListener("change", () => apply({ hud: r.value })));
   q("#s-labels").addEventListener("change", (e) => apply({ showLabels: e.target.checked }));
   q("#s-deb").addEventListener("input", (e) => { q("#s-deb-v").textContent = e.target.value + " ms"; });
   q("#s-deb").addEventListener("change", (e) => apply({ debounceMs: Number(e.target.value) }));

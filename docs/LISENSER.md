@@ -14,3 +14,7 @@ Alle symbolene kan gjenbrukes fritt, også kommersielt, så lenge du krediterer 
 ## ARASAAC
 
 ARASAAC-symboler (CC BY-NC-SA 4.0, © Government of Aragón, forfatter Sergio Palao) er **ikke lenger med i repoet**. De fantes i de første commitene, og ligger fortsatt i git-historikken (kun ikke-kommersiell bruk, med kreditering). Senere kan voksenmodus tilby et *valgfritt* søk på nett i ARASAAC.
+
+## Hudfarge-varianter
+
+`symbols/hud-*/` er fargede varianter av Mulberry-symbolene og våre egne symboler (hud og hår), laget med `tools/hudfarge.py`. De er bearbeidelser og har samme lisens som originalen: CC BY-SA 4.0, © Steve Lee for Mulberry og © Snakkebrett-bidragsytere for egne symboler.

@@ -167,7 +167,7 @@ export function openEdit(ctx) {
     const t = q("#e-q").value.trim().toLowerCase();
     const hits = t ? app.vocab.bundled.filter((s) => s.label.toLowerCase().includes(t)).slice(0, 60) : [];
     thumbs(q("#e-results"), hits, (it) => {
-      d.img = it.img; d.imgBlob = null; d.imgSource = null; setPreview(it.img);
+      d.img = it.imgRaw || it.img; d.imgBlob = null; d.imgSource = null; setPreview(it.img);
     });
   });
   q("#e-ar").addEventListener("click", async () => {
