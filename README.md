@@ -29,6 +29,14 @@ Appen bruker stemmen som ligger på enheten.
 
 Finner appen ingen norsk stemme, vises en advarsel.
 
+## Kom i gang (for foreldre)
+
+1. **Finn favorittene.** Legg frem noen ting og se hva barnet vil ha. Merk dem med ★ i voksenmodus.
+2. **Start i fase 1 med to voksne.** Åpne **Veileder** (bok-knappen i voksenmodus) og følg trinnene. Start en **trening** og trykk Selvstendig, Litt hjelp eller Full hjelp etter hvert forsøk.
+3. **Modeller hele dagen.** Snakk og pek på brettet selv. To fingre samtidig på kjerneordene eller bunnlinjen slår på «Voksen modellerer», uten lås.
+4. **Skriv ut kortene** til PECS-permen hjemme og i barnehagen: Veileder → Skriv ut PECS-kort (`skriv-ut.html`).
+5. **Del fremgangen** med logoped/PPT: Veileder → Fremgang → Del med logoped. Snakkebrett erstatter ikke logoped/PPT.
+
 ## For voksne
 
 **Åpne voksenmodus:** hold fingeren på det lille tannhjulet nederst til høyre i 3 sekunder (ringen fylles), og trykk så 3 – 1 – 4 i riktig rekkefølge. Barnet kommer ikke inn ved et uhell. Trykk **Ferdig** for å gå ut igjen.

@@ -12,6 +12,7 @@ let app = null;
 export function initAdult(a) {
   app = a;
   initLock();
+  $("b-coach").addEventListener("click", () => app.openCoach());
   $("b-done").addEventListener("click", exitAdult);
   $("b-move").addEventListener("click", () => { app.moveFrom = null; updateBanner(); app.render(); });
 }
@@ -278,7 +279,7 @@ export function openEdit(ctx) {
   dlg.showModal();
 }
 
-async function toggleVisible(id) {
+export async function toggleVisible(id) {
   const u = getUser();
   const s = app.settings;
   if (s.preset.limited) {

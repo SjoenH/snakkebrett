@@ -33,7 +33,7 @@ export async function openSettings(app) {
     </fieldset>
     <fieldset><legend>Flytt til annen enhet</legend>
       <p><small>Sist eksportert: ${s.lastExport ? new Date(s.lastExport).toLocaleString("nb-NO") : "aldri"}. Eksporter etter endringer: nettleseren kan slette lokale data.</small></p>
-      <label class="row"><input type="checkbox" id="s-exlog"> Ta med bruksstatistikk</label>
+      <label class="row"><input type="checkbox" id="s-exlog"> Ta med bruksstatistikk og treningsøkter</label>
       <button type="button" id="s-export">Eksporter</button>
       <label class="filebtn">Importer <input type="file" id="s-import" accept="application/json,.json"></label>
       <p id="s-msg" class="warn" hidden></p>

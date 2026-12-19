@@ -28,6 +28,20 @@ Kort oppsummering av hva studier og eksisterende ASK-apper (alternativ og supple
 | **Kjenn meg** (norsk) | Bilder av barnets egne ting og personer, laget av foreldre og barnehage. |
 | **Statpeds tematavler** («Pekeprate hver dag», «Lek når barnet bruker ASK») | Ferdige norske temaer for mat, lek, påkledning og stell. Vi bruker dem som utgangspunkt for standardbrettene. |
 
+## Hvordan barnet lærer
+
+Appen er ikke bare en talende tavle. Veilederen i voksenmodus bygger på metoder som har best støtte i forskningen. Teksten i veilederen er skrevet av oss, i egne ord, og er ikke hentet fra PECS-manualen eller andre beskyttede kilder.
+
+| Metode | Hva forskningen sier | I appen |
+|---|---|---|
+| **Modellering** (aided language modelling) | Når voksne selv bruker bildene mens de snakker, forstår og uttrykker barna mer (Sennott, Light & McNaughton 2016). | «Modeller»-modus: voksne trykker, appen sier ordet, og trykkene telles ikke som barnets. «Vis veien» viser mappen og ruten. |
+| **Lekbasert undervisning med talende hjelpemiddel** | Barn med autisme og lite tale fikk mer spontan kommunikasjon når lekbasert undervisning ble kombinert med et talende hjelpemiddel (Kasari mfl. 2014, SMART-studie). | Veilederen gir tips til lek og rutiner, og appen sier ordet høyt ved hvert trykk. |
+| **Evidensbaserte praksiser** | ASK, PECS, modellering, tidsforsinkelse, støtte med hint, forsterkning, naturlig læring, foreldreledet opplæring og visuell støtte er alle på listen over metoder med god dokumentasjon (Steinbrenner mfl. 2020, NCAEP). | Fasene, Fristelser, treningsøkter og tipsene bruker disse metodene. |
+| **Kommunikasjonsfristelser** | Å lage små situasjoner der barnet må be om noe (litt mat, en lukket boks) gir mange naturlige øyeblikk for kommunikasjon (Wetherby & Prizant). | «Fristelser» for hvert brett i Veileder. |
+| **PECS-fasene** | Hint bakfra, ingen talte hint i fase 1, og gradvis mindre hjelp (Bondy & Frost). | Seks faser med mål, trinn, hva man bør unngå og når man går videre. |
+
+Treningsøktene (**Selvstendig / Litt hjelp / Full hjelp**) gjør hint-nedtrappingen synlig. De vises bare for voksne, aldri for barnet. Appen foreslår «Klar for fase X?» når siste tre økter har minst 80 % selvstendige forsøk, men bytter aldri fase selv. Fremgang kan deles som CSV med logoped. Alt ligger bare på enheten.
+
 ## Valg vi har tatt
 
 - **Nettapp (PWA)** som installeres på hjemskjermen på iPad, iPhone, Android, Chromebook og PC. Den virker uten nett etter første oppstart.
@@ -50,3 +64,6 @@ Kort oppsummering av hva studier og eksisterende ASK-apper (alternativ og supple
 - Banajee, M., Dicarlo, C. & Stricklin, S. (2003). Core vocabulary determination for toddlers. *AAC*, 19(2).
 - Statped: Alternativ og supplerende kommunikasjon. <https://statped.no/ask>
 - ARASAAC, Government of Aragón, symboler av Sergio Palao, CC BY-NC-SA. <https://arasaac.org>
+- Kasari, C. mfl. (2014). Communication interventions for minimally verbal children with autism: a sequential multiple assignment randomized trial. *J Am Acad Child Adolesc Psychiatry*, 53(6).
+- Steinbrenner, J. R. mfl. (2020). *Evidence-based practices for children, youth, and young adults with autism.* UNC, National Clearinghouse on Autism Evidence and Practice.
+- Wetherby, A. & Prizant, B. Communication temptations.

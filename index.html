@@ -18,9 +18,12 @@
 <div id="app">
   <div id="banner" hidden><span id="b-text">Voksenmodus</span>
     <button id="b-move" type="button" hidden>Avbryt flytting</button>
+    <button id="b-coach" type="button">📖 Veileder</button>
     <button id="b-first" type="button">⏵ Først–så</button>
     <button id="b-settings" type="button">Innstillinger</button>
     <button id="b-done" type="button">Ferdig</button></div>
+  <div id="modbar" hidden><span>Voksen modellerer</span>
+    <button id="m-way" type="button">Vis veien</button><button id="m-off" type="button">Avslutt</button></div>
   <div id="strip" hidden>
     <div id="strip-cards" role="button" aria-label="Si setningen"></div>
     <button id="strip-back" type="button" aria-label="Fjern siste">⌫</button>
@@ -31,15 +34,21 @@
   <footer><span id="warn" hidden>Fant ingen norsk stemme på denne enheten. Se «Om». · </span><a href="om.html">Om Snakkebrett</a>
     <button id="gear" type="button" aria-label="Voksenmodus (hold inne i 3 sekunder)">
       <svg viewBox="0 0 28 28" width="28" height="28"><circle class="ring" cx="14" cy="14" r="12" /><text x="14" y="19" text-anchor="middle" font-size="15">⚙</text></svg></button></footer>
+  <div id="train" hidden><span id="t-info"></span>
+    <button type="button" data-k="selvstendig">Selvstendig</button><button type="button" data-k="litt">Litt hjelp</button>
+    <button type="button" data-k="full">Full hjelp</button><button type="button" id="t-undo" aria-label="Angre">↶</button>
+    <button type="button" id="t-end">Avslutt</button></div>
 </div>
 <dialog id="gate"><div class="sheet"><p>Trykk på tallene 3 – 1 – 4</p><div id="gate-grid"></div>
   <div class="actions"><button type="button" id="gate-cancel">Avbryt</button></div></div></dialog>
 <dialog id="edit"></dialog>
 <dialog id="settings"></dialog>
 <dialog id="picker"></dialog>
+<dialog id="coach"></dialog>
 <dialog id="firstthen" class="full"></dialog>
 <template id="om-block">
   <p>Symbolene er Mulberry-symboler (CC BY-SA 4.0, © Steve Lee) og Snakkebretts egne (CC BY-SA 4.0). Bilder du søker opp i ARASAAC er © Government of Aragón, forfatter Sergio Palao, CC BY-NC-SA 4.0 (kun ikke-kommersiell bruk).</p>
+  <p>Snakkebrett erstatter ikke logoped/PPT. Del gjerne fremgangen med dem.</p>
   <p>Ingen data sendes noe sted. <a href="https://github.com/ahmedoabdi/snakkebrett/blob/main/docs/forskning.md">Forskningsgrunnlaget</a></p>
 </template>
 <script type="module" src="js/main.js"></script>

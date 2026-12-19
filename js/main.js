@@ -1,10 +1,11 @@
-import { loadVocab, loadSettings, loadUser, logTap } from "./store.js";
+import { loadVocab, loadSettings, loadUser } from "./store.js";
 import { initSpeech, configureSpeech, speakSymbol, hasNorwegianVoice } from "./speech.js";
 import { renderBoard, makeCard, attachTouch } from "./board.js";
 import { initStrip, configureStrip, addToStrip } from "./strip.js";
 import { initAdult, adultTap, enterAdult, exitAdult, openEdit } from "./adult.js";
 import { openSettings } from "./settingsui.js";
 import { openFirstThen } from "./firstthen.js";
+import { initLaere, openCoach, recordTap, applyGuide, startSession, setModelling } from "./laere.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -37,7 +38,9 @@ const app = {
         return c;
       }));
     }
+    applyGuide();
   },
+  openCoach: (view, opts) => openCoach(view, opts),
   setBoard(id) { app.boardId = id; app.render(); },
 };
 
@@ -49,7 +52,7 @@ function onActivate(id, idx, card) {
   const sym = app.vocab.symbols[id];
   if (!sym) return;
   speakSymbol(sym);
-  if (app.settings.log) logTap(id);
+  recordTap(id);
   if (sym.to && app.vocab.boards[sym.to]) app.setBoard(sym.to);
   else addToStrip(id);
 }
@@ -67,6 +70,7 @@ async function init() {
   attachTouch($("board"), onActivate, deb);
   attachTouch($("core"), onActivate, deb);
   initAdult(app);
+  initLaere(app);
   $("b-settings").addEventListener("click", () => openSettings(app));
   $("b-first").addEventListener("click", () => openFirstThen(app, { onGiveToChild: () => { exitAdult(); } }));
 
@@ -80,6 +84,11 @@ async function init() {
   if (dbg === "forstsa") { enterAdult(); openFirstThen(app, { onGiveToChild: exitAdult }); }
   if (dbg === "rediger") { enterAdult(); openEdit({ id: app.vocab.boards[app.boardId].cells[1], idx: 1, boardId: app.boardId }); }
   if (dbg === "innstillinger") { enterAdult(); openSettings(app); }
+
+  if (dbg === "veileder") { enterAdult(); openCoach(); }
+  if (dbg === "trening") { startSession(1, params.get("demo") === "1"); }
+  if (dbg === "fremgang") { enterAdult(); openCoach("fremgang", { demo: params.get("demo") === "1" }); }
+  if (dbg === "modeller") setModelling(true);
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

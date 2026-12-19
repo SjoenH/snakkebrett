@@ -14,7 +14,7 @@ export const PRESETS = {
 };
 
 const DEFAULTS = { fase: "fase4", showLabels: true, rate: 0.9, voiceURI: null, debounceMs: 400,
-  visible: {}, firstThen: null, log: false, lastExport: null };
+  visible: {}, firstThen: null, laerefase: null, log: false, lastExport: null };
 
 // ---- IndexedDB helpers ----
 let dbp = null;
@@ -144,10 +144,29 @@ export async function logTap(id) {
   logData[day][id] = (logData[day][id] || 0) + 1;
   try { await kvSet("log", logData); } catch (e) { /* ignore */ }
 }
+// Taps made by an adult in modelling mode are kept apart from the child's.
+let modData = null;
+export async function logModel(id) {
+  if (!modData) { try { modData = (await kvGet("modlog")) || {}; } catch (e) { modData = {}; } }
+  const day = new Date().toISOString().slice(0, 10);
+  modData[day] = modData[day] || {};
+  modData[day][id] = (modData[day][id] || 0) + 1;
+  try { await kvSet("modlog", modData); } catch (e) { /* ignore */ }
+}
+export async function getOkter() {
+  try { return (await kvGet("okter")) || []; } catch (e) { return []; }
+}
+export async function addOkt(o) {
+  const all = await getOkter();
+  all.push(o);
+  try { await kvSet("okter", all); } catch (e) { /* ignore */ }
+}
 export async function getLog() {
   try { return (await kvGet("log")) || {}; } catch (e) { return {}; }
 }
 export async function clearLog() {
   logData = {};
+  modData = {};
+  try { await kvSet("modlog", {}); } catch (e) { /* ignore */ }
   try { await kvSet("log", {}); } catch (e) { /* ignore */ }
 }
