@@ -7,6 +7,10 @@ What the fork adds:
 - **Grammar in the spoken sentence**: `js/grammatikk.js`, setting «Si setningen med småordene».
 The research behind both is in `docs/forskning.md` › Ringer.
 
+Published at https://sjoenh.github.io/snakkebrett/ (GitHub Pages, `.github/workflows/pages.yml`, on every push to `main`).
+
+**PR back to upstream:** planned once Ringer has been tried with a child (Henry, 2026-12-20). Build it on a branch from `upstream/main` with only the feature commits (cherry-pick). Leave out the fork-only ones: this `AGENTS.md` and the links that point to SjoenH (README, `index.html`, `info/index.html`).
+
 ## Rules
 
 - No build step and no npm: plain HTML, CSS and ES modules. Run `python3 tools/check.py` after changing anything in `data/`, and serve the folder (`python3 -m http.server`) to try it.

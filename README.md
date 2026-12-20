@@ -2,7 +2,9 @@
 
 **Bilder som snakker.** Et gratis norsk kommunikasjonsbrett (ASK) for barn som ikke snakker ennå, og som bruker PECS og andre visuelle hjelpemidler. Laget for et barn på fire år, men det passer for alle som trenger bilder som snakker.
 
-**[Åpne appen](https://ahmedoabdi.github.io/snakkebrett/)** · **[Om produktet](https://ahmedoabdi.github.io/snakkebrett/info/)** · [Forskningen bak](docs/forskning.md)
+**[Åpne appen](https://sjoenh.github.io/snakkebrett/)** · **[Om produktet](https://sjoenh.github.io/snakkebrett/info/)** · [Forskningen bak](docs/forskning.md)
+
+> Dette er en videreutvikling av [Snakkebrett fra ahmedoabdi](https://github.com/ahmedoabdi/snakkebrett) ([originalen](https://ahmedoabdi.github.io/snakkebrett/)). Nytt her: brettet [Ringer](#ringer-prøveversjon) og småordene i talen.
 
 Virker på iPad, iPhone, Android, Chromebook og PC. Ingen konto, ingen reklame, og ingen data forlater enheten.
 
@@ -31,7 +33,7 @@ Hvorfor valgene er tatt: se [docs/forskning.md](docs/forskning.md).
 
 ## Installer
 
-Åpne **https://ahmedoabdi.github.io/snakkebrett/** på enheten barnet skal bruke.
+Åpne **https://sjoenh.github.io/snakkebrett/** på enheten barnet skal bruke.
 
 - **iPad / iPhone:** åpne siden i Safari → Del → **Legg til på Hjem-skjerm**.
 - **Android / Chrome:** meny → **Installer app** (eller «Legg til på startskjermen»).
