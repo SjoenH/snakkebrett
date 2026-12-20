@@ -38,7 +38,7 @@ export async function openDag(app, { mode = "dag", demo = false, onClose } = {})
     const y = sym(s.sym);
     if (!y) return "";
     const longest = Math.max(4, ...String(y.label).split(/\s+/).map((w) => w.length)); // small cards shrink long words to fit, see dagtavle.css
-    const clock = tv && dt.innst.visTid && s.start ? `<small class="tid">${esc(s.start)}</small>` : "";
+    const clock = dt.innst.visTid && s.start ? `<small class="tid">${esc(s.start)}</small>` : "";
     return `<button type="button" class="dcard ${y.cls} ${cls}" data-sid="${esc(s.id)}" data-sym="${esc(s.sym)}">
       <img alt="" src="${esc(y.img)}"><span class="dl" style="--n:${longest}">${esc(y.label)}</span>${clock}
       ${s.endret ? (sym("endring") ? `<img class="endr" alt="endring" src="${esc(sym("endring").img)}">` : `<span class="endr txt" title="endring">⇄</span>`) : ""}${extra}</button>`;
@@ -69,39 +69,58 @@ export async function openDag(app, { mode = "dag", demo = false, onClose } = {})
     const frac = fracOf(S);
     sig = [day.iso, idx, st.done.join(","), day.steps.map((s) => s.id + (s.endret ? "!" : "")).join(","), dt.innst.visTid, dt.innst.kanKrysse].join("|");
     const steps = day.steps;
-    const done = steps.filter((s) => st.done.includes(s.id) && steps.indexOf(s) !== idx);
-    const later = steps.filter((s, i) => i > idx + 1 && !st.done.includes(s.id));
     const nxt = idx >= 0 ? steps.find((s, i) => i > idx && !st.done.includes(s.id)) : null;
     const cur = idx >= 0 ? steps[idx] : null;
-    const control = (cur && ready()) ? `<button type="button" class="dtick" aria-label="Ferdig">${sym("ferdig") ? `<img alt="" src="${esc(sym("ferdig").img)}">` : ""}<span>✓</span></button>` : "";
     const timerHtml = frac !== null ? `<div class="dtimer ${frac === 0 ? "zero" : ""}">${disc(frac)}</div>` : "";
     const hint = frac === 0 ? `<span class="ferdigq">ferdig?</span>` : "";
-    let tomorrow = "";
-    if (!cur && dt.innst.visImorgen) {
-      const t = dagForDt(dt, addDays(S.now, 1)).steps.slice(0, 3);
-      if (t.length) tomorrow = `<div class="dimorgen"><b>I morgen</b>${t.map((s) => card(s, "sm faint")).join("")}</div>`;
+    const okBadge = `<span class="dok" aria-hidden="true">✓</span>`;
+    const cardFor = (s, i) => {
+      if (s === cur) return card(s, "cur", `<span class="dtag">nå</span>${timerHtml}${hint}`);
+      if (st.done.includes(s.id) || (!cur && idx < 0)) return card(s, "done", okBadge);
+      if (s === nxt) return card(s, "nxt", `<span class="dtag lys">så</span>`);
+      return card(s, "");
+    };
+    let bottom = "";
+    if (cur) {
+      if (ready()) {
+        const lbl = sym(cur.sym).label;
+        bottom = `<button type="button" class="dtick" aria-label="Ferdig med ${esc(lbl)}">${sym("ferdig") ? `<img alt="" src="${esc(sym("ferdig").img)}">` : ""}<img class="mini" alt="" src="${esc(sym(cur.sym).img)}"><span>✓</span></button>`;
+      }
+    } else if (steps.length) {
+      let tomorrow = "";
+      if (dt.innst.visImorgen) {
+        const t = dagForDt(dt, addDays(S.now, 1)).steps.slice(0, 3);
+        if (t.length) tomorrow = `<div class="dimorgen"><b>I morgen</b>${t.map((s) => card(s, "sm faint")).join("")}</div>`;
+      }
+      bottom = `<p class="dfin">Ferdig for i dag</p>${tomorrow}`;
     }
-    const head = tv ? `<header class="dhead"><b>${DAGER[(S.now.getDay() + 6) % 7].navn}</b> ${S.now.getDate()}. ${MAANEDER[S.now.getMonth()]}</header>` : "";
-    const band = tv ? `<div class="dband" style="background:${DAGER[(S.now.getDay() + 6) % 7].farge}"></div>` : "";
+    const wd = DAGER[(S.now.getDay() + 6) % 7];
+    const band = tv ? `<div class="dband" style="background:${wd.farge}"></div>` : "";
     const back = !tv ? `<button type="button" class="dback" aria-label="Tilbake">${sym("tilbake") ? `<img alt="" src="${esc(sym("tilbake").img)}">` : "←"}<span>tilbake</span></button>` : "";
-    const adultBar = app.adult ? `<div class="dadult">${!tv ? "" : ""}<button type="button" id="d-undo">Angre</button>${tv ? `<button type="button" id="d-full">Fullskjerm</button>` : ""}</div>` : "";
-    const body = steps.length ? (tv ? `
-      <div class="tvmain">
-        <div class="tvnow">${cur ? card(cur, "cur", hint) + timerHtml + control : `<p class="dmsg">Ferdig for i dag</p>`}</div>
-        ${nxt ? `<div class="tvnext"><span class="sa">så</span>${card(nxt, "nxt")}</div>` : ""}
-      </div>
-      <div class="tvrest">${steps.map((s, i) => card(s, "sm" + (st.done.includes(s.id) ? " done" : "") + (i === idx ? " here" : ""))).join("")}</div>
-      ${tomorrow}`
-      : `<div class="drow">
-        ${done.length ? `<div class="dferdig"><span class="cap">Ferdig</span><div class="dfl">${done.map((s) => card(s, "sm done")).join("")}</div></div>` : ""}
-        ${cur ? `<div class="dcur">${card(cur, "cur", hint)}<div class="dctl">${timerHtml}${control}</div></div>` : ""}
-        ${nxt ? `<div class="dnext"><span class="sa">så</span>${card(nxt, "nxt")}</div>` : ""}
-        ${later.length ? `<div class="dlater">${later.map((s) => card(s, "sm")).join("")}</div>` : ""}
-        ${!cur ? `<p class="dmsg">Ferdig for i dag</p>` : ""}
-      </div>${tomorrow}`)
-      : `<p class="dmsg">Ingen plan i dag.</p>`;
-    root.innerHTML = `<div class="dag ${tv ? "tv" : ""}">${band}${back}${head}${adultBar}${body}</div>`;
+    const adultBar = app.adult ? `<div class="dadult"><button type="button" id="d-undo">Angre</button>${tv ? `<button type="button" id="d-full">Fullskjerm</button>` : ""}</div>` : "";
+    const top = `<div class="dtop">${back}<header class="dhead"><b>${wd.navn}</b> ${S.now.getDate()}. ${MAANEDER[S.now.getMonth()]}</header>${adultBar}</div>`;
+    const body = steps.length
+      ? `${top}<div class="dgrid">${steps.map(cardFor).join("")}</div><div class="dbottom">${bottom}</div>`
+      : `${top}<p class="dmsg">Ingen plan i dag.</p>`;
+    root.innerHTML = `<div class="dag ${tv ? "tv" : ""}">${band}${body}</div>`;
+    fitGrid();
     wire(S, cur);
+  }
+
+  function fitGrid() {
+    const g = root.querySelector(".dgrid");
+    if (!g) return;
+    const n = g.children.length, W = g.clientWidth, H = g.clientHeight;
+    if (!n || !W || !H) return;
+    const gap = 8;
+    let best = 1, bs = -1;
+    for (let c = 1; c <= n; c++) {
+      const r = Math.ceil(n / c);
+      const sz = Math.min((W - gap * (c - 1)) / c, (H - gap * (r - 1)) / r);
+      if (sz > bs) { bs = sz; best = c; }
+    }
+    g.style.setProperty("--cols", best);
+    g.style.setProperty("--rows", Math.ceil(n / best));
   }
 
   function wire(S, cur) {
@@ -138,12 +157,11 @@ export async function openDag(app, { mode = "dag", demo = false, onClose } = {})
     if (fs) fs.addEventListener("click", () => { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); });
     const bk = root.querySelector(".dback");
     if (bk) bk.addEventListener("click", close);
-    const fe = root.querySelector(".dferdig");
-    if (fe) { // long press on the "Ferdig" strip undoes the last tick
+    root.querySelectorAll(".dcard.done").forEach((el) => { // long press on a done card undoes the last tick
       let t = null;
-      fe.addEventListener("pointerdown", () => { t = setTimeout(async () => { if (untick(map, day.iso)) { await model.save(); render(); } }, 800); });
-      for (const ev of ["pointerup", "pointerleave", "pointercancel"]) fe.addEventListener(ev, () => clearTimeout(t));
-    }
+      el.addEventListener("pointerdown", () => { t = setTimeout(async () => { if (untick(map, day.iso)) { await model.save(); render(); } }, 800); });
+      for (const ev of ["pointerup", "pointerleave", "pointercancel"]) el.addEventListener(ev, () => clearTimeout(t));
+    });
   }
 
   function beep() {
@@ -185,6 +203,7 @@ export async function openDag(app, { mode = "dag", demo = false, onClose } = {})
     document.removeEventListener("visibilitychange", onVis);
     document.removeEventListener("keydown", onKey);
     document.removeEventListener("pointermove", onMove);
+    window.removeEventListener("resize", fitGrid);
     if (lock) lock.release().catch(() => {});
     clearTimeout(idleT);
     document.body.classList.remove("idle", "dagopen", "tvmode");
@@ -195,6 +214,7 @@ export async function openDag(app, { mode = "dag", demo = false, onClose } = {})
   render();
   timer = setInterval(refresh, 5000);
   document.addEventListener("keydown", onKey);
+  window.addEventListener("resize", fitGrid);
   if (tv) { wake(); document.addEventListener("visibilitychange", onVis); document.addEventListener("pointermove", onMove); onMove(); }
   return close;
 }

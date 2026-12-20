@@ -60,8 +60,8 @@ Et visuelt dagsprogram med samme symboler, stemme og eksportfil som brettet.
 
 1. **Sett opp uken:** voksenmodus → **Dagtavle** → fanen **Uke**. Velg ukedag, legg til bilder (5–8 holder), og sett eventuelt tid og minutter. Et eksempel er lagt inn første gang. «Nytt bilde» lar deg bruke egne bilder, for eksempel barnehagedøren.
 2. **Endre én dag:** fanen **Dag**. Endrede steg får et lite endringsmerke, og du kan tilbakestille dagen til malen.
-3. **Barnet** åpner dagen med «Dagtavle» nederst på brettet (eller `?vis=dag`). Nå-kortet er stort, så-kortet middels, og ferdige steg havner i «Ferdig»-stripen.
-4. **Vegg-nettbrett eller TV:** åpne `?vis=tavle`. Den er laget for å leses på 3 meters avstand, med ukedagsfarger og skjermen på. Slå på **Følg klokka** (og sett starttider) så alle skjermer viser samme steg uten synkronisering.
+3. **Barnet** åpner dagen med «Dagtavle» nederst på brettet (eller `?vis=dag`). Hele dagen vises i rekkefølge og hvert steg blir på sin plass: ferdige bilder får en grønn ✓, «nå» har tykk ramme, og en stor «ferdig»-knapp ligger alltid nederst til høyre.
+4. **Vegg-nettbrett eller TV:** åpne `?vis=tavle`. Samme oversikt, laget for å leses på 3 meters avstand, med dato og ukedagsfarge og skjermen på. Slå på **Følg klokka** (og sett starttider) så alle skjermer viser samme steg uten synkronisering.
 5. **Skriv ut** dagplan eller ukeplan fra Dagtavle → Skriv ut (`skriv-ut.html`).
 
 ### For barnehagen

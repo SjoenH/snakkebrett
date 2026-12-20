@@ -1,73 +1,56 @@
-/* Dagtavle: calm, only a short fade */
+/* Dagtavle: calm, only a short fade. One overview of the whole day; every step keeps its place. */
 #dagvis { position: fixed; inset: 0; z-index: 10; background: var(--bg); overflow: hidden; }
-.dag { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 12px 12px; position: relative; }
-.dback { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; align-self: flex-start; padding: 4px 12px 4px 4px;
+.dag { height: 100%; display: flex; flex-direction: column; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 12px 12px; position: relative; }
+.dtop { flex: none; display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.dhead { flex: 1; font-size: clamp(18px, 3.6vmin, 40px); }
+.dback { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px;
   border: 3px solid var(--folder); border-radius: 12px; background: var(--folder-t); font-weight: 700; cursor: pointer; flex: none; }
 .dback img { width: 40px; height: 40px; }
-.dadult { position: absolute; top: 10px; right: 12px; display: flex; gap: 6px; }
+.dadult { flex: none; display: flex; gap: 6px; }
 .dadult button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 2px solid #ccc; background: #fff; }
-.drow { flex: 1; min-height: 0; display: flex; gap: 12px; align-items: stretch; }
-@media (orientation: portrait) { .drow { flex-direction: column; } }
+.dgrid { flex: 1; min-height: 0; display: grid; gap: 8px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 3), minmax(0, 1fr)); }
+.dbottom { flex: none; height: clamp(64px, 13vmin, 120px); display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
 .dcard { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
   min-width: 0; min-height: 0; padding: 4px; cursor: pointer; background: var(--t, #fff); border: 6px solid var(--c, #ccc); border-radius: 16px;
-  animation: dfade .3s ease-out; }
+  container-type: inline-size; font-size: clamp(14px, 3.2vmin, 40px); animation: dfade .3s ease-out; }
 .dcard:focus-visible, .dtick:focus-visible { outline: 5px solid #5668af; outline-offset: 3px; }
 @keyframes dfade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .dcard { animation: none; } }
 .dcard img:not(.endr) { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; pointer-events: none; }
-.dcard .dl { flex: none; font-weight: 700; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 0 .1em; }
+/* whole words on up to two lines, never "..." and never hyphenated; shrink only as much as the longest word (--n letters) needs */
+.dcard .dl { flex: none; font-weight: 700; text-align: center; max-width: 100%; overflow: hidden; white-space: normal; text-overflow: clip; overflow-wrap: normal; hyphens: none;
+  line-height: 1.1; padding: 2px 0 .1em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  font-size: min(1em, calc(100cqi / (var(--n, 8) * .72))); }
 .dcard .tid { font-size: 14px; color: #555; }
 .dcard .endr { position: absolute; top: 4px; right: 4px; width: 34px; height: 34px; background: #fff; border-radius: 50%; border: 2px solid #8a8578; }
 .dcard .endr.txt { display: flex; align-items: center; justify-content: center; font-size: 22px; color: #5a554a; }
 .dcard .ferdigq { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 8px; padding: 0 10px; font-size: 18px; color: #6b6658; }
-.dcur { flex: 4 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-.dcur .dcard.cur { flex: 1; border-width: 12px; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #8a8578; font-size: clamp(22px, 5vmin, 56px); }
-.dctl { flex: none; display: flex; align-items: center; justify-content: center; gap: 24px; height: clamp(70px, 16vmin, 140px); }
-@media (orientation: portrait) { .dcur { flex-direction: row; flex: 5 1 0; } .dctl { flex-direction: column; height: auto; width: clamp(80px, 20vmin, 160px); } }
-.dtimer { height: 100%; aspect-ratio: 1; max-height: 130px; max-width: 130px; }
+.dcard.done img:not(.endr) { filter: grayscale(1); opacity: .5; }
+.dcard.done { background: #f3f1ea; }
+.dok { position: absolute; top: 40%; left: 50%; width: 35cqi; height: 35cqi; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: #fff; color: #3a8a3a; font-weight: 700; font-size: 24cqi; line-height: 1; pointer-events: none; box-shadow: 0 0 0 .8cqi #3a8a3a; }
+.dcard.cur { border: calc(0.9vmin + 6px) solid #2b2b2b; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #8a8578; z-index: 1; }
+.dtag { position: absolute; top: 4px; left: 4px; z-index: 2; background: #fff; border-radius: 999px; padding: 0 .6em; font-weight: 700; font-size: .8em; color: #2b2b2b; }
+.dtag.lys { color: #6b6658; }
+.dcard .dtimer { position: absolute; top: 4px; right: 4px; width: 30cqi; height: 30cqi; z-index: 2; }
+.dcard.cur .endr { top: auto; bottom: 4px; }
 .dtimer .disc { width: 100%; height: 100%; display: block; }
 .dtimer.zero .disc circle:first-child { fill: #d9d9d9; }
-.dtick { all: unset; box-sizing: border-box; height: 100%; aspect-ratio: 1.6; max-height: 130px; display: flex; align-items: center; justify-content: center; gap: 4px;
+.dtick { all: unset; box-sizing: border-box; height: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px;
   border: 5px solid var(--desc); background: var(--desc-t); border-radius: 18px; cursor: pointer; font-size: 40px; color: #3a8a3a; font-weight: 700; }
 .dtick img { height: 80%; width: auto; }
-.dnext { flex: 2.2 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
-.dnext .dcard { flex: 1; font-size: clamp(16px, 3.4vmin, 36px); }
-.sa { text-align: center; font-weight: 700; color: #6b6658; font-size: clamp(16px, 3vmin, 30px); flex: none; }
-.dlater { flex: 1.6 1 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; min-width: 0; min-height: 0; }
-@media (orientation: portrait) { .dlater { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); } }
-.dlater .dcard { flex: 1 1 0; font-size: clamp(11px, 1.8vmin, 20px); }
-.dferdig { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; min-height: 0; max-width: 18%; }
-@media (orientation: portrait) { .dferdig { max-width: none; flex: 0 0 14%; } }
-.dfl { flex: 1; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
-@media (orientation: portrait) { .dfl { flex-direction: row; } }
-.dfl .dcard { flex: 1 1 0; font-size: 12px; }
-.cap { text-align: center; font-size: 13px; color: #6b6658; font-weight: 700; flex: none; }
-.dcard.done { filter: grayscale(1); opacity: .5; }
+.dtick img.mini { border-radius: 8px; }
 .dcard.faint { opacity: .5; }
+.dfin { margin: 0; font-size: clamp(20px, 4vmin, 40px); font-weight: 700; color: #6b6658; }
 .dmsg { margin: auto; font-size: clamp(22px, 5vmin, 48px); font-weight: 700; color: #6b6658; text-align: center; }
-.dimorgen { flex: none; display: flex; gap: 8px; align-items: center; height: 18vmin; font-size: 18px; }
+.dimorgen { flex: none; display: flex; gap: 8px; align-items: center; height: 100%; font-size: 18px; }
 .dimorgen .dcard { height: 100%; aspect-ratio: 1; font-size: 12px; }
 /* infoboard / TV */
 body.tvmode.idle { cursor: none; }
-.tv { padding-top: 0; gap: 14px; }
+.tv { padding-top: 0; }
+.tv .dcard { font-size: 3.6vh; }
 .dband { flex: none; height: 2.2vh; margin: 0 -12px; }
-.dhead { flex: none; font-size: 5vh; }
-.tvmain { flex: 1; min-height: 0; display: flex; gap: 3vw; align-items: stretch; }
-.tvnow { flex: 3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; position: relative; }
-.tvnow .dcard.cur { flex: 1; border-width: 1.4vh; font-size: 7vh; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #8a8578; }
-.tvnow .dtimer { position: absolute; top: 12px; left: 12px; height: 14vh; }
-.tvnow .dtick { position: absolute; right: 12px; bottom: 14vh; height: 14vh; }
-.tvnext { flex: 1.3 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.tvnext .dcard { flex: 1; font-size: 4.5vh; }
-.tvrest { flex: none; display: flex; gap: 8px; height: 19vh; }
-.tvrest .dcard { flex: 1 1 0; font-size: 2.4vh; border-width: .7vh; container-type: inline-size; }
-/* small cards: whole words on up to three lines, never "…" and never hyphenated (a child reads whole words) */
-.dcard.sm .dl { white-space: normal; text-overflow: clip; overflow-wrap: normal; line-height: 1.1;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
-/* TV strip and "later" grid: each label shrinks only as much as its longest word (--n letters, set in dagtavle-vis.js) needs */
-.dlater .dcard { container-type: inline-size; }
-.tvrest .dcard .dl, .dlater .dcard .dl { font-size: min(1em, calc(100cqi / (var(--n, 8) * .72))); }
-.tvrest .dcard.here { outline: 5px solid #8a8578; outline-offset: 2px; }
+.tv .dhead { font-size: 5vh; }
 /* editor */
 .dagedit .dsteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .dagedit .dsteps li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; border: 2px solid #e4dfd3; border-radius: 10px; padding: 4px 6px; }
@@ -78,8 +61,3 @@ body.tvmode.idle { cursor: none; }
 .dagedit .dsteps button { padding: 2px 8px; }
 .dagedit .endmark { font-size: 11px; background: #FFF3CD; border-radius: 6px; padding: 0 6px; }
 .dagedit .phases.wd { flex-wrap: wrap; }
-@media (orientation: portrait) {
-  .dctl { width: clamp(90px, 22vmin, 170px); gap: 16px; }
-  .dctl .dtick { height: auto; width: 100%; aspect-ratio: 1; max-height: none; }
-  .dctl .dtimer { height: auto; width: 100%; max-width: none; max-height: none; }
-}
