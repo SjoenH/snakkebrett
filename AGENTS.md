@@ -6,7 +6,7 @@ This is our own version, developed on its own. No PRs to upstream are planned; H
 
 What the fork adds:
 - **Ringer**: the radial board (`js/ring.js`, `data/ringer.json`), chosen in Settings → Brett.
-- **Grammar in the spoken sentence**: `js/grammatikk.js`, setting «Si setningen med småordene». Every sentence the rings can make is written out by hand in `data/setninger.tsv` (the source; edit it there), as full sentences that teach structure: «jeg» when the child chose no person, a chosen person is the subject, each part tagged with its role. Review them in `tools/setninger.html` (serve the repo root). Changing `data/ringer.json` means adding or removing rows there; `tools/check.py` lists what is missing. A new word in a sentence needs a clip (`tools/lydfiler.py` picks the words up from the file).
+- **Grammar in the spoken sentence**: `js/grammatikk.js`, setting «Si setningen med småordene». Every sentence the rings can make is written out by hand in `data/setninger.tsv` (the source; edit it there), as full sentences that teach structure: «jeg» when the child chose no person, a chosen person is the subject, each part tagged with its role. Review them in `tools/setninger.html` (serve the repo root). Changing `data/ringer.json` means adding or removing rows there; `tools/check.py` lists what is missing. Each sentence is recorded whole (Piper, for natural sentence melody), and each of its words on its own; `tools/lydfiler.py` takes both from the file, and `tools/check.py` fails on a sentence without its clip. Change a sentence → record it again.
 The research behind both is in `docs/forskning.md` › Ringer.
 
 Published at https://sjoenh.github.io/snakkebrett/ (GitHub Pages, `.github/workflows/pages.yml`, on every push to `main`).

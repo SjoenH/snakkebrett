@@ -113,5 +113,11 @@ lyd = json.load(open(os.path.join(ROOT, "data/lyd.json"), encoding="utf-8"))
 for word in ("vil", "er", "har"):  # added by js/grammatikk.js
     if word not in lyd:
         err.append(f"lyd: no clip for «{word}»")
+norm = lambda t: re.sub(r"\s+", " ", re.sub(r"[.,:;!?«»\"()]", " ", t.lower())).strip()  # as in js/speech.js
+for sier in set(rows.values()):  # one clip per whole sentence, for its melody (tools/lydfiler.py)
+    if norm(sier) not in lyd:
+        err.append(f"lyd: no clip for the sentence «{sier}»")
+    elif not os.path.exists(os.path.join(ROOT, lyd[norm(sier)])):
+        err.append(f"lyd: missing file {lyd[norm(sier)]}")
 print("OK" if not err else "\n".join(err))
 sys.exit(1 if err else 0)

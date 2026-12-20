@@ -53,11 +53,14 @@ def main():
             texts.setdefault(norm(t), t)
     for t in FASTE:
         texts.setdefault(norm(t), t)
-    # every word in the sentences the rings say (data/setninger.tsv), so a sentence never falls back to the device voice
+    # the sentences the rings say (data/setninger.tsv): each whole, so it has sentence melody, and each word on its
+    # own, so a sentence the file doesn't have still never falls back to the device voice
     with open(os.path.join(ROOT, "data", "setninger.tsv"), encoding="utf-8") as f:
         for line in f.read().split("\n")[1:]:
             if line and not line.startswith(("#", "ord\t")):
-                for word in norm(line.split("\t")[2]).split():
+                sentence = line.split("\t")[2]
+                texts.setdefault(norm(sentence), sentence)
+                for word in norm(sentence).split():
                     texts.setdefault(word, word)
 
     out_dir = os.path.join(ROOT, "lyd")

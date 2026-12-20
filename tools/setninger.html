@@ -78,6 +78,7 @@ button.play.on { background:#5668af; color:#fff; }
     <input id="q" type="search" placeholder="Søk, f.eks. «mamma» eller «med»" size="30">
     <select id="grp"><option value="">Alle</option></select>
     <label><input type="checkbox" id="onlyNotes"> Bare med merknad</label>
+    <label title="Spill setningen satt sammen av enkeltord, slik appen gjorde før hele setninger ble spilt inn"><input type="checkbox" id="wordByWord"> ▶ ord for ord</label>
     <span id="shown" class="muted"></span>
   </div>
   <table>
@@ -160,9 +161,10 @@ function analysisHtml(r) {
 const longest = Math.max(...Object.keys(clips).map((k) => k.split(" ").length));
 function toClips(text) {
   const w = norm(text).split(" "), out = [];
+  const max = $("wordByWord").checked ? 1 : longest; // word by word: only single-word clips
   for (let i = 0; i < w.length;) {
     let hit = null;
-    for (let n = Math.min(longest, w.length - i); n > 0 && !hit; n--) {
+    for (let n = Math.min(max, w.length - i); n > 0 && !hit; n--) {
       const key = w.slice(i, i + n).join(" ");
       if (clips[key]) { hit = "../" + clips[key]; i += n; }
     }
