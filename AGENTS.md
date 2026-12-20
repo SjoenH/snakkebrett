@@ -1,6 +1,8 @@
 # AGENTS.md — snakkebrett (fork)
 
-Henry's fork of [ahmedoabdi/snakkebrett](https://github.com/ahmedoabdi/snakkebrett), a free Norwegian AAC board (ASK) for children. Remotes: `origin` = SjoenH/snakkebrett, `upstream` = ahmedoabdi/snakkebrett. Pull upstream's work with `git fetch upstream && git merge --ff-only upstream/main` when it fast-forwards, otherwise a normal merge. Changes that suit everyone go back to upstream as PRs.
+Henry's fork of [ahmedoabdi/snakkebrett](https://github.com/ahmedoabdi/snakkebrett), a free Norwegian AAC board (ASK) for children. Remotes: `origin` = SjoenH/snakkebrett, `upstream` = ahmedoabdi/snakkebrett. Pull upstream's work with `git fetch upstream && git merge --ff-only upstream/main` when it fast-forwards, otherwise a normal merge.
+
+This is our own version, developed on its own. No PRs to upstream are planned; Henry may talk to ahmedoabdi later (2026-12-20). Don't open issues or PRs on upstream.
 
 What the fork adds:
 - **Ringer**: the radial board (`js/ring.js`, `data/ringer.json`), chosen in Settings → Brett.
@@ -8,8 +10,6 @@ What the fork adds:
 The research behind both is in `docs/forskning.md` › Ringer.
 
 Published at https://sjoenh.github.io/snakkebrett/ (GitHub Pages, `.github/workflows/pages.yml`, on every push to `main`).
-
-**PR back to upstream:** planned once Ringer has been tried with a child (Henry, 2026-12-20). Build it on a branch from `upstream/main` with only the feature commits (cherry-pick). Leave out the fork-only ones: this `AGENTS.md` and the links that point to SjoenH (README, `index.html`, `info/index.html`).
 
 ## Rules
 
