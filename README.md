@@ -13,7 +13,7 @@ Virker på iPad, iPhone, Android, Chromebook og PC. Ingen konto, ingen reklame, 
 
 ## Hva appen gjør
 
-- **Trykk på et bilde, så sier appen ordet høyt** på norsk. Dyrene sier også lyden sin («Hund … voff voff»).
+- **Trykk på et bilde, så sier appen ordet høyt** på norsk, med en innspilt norsk stemme som høres lik ut på alle enheter. Dyrene sier også lyden sin («Hund … voff voff»).
 - **Faste plasser:** hvert bilde ligger på samme sted på alle enheter og alle skjermstørrelser, slik at barnet kan lære plasseringen i kroppen (motorisk planlegging).
 - **Kjerneord** («jeg», «vil ha», «mer», «ferdig», «hjelp» …) ligger alltid på samme sted, og mappene Mat, Drikke, Leke, Dyr, Følelser, Stell, Folk og Steder har egne brett.
 - **Setningsstripe** i PECS-stil: «jeg vil ha» + bilde. Trykk på stripen for å høre hele setningen.
@@ -39,7 +39,7 @@ Hvorfor valgene er tatt: se [docs/forskning.md](docs/forskning.md).
 
 ## Norsk stemme
 
-Appen bruker stemmen som ligger på enheten.
+Appen har en innspilt norsk stemme som følger med og virker på alle enheter, også uten nett. Egne innspillinger går foran. Ord dere legger til selv uten innspilling, bruker stemmen på enheten. Vil du heller bruke stemmen på enheten: Innstillinger → Stemme → Stemmen på enheten. Den trenger en norsk stemme installert:
 
 - **iPad / iPhone:** Innstillinger → Tilgjengelighet → Opplest innhold → Stemmer → Norsk.
 - **Android:** Innstillinger → Google Talesyntese → Norsk (bokmål).
@@ -94,8 +94,9 @@ Ingen byggesteg og ingen npm: vanlig HTML, CSS og ES-moduler.
 python3 -m http.server 8765        # åpne http://localhost:8765/
 python3 -I tools/build_symbols.py  # henter Mulberry-symboler og lager data/standard.json
 python3 -I tools/check.py          # validerer data/standard.json
+<venv>/bin/python tools/lydfiler.py <no_NO-talesyntese-medium.onnx>  # lager lyd/*.mp3 og data/lyd.json (krever piper-tts og ffmpeg)
 python3 -I tools/hudfarge.py       # lager hudfarge-variantene i symbols/hud-*/ og data/hud.json
-# tester: åpne http://localhost:8765/tools/test_export.html, tools/test_dagtavle.html og tools/test_hud.html (tittelen blir «ALLE BESTÅTT»)
+# tester: åpne http://localhost:8765/tools/test_export.html, tools/test_dagtavle.html, tools/test_hud.html og tools/test_lyd.html (tittelen blir «ALLE BESTÅTT»)
 # produktsiden ligger i info/ (http://localhost:8765/info/)
 ```
 

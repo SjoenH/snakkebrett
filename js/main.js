@@ -1,5 +1,5 @@
 import { loadVocab, loadSettings, loadUser } from "./store.js";
-import { initSpeech, configureSpeech, speakSymbol, hasNorwegianVoice } from "./speech.js";
+import { initSpeech, configureSpeech, speakSymbol, hasNorwegianVoice, usesRecordedVoice } from "./speech.js";
 import { renderBoard, makeCard, attachTouch } from "./board.js";
 import { initStrip, configureStrip, addToStrip } from "./strip.js";
 import { initAdult, adultTap, enterAdult, exitAdult, openEdit } from "./adult.js";
@@ -79,7 +79,7 @@ async function init() {
   $("b-settings").addEventListener("click", () => openSettings(app));
   $("b-first").addEventListener("click", () => openFirstThen(app, { onGiveToChild: () => { exitAdult(); } }));
 
-  const warn = () => { $("warn").hidden = hasNorwegianVoice() || !("speechSynthesis" in window); };
+  const warn = () => { $("warn").hidden = usesRecordedVoice() || hasNorwegianVoice() || !("speechSynthesis" in window); };
   setTimeout(warn, 1500);
   if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", () => setTimeout(warn, 300));
 

@@ -1,8 +1,8 @@
 // Cache-first service worker: the app works offline after the first visit.
-const CACHE = "snakkebrett-v13";
+const CACHE = "snakkebrett-v14";
 const SHELL = ["./", "index.html", "om.html", "manifest.webmanifest", "css/app.css",
   "js/main.js", "js/store.js", "js/speech.js", "js/board.js", "js/strip.js", "js/adult.js", "js/settingsui.js", "js/firstthen.js", "js/media.js", "js/sync.js", "js/laere.js", "js/dagtavle-store.js", "js/dagtavle-vis.js", "js/dagtavle-edit.js", "css/dagtavle.css", "data/eksempeluke.json", "skriv-ut.html", "js/skrivut.js", "data/veiledning.json",
-  "icons/icon-192.png", "icons/icon-512.png", "data/standard.json", "data/hud.json"];
+  "icons/icon-192.png", "icons/icon-512.png", "data/standard.json", "data/hud.json", "data/lyd.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
@@ -11,6 +11,8 @@ self.addEventListener("install", (e) => {
     const imgs = Object.values(vocab.symbols).map((s) => s.img);
     const hud = await (await fetch("data/hud.json", { cache: "reload" })).json();
     for (const [tone, list] of Object.entries(hud)) for (const i of list) imgs.push(i.replace("symbols/", `symbols/hud-${tone}/`));
+    const lyd = await (await fetch("data/lyd.json", { cache: "reload" })).json();
+    imgs.push(...Object.values(lyd));
     await cache.addAll([...SHELL, ...new Set(imgs)]);
     await self.skipWaiting();
   })());
