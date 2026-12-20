@@ -73,6 +73,36 @@ if len(r["hjorner"]) != 4:
 for k in r["r3"]:
     if k not in r["r2"]:
         err.append(f"ringer r3.{k}: not a word in r2")
+paths = set()
+for a in [None] + r["r1"]:
+    for b in [None] + r["r2"]:
+        for c in [None] + (r["r3"].get(b, []) if b else []):
+            ids = [x for x in (a, b, c) if x]
+            if ids:
+                paths.add(" ".join(ids))
+paths |= set(r["hjorner"])
+rows = {}
+lines = [l for l in open(os.path.join(ROOT, "data/setninger.tsv"), encoding="utf-8").read().split("\n") if l and not l.startswith("#")]
+if lines[0].split("\t") != ["ord", "barnet", "appen sier", "merknad"]:
+    err.append("setninger.tsv: header must be ord, barnet, appen sier, merknad")
+for line in lines[1:]:
+    cols = line.split("\t")
+    if len(cols) != 4:
+        err.append(f"setninger.tsv: needs 4 columns: {line}")
+        continue
+    ord_, barnet, sier, _ = cols
+    if ord_ in rows:
+        err.append(f"setninger.tsv: {ord_} twice")
+    rows[ord_] = sier
+    ids = ord_.split(" ")
+    if any(i not in S for i in ids):
+        err.append(f"setninger.tsv: unknown symbol in {ord_}")
+    elif barnet != " ".join(S[i]["label"] for i in ids):
+        err.append(f"setninger.tsv: «{barnet}» is not the labels of {ord_}")
+    if not sier[:1].isupper() or sier[-1:] not in ".!?":
+        err.append(f"setninger.tsv: «{sier}» must start with a capital and end with . ! or ?")
+for p in sorted(paths - set(rows)):
+    err.append(f"setninger.tsv: no sentence for ring path {p}")
 lyd = json.load(open(os.path.join(ROOT, "data/lyd.json"), encoding="utf-8"))
 for word in ("vil", "er", "har"):  # added by js/grammatikk.js
     if word not in lyd:

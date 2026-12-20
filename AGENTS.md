@@ -6,7 +6,7 @@ This is our own version, developed on its own. No PRs to upstream are planned; H
 
 What the fork adds:
 - **Ringer**: the radial board (`js/ring.js`, `data/ringer.json`), chosen in Settings → Brett.
-- **Grammar in the spoken sentence**: `js/grammatikk.js`, setting «Si setningen med småordene».
+- **Grammar in the spoken sentence**: `js/grammatikk.js`, setting «Si setningen med småordene». Every sentence the rings can make is written out by hand in `data/setninger.tsv` (the source; edit it there). Changing `data/ringer.json` means adding or removing rows there; `tools/check.py` lists what is missing. A new word in a sentence needs a clip (`tools/lydfiler.py` picks the words up from the file).
 The research behind both is in `docs/forskning.md` › Ringer.
 
 Published at https://sjoenh.github.io/snakkebrett/ (GitHub Pages, `.github/workflows/pages.yml`, on every push to `main`).

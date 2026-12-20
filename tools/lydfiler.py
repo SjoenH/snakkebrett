@@ -53,6 +53,12 @@ def main():
             texts.setdefault(norm(t), t)
     for t in FASTE:
         texts.setdefault(norm(t), t)
+    # every word in the sentences the rings say (data/setninger.tsv), so a sentence never falls back to the device voice
+    with open(os.path.join(ROOT, "data", "setninger.tsv"), encoding="utf-8") as f:
+        for line in f.read().split("\n")[1:]:
+            if line and not line.startswith(("#", "ord\t")):
+                for word in norm(line.split("\t")[2]).split():
+                    texts.setdefault(word, word)
 
     out_dir = os.path.join(ROOT, "lyd")
     os.makedirs(out_dir, exist_ok=True)

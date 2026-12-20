@@ -3,6 +3,7 @@ import { initSpeech, configureSpeech, speakSymbol, hasNorwegianVoice, usesRecord
 import { renderBoard, makeCard, attachTouch } from "./board.js";
 import { initStrip, configureStrip, addToStrip, sayWords, onStripEdit } from "./strip.js";
 import { renderRing, attachRing, loadRing } from "./ring.js";
+import { loadSetninger } from "./grammatikk.js";
 import { initAdult, adultTap, enterAdult, exitAdult, openEdit } from "./adult.js";
 import { openSettings } from "./settingsui.js";
 import { openFirstThen } from "./firstthen.js";
@@ -78,6 +79,7 @@ async function init() {
   attachTouch($("board"), onActivate, deb);
   attachTouch($("core"), onActivate, deb);
   loadRing().catch(() => {});
+  loadSetninger();
   attachRing($("ring"), {
     pick(id) {
       const sym = app.vocab.symbols[id];
