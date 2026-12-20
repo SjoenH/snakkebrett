@@ -1,6 +1,6 @@
 // Settings sheet (adult mode): phase, voice, speed, labels, delay, usage log, export/import, about.
 import { PRESETS, HUD, saveSettings, getLog, clearLog, kvSet, getUser } from "./store.js";
-import { listVoices, testVoice, hasNorwegianVoice } from "./speech.js";
+import { listVoices, testVoice, hasNorwegianVoice, speak, usesRecordedVoice } from "./speech.js";
 import { exportFile, applyImport, validateImport } from "./sync.js";
 
 const $ = (id) => document.getElementById(id);
@@ -18,10 +18,15 @@ export async function openSettings(app) {
       `<label class="row phase"><input type="radio" name="fase" value="${k}" ${k === s.fase ? "checked" : ""}>
        <span><b>${k.replace("fase", "Fase ").replace("-", "–")}</b><br><small>${esc(p.info)}</small></span></label>`).join("")}</fieldset>
     <fieldset><legend>Stemme</legend>
+      <label class="row"><input type="radio" name="stemme" value="innspilt" ${(s.stemme || "innspilt") === "innspilt" ? "checked" : ""}>
+        <span><b>Innspilt norsk stemme</b><br><small>Følger med appen og høres lik ut på alle enheter. Ord dere legger til selv, bruker stemmen på enheten.</small></span></label>
+      <label class="row"><input type="radio" name="stemme" value="enhet" ${s.stemme === "enhet" ? "checked" : ""}>
+        <span><b>Stemmen på enheten</b><br><small>Velg stemme under.</small></span></label>
+      <button type="button" id="s-test-innspilt">▶ Test innspilt stemme</button>
       <select id="s-voice"><option value="">Automatisk (norsk først)</option>${voices.map((v) =>
         `<option value="${esc(v.voiceURI)}" ${v.voiceURI === s.voiceURI ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>
       <button type="button" id="s-test">▶ Test</button>
-      ${hasNorwegianVoice() ? "" : `<p class="warn">Fant ingen norsk stemme. Se tipsene under «For voksne» i README.</p>`}
+      ${hasNorwegianVoice() || usesRecordedVoice() ? "" : `<p class="warn">Fant ingen norsk stemme. Se tipsene under «For voksne» i README.</p>`}
       <label>Talehastighet <input type="range" id="s-rate" min="0.5" max="1.3" step="0.05" value="${s.rate}"> <span id="s-rate-v">${s.rate}</span></label>
     </fieldset>
     <fieldset><legend>Hudfarge på personer</legend>
@@ -54,6 +59,11 @@ export async function openSettings(app) {
 
   const apply = async (patch) => { await saveSettings(patch); await app.reload(); };
   dlg.querySelectorAll('input[name="fase"]').forEach((r) => r.addEventListener("change", () => apply({ fase: r.value })));
+  dlg.querySelectorAll('input[name="stemme"]').forEach((r) => r.addEventListener("change", () => apply({ stemme: r.value })));
+  q("#s-test-innspilt").addEventListener("click", () => {
+    if (usesRecordedVoice()) speak("Hei, dette er Snakkebrett.");
+    else { apply({ stemme: "innspilt" }).then(() => speak("Hei, dette er Snakkebrett.")); }
+  });
   q("#s-voice").addEventListener("change", (e) => apply({ voiceURI: e.target.value || null }));
   q("#s-test").addEventListener("click", () => testVoice(q("#s-voice").value || s.voiceURI, "Hei, dette er Snakkebrett."));
   q("#s-rate").addEventListener("input", (e) => { q("#s-rate-v").textContent = e.target.value; });

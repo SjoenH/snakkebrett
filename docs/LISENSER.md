@@ -18,3 +18,7 @@ ARASAAC-symboler (CC BY-NC-SA 4.0, © Government of Aragón, forfatter Sergio Pa
 ## Hudfarge-varianter
 
 `symbols/hud-*/` er fargede varianter av Mulberry-symbolene og våre egne symboler (hud og hår), laget med `tools/hudfarge.py`. De er bearbeidelser og har samme lisens som originalen: CC BY-SA 4.0, © Steve Lee for Mulberry og © Snakkebrett-bidragsytere for egne symboler.
+
+## Innspilt stemme
+
+`lyd/*.mp3` er laget med `tools/lydfiler.py` og Piper, med stemmen `no_NO-talesyntese-medium` fra [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/no/no_NO/talesyntese/medium) (MIT), trent på Talesyntese-datasettet fra [Språkbanken, Nasjonalbiblioteket](https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-15/) (CC0). Lydfilene deles under CC0.

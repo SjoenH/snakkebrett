@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<base href="../">
+<title>kjører …</title>
+<body style="font:20px monospace;padding:20px"><pre id="out">kjører …</pre>
+<script type="module">
+// Recorded voice: every built-in word and the app's fixed sentences resolve to clips. Result in the title (ALLE BESTÅTT / FEIL).
+import { clipsFor } from "./js/speech.js";
+const log = [];
+const check = (n, ok) => log.push((ok ? "PASS " : "FAIL ") + n);
+try {
+  const std = await (await fetch("data/standard.json")).json();
+  const missing = [];
+  for (const s of Object.values(std.symbols)) {
+    if (!(await clipsFor(s.label))) missing.push(s.label);
+    if (s.sound && !(await clipsFor(s.label + ". " + s.sound))) missing.push(s.label + ". " + s.sound);
+  }
+  check("all words have clips" + (missing.length ? ": " + missing.join(", ") : ""), missing.length === 0);
+  const strip = await clipsFor("jeg vil ha eple");
+  check("strip uses 'vil ha' as one clip", strip && strip.length === 3);
+  const dag = await clipsFor("Ferdig med spise. Nå: pusse tenner");
+  check("dagtavle sentence", dag && dag.length === 4);
+  check("dagtavle end", !!(await clipsFor("Ferdig med sove. Dagen er ferdig.")));
+  check("først/så", !!(await clipsFor("Først spise")) && !!(await clipsFor("Så leke")));
+  check("hund one clip", (await clipsFor("hund. voff voff")).length === 1);
+  check("unknown word falls back", (await clipsFor("jeg vil ha pizzaslange")) === null);
+  const files = [...new Set((await clipsFor("Ferdig med spise. Nå: pusse tenner")))];
+  let ok = true; for (const f of files) ok = ok && (await fetch(f)).ok;
+  check("clip files served", ok);
+} catch (e) { log.push("FAIL exception " + e); }
+const ok = log.every((l) => l.startsWith("PASS"));
+document.title = ok ? "ALLE BESTÅTT" : "FEIL";
+document.getElementById("out").textContent = document.title + "\n" + log.join("\n");
+</script>
