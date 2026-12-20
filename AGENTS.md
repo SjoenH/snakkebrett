@@ -15,7 +15,7 @@ Published at https://sjoenh.github.io/snakkebrett/ (GitHub Pages, `.github/workf
 
 - No build step and no npm: plain HTML, CSS and ES modules. Run `python3 tools/check.py` after changing anything in `data/`, and serve the folder (`python3 -m http.server`) to try it.
 - **Words never move.** Never reorder a list in `data/standard.json` boards or `data/ringer.json`; add at the end or leave a gap. Children learn where a word is.
-- A new JS or data file goes into `SHELL` in `sw.js`, and `CACHE` gets a new version, or the installed app keeps the old files.
+- Any change to a file the app caches needs a new `CACHE` version in `sw.js`, or installed apps keep the old files; a new JS or data file also goes into `SHELL`.
 - The recorded voice comes from `tools/lydfiler.py` (Piper, `no_NO-talesyntese-medium`). A new word the app says needs a clip there, or the whole sentence falls back to the device voice.
 - Norwegian for everything the user sees; English for code comments and these docs.
 - Symbols: Mulberry and the app's own (CC BY-SA). ARASAAC images are CC BY-NC-SA (non-commercial only), so they must never be bundled.
