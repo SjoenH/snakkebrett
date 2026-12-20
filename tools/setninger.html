@@ -8,7 +8,7 @@
 <title>Setningene på Ringer</title>
 <style>
 :root { --bg:#F6F4EF; --ink:#222; --line:#D8D3C8; --muted:#6b6658;
-  --S:#FFE680; --M:#C9E7BA; --V:#8FD18A; --O:#FFCC99; --A:#F4A3A3; --P:#A9D3F5; --I:#F7B8D2; }
+  --S:#FFE680; --M:#C9E7BA; --V:#8FD18A; --O:#FFCC99; --A:#F4A3A3; --P:#A9D3F5; --I:#F7B8D2; --T:#D9C8F2; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
 main { max-width:1180px; margin:0 auto; padding:20px 16px 60px; }
@@ -52,7 +52,8 @@ button.play.on { background:#5668af; color:#fff; }
       <ul>
         <li>Hele setninger som lærer bort setningsbygning: hvem + verb + hva.</li>
         <li>Valgte ikke barnet hvem, blir det <b>«jeg»</b>: appen er barnets stemme.</li>
-        <li>En valgt person er alltid <b>subjekt</b>: «Mamma vil ha kjeks.»</li>
+        <li>En valgt person er <b>subjekt</b>: «Mamma vil ha kjeks.»</li>
+        <li>Men med <b>ikke</b> og <b>hjelp</b> snakker barnet <b>til</b> personen (<b>tiltale</b> + imperativ): «Pappa, ikke se!», «Mamma, hjelp meg å åpne!». Det tidligste «ikke» hos barn er å avvise (Bloom 1970). Med venn og søsken forteller barnet heller en voksen om dem: «Vennen min vil ikke leke.»</li>
         <li>«vil ha» og «liker» alene får <b>«det»</b>. Navn og ja/nei/stopp/ferdig står alene.</li>
         <li>Stripen og ringene viser barnets egne ord. Bare talen utvides.</li>
       </ul></div>
@@ -88,7 +89,7 @@ button.play.on { background:#5668af; color:#fff; }
 </main>
 
 <script type="module">
-const ROLE = { S: "subjekt", M: "modalverb", V: "verb", O: "objekt", A: "adverb", P: "preposisjonsledd", I: "interjeksjon" };
+const ROLE = { S: "subjekt", M: "modalverb", V: "verb", O: "objekt", A: "adverb", P: "preposisjonsledd", I: "interjeksjon", T: "tiltale" };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const norm = (t) => String(t).toLowerCase().replace(/[.,:;!?«»"()]/g, " ").replace(/\s+/g, " ").trim();

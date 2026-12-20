@@ -1,5 +1,5 @@
 # Det appen sier for hver setning på Ringer (js/ring.js), når «Si setningen med småordene» er på.
-# Hele setninger som lærer bort setningsbygning: «jeg» når barnet ikke valgte hvem; en valgt person er alltid subjekt;
+# Hele setninger som lærer bort setningsbygning: «jeg» når barnet ikke valgte hvem; en valgt person er subjekt, men mamma/pappa med ikke/hjelp blir tiltalt («Pappa, ikke se!», «Mamma, hjelp meg!»);
 # «vil ha»/«liker» alene får «det»; navn og ja/nei/stopp/ferdig står alene (Henry, 2026-12-20).
 # Kolonner (tab): ord = symbolene barnet valgte | barnet = ordene på symbolene | appen sier |
 #   struktur = ledd:rolle (S subjekt, M modalverb, V verb, O objekt, A adverb, P preposisjonsledd, I interjeksjon) | merknad.
@@ -187,19 +187,19 @@ mamma liker vann	mamma liker vann	Mamma liker vann.	Mamma:S | liker:V | vann:O
 mamma liker melk	mamma liker melk	Mamma liker melk.	Mamma:S | liker:V | melk:O	
 mamma liker ball	mamma liker ball	Mamma liker baller.	Mamma:S | liker:V | baller:O	flertall: man liker baller generelt
 mamma liker bok	mamma liker bok	Mamma liker bøker.	Mamma:S | liker:V | bøker:O	flertall: man liker bøker generelt
-mamma ikke	mamma ikke	Mamma vil ikke.	Mamma:S | vil:M | ikke:A	
-mamma ikke spise	mamma ikke spise	Mamma vil ikke spise.	Mamma:S | vil:M | ikke:A | spise:V	
-mamma ikke drikke-v	mamma ikke drikke	Mamma vil ikke drikke.	Mamma:S | vil:M | ikke:A | drikke:V	
-mamma ikke leke-v	mamma ikke leke	Mamma vil ikke leke.	Mamma:S | vil:M | ikke:A | leke:V	
-mamma ikke sove	mamma ikke sove	Mamma vil ikke sove.	Mamma:S | vil:M | ikke:A | sove:V	
-mamma ikke ga	mamma ikke gå	Mamma vil ikke gå.	Mamma:S | vil:M | ikke:A | gå:V	
-mamma ikke se	mamma ikke se	Mamma vil ikke se.	Mamma:S | vil:M | ikke:A | se:V	
-mamma hjelp	mamma hjelp	Mamma trenger hjelp.	Mamma:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
-mamma hjelp apne	mamma hjelp åpne	Mamma trenger hjelp til å åpne.	Mamma:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
-mamma hjelp ga	mamma hjelp gå	Mamma trenger hjelp til å gå.	Mamma:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
-mamma hjelp vaske-hender	mamma hjelp vaske hender	Mamma trenger hjelp til å vaske hendene.	Mamma:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
-mamma hjelp pusse-tenner	mamma hjelp pusse tenner	Mamma trenger hjelp til å pusse tennene.	Mamma:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
-mamma hjelp sove	mamma hjelp sove	Mamma trenger hjelp til å sove.	Mamma:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+mamma ikke	mamma ikke	Mamma, ikke!	Mamma,:T | ikke:A	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ
+mamma ikke spise	mamma ikke spise	Mamma, ikke spis!	Mamma,:T | ikke:A | spis:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ (spise → spis)
+mamma ikke drikke-v	mamma ikke drikke	Mamma, ikke drikk!	Mamma,:T | ikke:A | drikk:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ (drikke → drikk)
+mamma ikke leke-v	mamma ikke leke	Mamma, ikke lek!	Mamma,:T | ikke:A | lek:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ (leke → lek)
+mamma ikke sove	mamma ikke sove	Mamma, ikke sov!	Mamma,:T | ikke:A | sov:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ (sove → sov)
+mamma ikke ga	mamma ikke gå	Mamma, ikke gå!	Mamma,:T | ikke:A | gå:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ
+mamma ikke se	mamma ikke se	Mamma, ikke se!	Mamma,:T | ikke:A | se:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ
+mamma hjelp	mamma hjelp	Mamma, hjelp meg!	Mamma,:T | hjelp:V | meg:O	hjelp + person er en bønn til personen: tiltale + «hjelp meg»
+mamma hjelp apne	mamma hjelp åpne	Mamma, hjelp meg å åpne!	Mamma,:T | hjelp:V | meg:O | å åpne:V	hjelp + person er en bønn til personen: tiltale + «hjelp meg»
+mamma hjelp ga	mamma hjelp gå	Mamma, hjelp meg å gå!	Mamma,:T | hjelp:V | meg:O | å gå:V	hjelp + person er en bønn til personen: tiltale + «hjelp meg»
+mamma hjelp vaske-hender	mamma hjelp vaske hender	Mamma, hjelp meg å vaske hendene!	Mamma,:T | hjelp:V | meg:O | å vaske:V | hendene:O	hjelp + person er en bønn til personen: tiltale + «hjelp meg»; bestemt form: hendene/tennene
+mamma hjelp pusse-tenner	mamma hjelp pusse tenner	Mamma, hjelp meg å pusse tennene!	Mamma,:T | hjelp:V | meg:O | å pusse:V | tennene:O	hjelp + person er en bønn til personen: tiltale + «hjelp meg»; bestemt form: hendene/tennene
+mamma hjelp sove	mamma hjelp sove	Mamma, hjelp meg å sove!	Mamma,:T | hjelp:V | meg:O | å sove:V	hjelp + person er en bønn til personen: tiltale + «hjelp meg»
 pappa	pappa	Pappa.	Pappa:S	
 pappa vil-ha	pappa vil ha	Pappa vil ha det.	Pappa:S | vil:M | ha:V | det:O	«det» lagt til: «vil ha» trenger noe å ha
 pappa vil-ha kjeks	pappa vil ha kjeks	Pappa vil ha kjeks.	Pappa:S | vil:M | ha:V | kjeks:O	
@@ -252,19 +252,19 @@ pappa liker vann	pappa liker vann	Pappa liker vann.	Pappa:S | liker:V | vann:O
 pappa liker melk	pappa liker melk	Pappa liker melk.	Pappa:S | liker:V | melk:O	
 pappa liker ball	pappa liker ball	Pappa liker baller.	Pappa:S | liker:V | baller:O	flertall: man liker baller generelt
 pappa liker bok	pappa liker bok	Pappa liker bøker.	Pappa:S | liker:V | bøker:O	flertall: man liker bøker generelt
-pappa ikke	pappa ikke	Pappa vil ikke.	Pappa:S | vil:M | ikke:A	
-pappa ikke spise	pappa ikke spise	Pappa vil ikke spise.	Pappa:S | vil:M | ikke:A | spise:V	
-pappa ikke drikke-v	pappa ikke drikke	Pappa vil ikke drikke.	Pappa:S | vil:M | ikke:A | drikke:V	
-pappa ikke leke-v	pappa ikke leke	Pappa vil ikke leke.	Pappa:S | vil:M | ikke:A | leke:V	
-pappa ikke sove	pappa ikke sove	Pappa vil ikke sove.	Pappa:S | vil:M | ikke:A | sove:V	
-pappa ikke ga	pappa ikke gå	Pappa vil ikke gå.	Pappa:S | vil:M | ikke:A | gå:V	
-pappa ikke se	pappa ikke se	Pappa vil ikke se.	Pappa:S | vil:M | ikke:A | se:V	
-pappa hjelp	pappa hjelp	Pappa trenger hjelp.	Pappa:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
-pappa hjelp apne	pappa hjelp åpne	Pappa trenger hjelp til å åpne.	Pappa:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
-pappa hjelp ga	pappa hjelp gå	Pappa trenger hjelp til å gå.	Pappa:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
-pappa hjelp vaske-hender	pappa hjelp vaske hender	Pappa trenger hjelp til å vaske hendene.	Pappa:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
-pappa hjelp pusse-tenner	pappa hjelp pusse tenner	Pappa trenger hjelp til å pusse tennene.	Pappa:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
-pappa hjelp sove	pappa hjelp sove	Pappa trenger hjelp til å sove.	Pappa:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+pappa ikke	pappa ikke	Pappa, ikke!	Pappa,:T | ikke:A	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ
+pappa ikke spise	pappa ikke spise	Pappa, ikke spis!	Pappa,:T | ikke:A | spis:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ (spise → spis)
+pappa ikke drikke-v	pappa ikke drikke	Pappa, ikke drikk!	Pappa,:T | ikke:A | drikk:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ (drikke → drikk)
+pappa ikke leke-v	pappa ikke leke	Pappa, ikke lek!	Pappa,:T | ikke:A | lek:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ (leke → lek)
+pappa ikke sove	pappa ikke sove	Pappa, ikke sov!	Pappa,:T | ikke:A | sov:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ (sove → sov)
+pappa ikke ga	pappa ikke gå	Pappa, ikke gå!	Pappa,:T | ikke:A | gå:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ
+pappa ikke se	pappa ikke se	Pappa, ikke se!	Pappa,:T | ikke:A | se:V	ikke + person er en beskjed til personen, ikke om den: tiltale + imperativ
+pappa hjelp	pappa hjelp	Pappa, hjelp meg!	Pappa,:T | hjelp:V | meg:O	hjelp + person er en bønn til personen: tiltale + «hjelp meg»
+pappa hjelp apne	pappa hjelp åpne	Pappa, hjelp meg å åpne!	Pappa,:T | hjelp:V | meg:O | å åpne:V	hjelp + person er en bønn til personen: tiltale + «hjelp meg»
+pappa hjelp ga	pappa hjelp gå	Pappa, hjelp meg å gå!	Pappa,:T | hjelp:V | meg:O | å gå:V	hjelp + person er en bønn til personen: tiltale + «hjelp meg»
+pappa hjelp vaske-hender	pappa hjelp vaske hender	Pappa, hjelp meg å vaske hendene!	Pappa,:T | hjelp:V | meg:O | å vaske:V | hendene:O	hjelp + person er en bønn til personen: tiltale + «hjelp meg»; bestemt form: hendene/tennene
+pappa hjelp pusse-tenner	pappa hjelp pusse tenner	Pappa, hjelp meg å pusse tennene!	Pappa,:T | hjelp:V | meg:O | å pusse:V | tennene:O	hjelp + person er en bønn til personen: tiltale + «hjelp meg»; bestemt form: hendene/tennene
+pappa hjelp sove	pappa hjelp sove	Pappa, hjelp meg å sove!	Pappa,:T | hjelp:V | meg:O | å sove:V	hjelp + person er en bønn til personen: tiltale + «hjelp meg»
 venn	venn	Vennen min.	Vennen min:S	«venn» blir «vennen min» i alle setninger
 venn vil-ha	venn vil ha	Vennen min vil ha det.	Vennen min:S | vil:M | ha:V | det:O	«det» lagt til: «vil ha» trenger noe å ha
 venn vil-ha kjeks	venn vil ha kjeks	Vennen min vil ha kjeks.	Vennen min:S | vil:M | ha:V | kjeks:O	
@@ -317,19 +317,19 @@ venn liker vann	venn liker vann	Vennen min liker vann.	Vennen min:S | liker:V | 
 venn liker melk	venn liker melk	Vennen min liker melk.	Vennen min:S | liker:V | melk:O	
 venn liker ball	venn liker ball	Vennen min liker baller.	Vennen min:S | liker:V | baller:O	flertall: man liker baller generelt
 venn liker bok	venn liker bok	Vennen min liker bøker.	Vennen min:S | liker:V | bøker:O	flertall: man liker bøker generelt
-venn ikke	venn ikke	Vennen min vil ikke.	Vennen min:S | vil:M | ikke:A	
-venn ikke spise	venn ikke spise	Vennen min vil ikke spise.	Vennen min:S | vil:M | ikke:A | spise:V	
-venn ikke drikke-v	venn ikke drikke	Vennen min vil ikke drikke.	Vennen min:S | vil:M | ikke:A | drikke:V	
-venn ikke leke-v	venn ikke leke	Vennen min vil ikke leke.	Vennen min:S | vil:M | ikke:A | leke:V	
-venn ikke sove	venn ikke sove	Vennen min vil ikke sove.	Vennen min:S | vil:M | ikke:A | sove:V	
-venn ikke ga	venn ikke gå	Vennen min vil ikke gå.	Vennen min:S | vil:M | ikke:A | gå:V	
-venn ikke se	venn ikke se	Vennen min vil ikke se.	Vennen min:S | vil:M | ikke:A | se:V	
-venn hjelp	venn hjelp	Vennen min trenger hjelp.	Vennen min:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
-venn hjelp apne	venn hjelp åpne	Vennen min trenger hjelp til å åpne.	Vennen min:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
-venn hjelp ga	venn hjelp gå	Vennen min trenger hjelp til å gå.	Vennen min:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
-venn hjelp vaske-hender	venn hjelp vaske hender	Vennen min trenger hjelp til å vaske hendene.	Vennen min:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
-venn hjelp pusse-tenner	venn hjelp pusse tenner	Vennen min trenger hjelp til å pusse tennene.	Vennen min:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
-venn hjelp sove	venn hjelp sove	Vennen min trenger hjelp til å sove.	Vennen min:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+venn ikke	venn ikke	Vennen min vil ikke.	Vennen min:S | vil:M | ikke:A	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+venn ikke spise	venn ikke spise	Vennen min vil ikke spise.	Vennen min:S | vil:M | ikke:A | spise:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+venn ikke drikke-v	venn ikke drikke	Vennen min vil ikke drikke.	Vennen min:S | vil:M | ikke:A | drikke:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+venn ikke leke-v	venn ikke leke	Vennen min vil ikke leke.	Vennen min:S | vil:M | ikke:A | leke:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+venn ikke sove	venn ikke sove	Vennen min vil ikke sove.	Vennen min:S | vil:M | ikke:A | sove:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+venn ikke ga	venn ikke gå	Vennen min vil ikke gå.	Vennen min:S | vil:M | ikke:A | gå:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+venn ikke se	venn ikke se	Vennen min vil ikke se.	Vennen min:S | vil:M | ikke:A | se:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+venn hjelp	venn hjelp	Vennen min trenger hjelp.	Vennen min:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem
+venn hjelp apne	venn hjelp åpne	Vennen min trenger hjelp til å åpne.	Vennen min:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem
+venn hjelp ga	venn hjelp gå	Vennen min trenger hjelp til å gå.	Vennen min:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem
+venn hjelp vaske-hender	venn hjelp vaske hender	Vennen min trenger hjelp til å vaske hendene.	Vennen min:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem; bestemt form: hendene/tennene
+venn hjelp pusse-tenner	venn hjelp pusse tenner	Vennen min trenger hjelp til å pusse tennene.	Vennen min:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem; bestemt form: hendene/tennene
+venn hjelp sove	venn hjelp sove	Vennen min trenger hjelp til å sove.	Vennen min:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem
 sosken	søsken	Søsknene mine.	Søsknene mine:S	«søsken» blir «søsknene mine» i alle setninger
 sosken vil-ha	søsken vil ha	Søsknene mine vil ha det.	Søsknene mine:S | vil:M | ha:V | det:O	«det» lagt til: «vil ha» trenger noe å ha
 sosken vil-ha kjeks	søsken vil ha kjeks	Søsknene mine vil ha kjeks.	Søsknene mine:S | vil:M | ha:V | kjeks:O	
@@ -382,19 +382,19 @@ sosken liker vann	søsken liker vann	Søsknene mine liker vann.	Søsknene mine:S
 sosken liker melk	søsken liker melk	Søsknene mine liker melk.	Søsknene mine:S | liker:V | melk:O	
 sosken liker ball	søsken liker ball	Søsknene mine liker baller.	Søsknene mine:S | liker:V | baller:O	flertall: man liker baller generelt
 sosken liker bok	søsken liker bok	Søsknene mine liker bøker.	Søsknene mine:S | liker:V | bøker:O	flertall: man liker bøker generelt
-sosken ikke	søsken ikke	Søsknene mine vil ikke.	Søsknene mine:S | vil:M | ikke:A	
-sosken ikke spise	søsken ikke spise	Søsknene mine vil ikke spise.	Søsknene mine:S | vil:M | ikke:A | spise:V	
-sosken ikke drikke-v	søsken ikke drikke	Søsknene mine vil ikke drikke.	Søsknene mine:S | vil:M | ikke:A | drikke:V	
-sosken ikke leke-v	søsken ikke leke	Søsknene mine vil ikke leke.	Søsknene mine:S | vil:M | ikke:A | leke:V	
-sosken ikke sove	søsken ikke sove	Søsknene mine vil ikke sove.	Søsknene mine:S | vil:M | ikke:A | sove:V	
-sosken ikke ga	søsken ikke gå	Søsknene mine vil ikke gå.	Søsknene mine:S | vil:M | ikke:A | gå:V	
-sosken ikke se	søsken ikke se	Søsknene mine vil ikke se.	Søsknene mine:S | vil:M | ikke:A | se:V	
-sosken hjelp	søsken hjelp	Søsknene mine trenger hjelp.	Søsknene mine:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
-sosken hjelp apne	søsken hjelp åpne	Søsknene mine trenger hjelp til å åpne.	Søsknene mine:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
-sosken hjelp ga	søsken hjelp gå	Søsknene mine trenger hjelp til å gå.	Søsknene mine:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
-sosken hjelp vaske-hender	søsken hjelp vaske hender	Søsknene mine trenger hjelp til å vaske hendene.	Søsknene mine:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
-sosken hjelp pusse-tenner	søsken hjelp pusse tenner	Søsknene mine trenger hjelp til å pusse tennene.	Søsknene mine:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
-sosken hjelp sove	søsken hjelp sove	Søsknene mine trenger hjelp til å sove.	Søsknene mine:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+sosken ikke	søsken ikke	Søsknene mine vil ikke.	Søsknene mine:S | vil:M | ikke:A	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+sosken ikke spise	søsken ikke spise	Søsknene mine vil ikke spise.	Søsknene mine:S | vil:M | ikke:A | spise:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+sosken ikke drikke-v	søsken ikke drikke	Søsknene mine vil ikke drikke.	Søsknene mine:S | vil:M | ikke:A | drikke:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+sosken ikke leke-v	søsken ikke leke	Søsknene mine vil ikke leke.	Søsknene mine:S | vil:M | ikke:A | leke:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+sosken ikke sove	søsken ikke sove	Søsknene mine vil ikke sove.	Søsknene mine:S | vil:M | ikke:A | sove:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+sosken ikke ga	søsken ikke gå	Søsknene mine vil ikke gå.	Søsknene mine:S | vil:M | ikke:A | gå:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+sosken ikke se	søsken ikke se	Søsknene mine vil ikke se.	Søsknene mine:S | vil:M | ikke:A | se:V	ikke + venn/søsken: barnet forteller en voksen om dem (ikke tiltale, som med mamma/pappa)
+sosken hjelp	søsken hjelp	Søsknene mine trenger hjelp.	Søsknene mine:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem
+sosken hjelp apne	søsken hjelp åpne	Søsknene mine trenger hjelp til å åpne.	Søsknene mine:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem
+sosken hjelp ga	søsken hjelp gå	Søsknene mine trenger hjelp til å gå.	Søsknene mine:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem
+sosken hjelp vaske-hender	søsken hjelp vaske hender	Søsknene mine trenger hjelp til å vaske hendene.	Søsknene mine:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem; bestemt form: hendene/tennene
+sosken hjelp pusse-tenner	søsken hjelp pusse tenner	Søsknene mine trenger hjelp til å pusse tennene.	Søsknene mine:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem; bestemt form: hendene/tennene
+sosken hjelp sove	søsken hjelp sove	Søsknene mine trenger hjelp til å sove.	Søsknene mine:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»; venn/søsken: barnet forteller en voksen om dem
 ja	ja	Ja.	Ja:I	
 nei	nei	Nei.	Nei:I	
 stopp	stopp	Stopp.	Stopp:I	

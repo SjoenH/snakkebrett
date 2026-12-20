@@ -85,7 +85,7 @@ rows = {}
 lines = [l for l in open(os.path.join(ROOT, "data/setninger.tsv"), encoding="utf-8").read().split("\n") if l and not l.startswith("#")]
 if lines[0].split("\t") != ["ord", "barnet", "appen sier", "struktur", "merknad"]:
     err.append("setninger.tsv: header must be ord, barnet, appen sier, struktur, merknad")
-ROLES = {"S", "M", "V", "O", "A", "P", "I"}
+ROLES = {"S", "M", "V", "O", "A", "P", "I", "T"}
 for line in lines[1:]:
     cols = line.split("\t")
     if len(cols) != 5:
