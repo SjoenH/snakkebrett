@@ -10,7 +10,10 @@ no_NO-talesyntese-medium from rhasspy/piper-voices (model MIT, trained on the
 CC0 Talesyntese dataset from Språkbanken, Nasjonalbiblioteket):
   https://huggingface.co/rhasspy/piper-voices/tree/main/no/no_NO/talesyntese/medium
 
-Run:  <venv>/bin/python tools/lydfiler.py <path to no_NO-talesyntese-medium.onnx>
+Run:  <venv>/bin/python tools/lydfiler.py <path to no_NO-talesyntese-medium.onnx>            everything again
+      <venv>/bin/python tools/lydfiler.py <model> --nye                                    only what is new; drops clips nothing says any more
+      <venv>/bin/python tools/lydfiler.py <model> --nye --igjen "Jeg vil ha boka." ...     also these again (a bad take)
+After a change in data/setninger.tsv: --nye, listen in tools/setninger.html, --igjen the bad ones, run tools/check.py.
 """
 import json, os, re, subprocess, sys, tempfile, wave
 
@@ -34,14 +37,19 @@ def slug(text):
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    if not args or args[0].startswith("--"):
         raise SystemExit(__doc__)
+    only_new = "--nye" in args
+    again = {norm(t) for t in args[args.index("--igjen") + 1:]} if "--igjen" in args else set()
+    if again and not only_new:
+        raise SystemExit("--igjen goes with --nye")
     try:  # only needed here; the package was renamed in piper 1.9
         from piper_tts import PiperVoice
     except ImportError:
         from piper import PiperVoice
 
-    voice = PiperVoice.load(sys.argv[1])
+    voice = PiperVoice.load(args[0])
     std = json.load(open(os.path.join(ROOT, "data", "standard.json"), encoding="utf-8"))
 
     texts = {}  # normalised -> text to speak
@@ -65,12 +73,25 @@ def main():
 
     out_dir = os.path.join(ROOT, "lyd")
     os.makedirs(out_dir, exist_ok=True)
-    for f in os.listdir(out_dir):
-        if f.endswith(".mp3"):
-            os.remove(os.path.join(out_dir, f))
-    mapping, used = {}, set()
+    lyd_json = os.path.join(ROOT, "data", "lyd.json")
+    if only_new:
+        mapping = json.load(open(lyd_json, encoding="utf-8"))
+        unknown = again - set(texts)
+        if unknown:
+            raise SystemExit(f"--igjen: nothing says {sorted(unknown)}")
+        for key in [k for k in mapping if k not in texts or k in again]:  # dropped or to be made again
+            os.remove(os.path.join(ROOT, mapping.pop(key)))
+            if key not in again:
+                print("dropped:", key)
+    else:
+        for f in os.listdir(out_dir):
+            if f.endswith(".mp3"):
+                os.remove(os.path.join(out_dir, f))
+        mapping = {}
+    used = {os.path.basename(p)[:-4] for p in mapping.values()}
+    todo = sorted(k for k in texts if k not in mapping)
     with tempfile.TemporaryDirectory() as tmp:
-        for key in sorted(texts):
+        for key in todo:
             name = slug(key)
             while name in used:
                 name += "-2"
@@ -84,10 +105,12 @@ def main():
                             "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse",
                             "-ac", "1", "-b:a", "48k", mp3], check=True)
             mapping[key] = f"lyd/{name}.mp3"
-    with open(os.path.join(ROOT, "data", "lyd.json"), "w", encoding="utf-8") as f:
+            if only_new:
+                print("made:", key)
+    with open(lyd_json, "w", encoding="utf-8") as f:
         json.dump(mapping, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    print(len(mapping), "lydfiler")
+    print(len(todo), "made,", len(mapping), "lydfiler")
 
 
 if __name__ == "__main__":

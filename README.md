@@ -101,6 +101,8 @@ python3 -m http.server 8765        # åpne http://localhost:8765/
 python3 -I tools/build_symbols.py  # henter Mulberry-symboler og lager data/standard.json
 python3 -I tools/check.py          # validerer data/standard.json
 <venv>/bin/python tools/lydfiler.py <no_NO-talesyntese-medium.onnx>  # lager lyd/*.mp3 og data/lyd.json (krever piper-tts og ffmpeg)
+<venv>/bin/python tools/lydfiler.py <modell> --nye [--igjen "Setning."]  # bare det som er nytt, eller dårlige opptak på nytt
+# setningene på Ringer: rediger data/setninger.tsv, se og hør dem med analyse på http://localhost:8765/tools/setninger.html
 python3 -I tools/hudfarge.py       # lager hudfarge-variantene i symbols/hud-*/ og data/hud.json
 # tester: åpne http://localhost:8765/tools/test_export.html, tools/test_dagtavle.html, tools/test_hud.html og tools/test_lyd.html (tittelen blir «ALLE BESTÅTT»)
 # produktsiden ligger i info/ (http://localhost:8765/info/)
