@@ -22,6 +22,8 @@ export async function openSettings(app) {
         <span><b>Rutenett</b><br><small>Faste ruter med mapper.</small></span></label>
       <label class="row"><input type="radio" name="brett" value="ringer" ${s.brett === "ringer" ? "checked" : ""}>
         <span><b>Ringer (prøveversjon)</b><br><small>Tre ringer fra midten og ut: hvem → vil eller gjøre → hva. Ett drag utover gir en hel setning, og trykk virker også. Trykk på et valgt ord for å ta det bort, og start et drag i midten for en ny setning. Ordene ligger alltid på samme sted. Voksenmodus viser rutenettet.</small></span></label>
+      <label class="row"><input type="checkbox" id="s-les" ${s.lesSetning ? "checked" : ""}>
+        <span>Les setningen av seg selv når barnet velger et ord i den ytterste ringen. Slå av hvis barnet skal øve på å trykke 🔊 selv.</span></label>
       <label class="row"><input type="checkbox" id="s-utvid" ${s.utvidTale ? "checked" : ""}>
         <span>Si setningen med småordene («jeg spise» blir «Jeg vil spise»). Stripen viser fortsatt barnets egne ord.</span></label>
     </fieldset>
@@ -69,6 +71,7 @@ export async function openSettings(app) {
   dlg.querySelectorAll('input[name="fase"]').forEach((r) => r.addEventListener("change", () => apply({ fase: r.value })));
   dlg.querySelectorAll('input[name="brett"]').forEach((r) => r.addEventListener("change", () => apply({ brett: r.value })));
   q("#s-utvid").addEventListener("change", (e) => apply({ utvidTale: e.target.checked }));
+  q("#s-les").addEventListener("change", (e) => apply({ lesSetning: e.target.checked }));
   dlg.querySelectorAll('input[name="stemme"]').forEach((r) => r.addEventListener("change", () => apply({ stemme: r.value })));
   q("#s-test-innspilt").addEventListener("click", () => {
     if (usesRecordedVoice()) speak("Hei, dette er Snakkebrett.");

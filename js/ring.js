@@ -123,7 +123,7 @@ function draw() {
 }
 
 export function renderRing(el, vocab, opts) {
-  st.el = el; st.vocab = vocab; st.labels = opts.showLabels;
+  st.el = el; st.vocab = vocab; st.labels = opts.showLabels; st.autoSay = opts.autoSay;
   if (!cfg) { loadRing().then(draw); return; }
   draw();
 }
@@ -172,11 +172,22 @@ function unchoose(k) {
   draw();
 }
 
+// A finished sentence is read by itself after a pause, long enough for its last word to be heard first.
+// Any touch or key before then cancels it, so it never talks over the child or reads twice.
+const SAY_AFTER_MS = 1000;
+let pending = null;
+function cancelSay() { clearTimeout(pending); pending = null; }
+function sayLater(ms) {
+  cancelSay();
+  pending = setTimeout(() => { pending = null; st.h.say(getStrip()); }, ms);
+}
+
 // h: { pick(id) — say the word and count it, say(ids) — say the sentence }
 export function attachRing(el, h) {
   st.el = el; st.h = h;
   el.addEventListener("pointerdown", (e) => {
     if (st.drag || !cfg || !el.querySelector("svg")) return; // one finger at a time
+    cancelSay();
     el.setPointerCapture(e.pointerId);
     const p = polar(e), hit = hitAt(p);
     const was = hit.ring != null && slotsFrom(getStrip())[hit.ring] === hit.id;
@@ -203,7 +214,9 @@ export function attachRing(el, h) {
     if (hit.hub && d.start.hub) { h.say(getStrip()); return; }
     if (hit.corner && d.start.corner === hit.corner) { setStrip([hit.corner]); h.pick(hit.corner); draw(); return; }
     if (!d.moved && d.was && hit.ring === d.start.ring && hit.id === d.start.id) { unchoose(hit.ring); return; }
-    if (d.moved && slotsFrom(getStrip()).some(Boolean)) setTimeout(() => h.say(getStrip()), 300); // one stroke = one sentence
+    if (d.moved && slotsFrom(getStrip()).some(Boolean)) { sayLater(300); return; } // one stroke = one sentence
+    // a tap on the outer ring finishes the sentence
+    if (st.autoSay && !d.moved && !d.was && d.start.ring === 2 && hit.ring === 2 && hit.id === d.start.id) sayLater(SAY_AFTER_MS);
   });
   el.addEventListener("pointercancel", (e) => { if (st.drag && e.pointerId === st.drag.id) st.drag = null; });
   el.addEventListener("keydown", (e) => {
@@ -212,12 +225,14 @@ export function attachRing(el, h) {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       if (e.repeat) return;
+      cancelSay();
       if (g.dataset.key === "hub") { h.say(getStrip()); return; }
       if (g.dataset.corner) { setStrip([g.dataset.corner]); h.pick(g.dataset.corner); draw(); focusKey(g.dataset.key); return; }
       const k = Number(g.dataset.k);
       if (g.getAttribute("aria-pressed") === "true") { unchoose(k); focusKey(g.dataset.key); return; }
       choose(k, g.dataset.id);
       focusKey(k < 2 ? `ring:${k + 1}` : "hub"); // on to the next step of the sentence
+      if (k === 2 && st.autoSay) sayLater(SAY_AFTER_MS);
       return;
     }
     if (g.dataset.k == null) return;

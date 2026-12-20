@@ -35,7 +35,7 @@ const app = {
     $("board").hidden = ring;
     $("ring").hidden = !ring;
     $("strip").hidden = !s.preset.strip || ring; // the rings show the sentence themselves
-    if (ring) renderRing($("ring"), app.vocab, { showLabels: s.showLabels });
+    if (ring) renderRing($("ring"), app.vocab, { showLabels: s.showLabels, autoSay: s.lesSetning });
     const core = $("core");
     core.hidden = !s.preset.core || ring;
     if (s.preset.core && !ring) {

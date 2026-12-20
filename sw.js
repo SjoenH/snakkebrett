@@ -1,5 +1,5 @@
 // Cache-first service worker: the app works offline after the first visit.
-const CACHE = "snakkebrett-v20";
+const CACHE = "snakkebrett-v21";
 const SHELL = ["./", "index.html", "om.html", "manifest.webmanifest", "css/app.css",
   "js/main.js", "js/store.js", "js/speech.js", "js/board.js", "js/strip.js", "js/ring.js", "js/grammatikk.js", "data/ringer.json", "data/setninger.tsv", "js/adult.js", "js/settingsui.js", "js/firstthen.js", "js/media.js", "js/sync.js", "js/laere.js", "js/dagtavle-store.js", "js/dagtavle-vis.js", "js/dagtavle-edit.js", "css/dagtavle.css", "data/eksempeluke.json", "skriv-ut.html", "js/skrivut.js", "data/veiledning.json",
   "icons/icon-192.png", "icons/icon-512.png", "data/standard.json", "data/hud.json", "data/lyd.json"];

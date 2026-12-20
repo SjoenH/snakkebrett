@@ -1,5 +1,5 @@
 {
- "info": "Ringer: the radial board. r1 = who, r2 = want/do, r3 = what, chosen by the word in r2. hjorner = ja/nei/stopp/ferdig in the corners. Order is position: index i sits at i * 360 / n degrees, clockwise from the top. Never reorder a list that children already use; add at the end or leave a gap. Every path has a sentence in data/setninger.tsv.",
+ "info": "Ringer: the radial board. r1 = who, r2 = want/do, r3 = what, chosen by the word in r2. hjorner = the corners top left, top right, bottom left, bottom right: nei and stopp on the left, ja and ferdig on the right. Order is position: index i sits at i * 360 / n degrees, clockwise from the top. Never reorder a list that children already use; add at the end or leave a gap. Every path has a sentence in data/setninger.tsv.",
  "r1": ["jeg", "mamma", "pappa", "venn", "sosken"],
  "r2": ["vil-ha", "mer", "spise", "drikke-v", "leke-v", "liker", "ikke", "hjelp"],
  "r3": {
@@ -12,5 +12,5 @@
   "ikke": ["spise", "drikke-v", "leke-v", "sove", "ga", "se"],
   "hjelp": ["apne", "ga", "vaske-hender", "pusse-tenner", "sove"]
  },
- "hjorner": ["ja", "nei", "stopp", "ferdig"]
+ "hjorner": ["nei", "ja", "stopp", "ferdig"]
 }
