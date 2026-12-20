@@ -58,5 +58,24 @@ for part, lst in ex.items():
 src = open(os.path.join(ROOT, "js/dagtavle-store.js"), encoding="utf-8").read()
 if [m for m in re.findall(r'k: "(\w+)", navn', src)] != ["man", "tir", "ons", "tor", "fre", "lor", "son"]:
     err.append("dagtavle-store: weekday keys must be man..son")
+r = json.load(open(os.path.join(ROOT, "data/ringer.json"), encoding="utf-8"))
+ring_lists = {"r1": r["r1"], "r2": r["r2"], "hjorner": r["hjorner"], **{f"r3.{k}": l for k, l in r["r3"].items()}}
+for name, lst in ring_lists.items():
+    if not 1 <= len(lst) <= 8:
+        err.append(f"ringer {name}: needs 1-8 words (at most 8 per ring)")
+    if len(set(lst)) != len(lst):
+        err.append(f"ringer {name}: duplicate word")
+    for sym in lst:
+        if sym not in S or "to" in S[sym]:
+            err.append(f"ringer {name}: bad symbol {sym}")
+if len(r["hjorner"]) != 4:
+    err.append("ringer hjorner: needs exactly 4")
+for k in r["r3"]:
+    if k not in r["r2"]:
+        err.append(f"ringer r3.{k}: not a word in r2")
+lyd = json.load(open(os.path.join(ROOT, "data/lyd.json"), encoding="utf-8"))
+for word in ("vil", "er", "har"):  # added by js/grammatikk.js
+    if word not in lyd:
+        err.append(f"lyd: no clip for «{word}»")
 print("OK" if not err else "\n".join(err))
 sys.exit(1 if err else 0)

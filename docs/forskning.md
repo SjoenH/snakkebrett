@@ -55,6 +55,17 @@ Dagtavlen er et visuelt dagsprogram med de samme symbolene, stemmen og sikkerhet
 
 Rekkefølgen er viktigere enn klokka, så klokkeslett vises bare for voksne (og på TV hvis du slår det på). Ingen belønninger, stjerner eller poeng vises for barnet.
 
+## Ringer (prøveversjon)
+
+Et alternativ til rutenettet, valgt i Innstillinger → Brett. Tre ringer fra midten og ut: **hvem** (jeg, mamma, pappa …) → **vil eller gjøre** (vil ha, mer, spise, ikke …) → **hva**, der den ytterste ringen hører til ordet i midten («spise» gir mat). Ett drag fra midten og ut lager en hel setning, og den sies når fingeren slippes. Trykk virker også. Ja, nei, stopp og ferdig ligger i hjørnene. Oppsettet står i `data/ringer.json`.
+
+- **Ordene flytter seg aldri.** Førskolebarn ble raskere når symbolene lå fast, men ikke når plassene ble stokket (Thistle mfl. 2018). Ringmenyer blir raske, nesten blinde bevegelser bare når hvert valg har samme retning hver gang (Kurtenbach & Buxton 1994). Lister som sorterer seg etter hva som er sannsynlig, sparer ofte ikke tid, fordi brukeren må lete på nytt (Koester & Levine 1996). Derfor *uthever* ringene neste steg, men flytter aldri noe, og et ord som mangler gir et tomt hull.
+- **Høyst 8 ord per ring.** Ringmenyer med 8 valg var raskere og ga færre feil enn lister (Callahan mfl. 1988), og feilene øker tydelig ved 12 valg (Kurtenbach & Buxton 1993).
+- **Trykk må alltid virke, drag er en snarvei.** 3-åringer treffer klart dårligere enn 6-åringer, både med trykk og drag (Vatavu mfl. 2015, 89 barn). Valget skjer når fingeren slippes (WCAG 2.5.1, 2.5.2 og 2.5.7).
+- **Hvem + handling + ting.** De første to- og treordsytringene uttrykker noen få meningsforhold: hvem gjør, gjøre + ting, «mer», «ikke» (Brown 1973; Bloom & Lahey 1978). Ringene følger den rekkefølgen, men tvinger den ikke på barnet. Med modellering med to symboler kom førskolebarn i gang med setninger med flere ord (Binger & Light 2007).
+- **Småordene i talen.** Barn som bruker brett, lager ofte korte «telegramsetninger», blant annet fordi brettene mangler småord og voksne sjelden modellerer dem (Binger & Light 2008). Når «Si setningen med småordene» er på, sier appen «jeg spise» som «Jeg vil spise.», slik en voksen gjentar barnet med full grammatikk. Stripen viser fortsatt barnets egne ord, og ingenting rettes. *Dette er vår egen tolkning; det finnes ingen studier av akkurat dette.*
+- **Usikkert:** ingen publiserte studier har testet ringmenyer med barn eller med ASK. Ringer er derfor en prøveversjon, og bør sammenlignes med rutenettet hos det enkelte barnet, gjerne sammen med logoped.
+
 ## Valg vi har tatt
 
 - **Nettapp (PWA)** som installeres på hjemskjermen på iPad, iPhone, Android, Chromebook og PC. Den virker uten nett etter første oppstart.
@@ -82,4 +93,14 @@ Rekkefølgen er viktigere enn klokka, så klokkeslett vises bare for voksne (og 
 - Wetherby, A. & Prizant, B. Communication temptations.
 - Knight, V., Sartini, E. & Spriggs, A. D. (2015). Evaluating visual activity schedules as evidence-based practice for individuals with autism spectrum disorders. *J Autism Dev Disord*, 45.
 - Mesibov, G. & Shea, V. (2010). The TEACCH program in the era of evidence-based practice. *J Autism Dev Disord*, 40.
+- Thistle, J. J., Holmes, S. A., Horn, M. M. & Reum, A. M. (2018). Consistent symbol location affects motor learning in preschoolers without disabilities: implications for designing AAC. *AJSLP*, 27(3). <https://doi.org/10.1044/2018_AJSLP-17-0129>
+- Callahan, J., Hopkins, D., Weiser, M. & Shneiderman, B. (1988). An empirical comparison of pie vs. linear menus. *CHI '88*. <https://doi.org/10.1145/57167.57182>
+- Kurtenbach, G. & Buxton, W. (1993). The limits of expert performance using hierarchic marking menus. *INTERCHI '93*. <https://doi.org/10.1145/169059.169426>
+- Kurtenbach, G. & Buxton, W. (1994). User learning and performance with marking menus. *CHI '94*. <https://doi.org/10.1145/191666.191759>
+- Koester, H. & Levine, S. (1996). Effect of a word prediction feature on user performance. *AAC*, 12(3).
+- Vatavu, R.-D., Cramariuc, G. & Schipor, D. M. (2015). Touch interaction for children aged 3 to 6 years. *Int. J. Human-Computer Studies*, 74.
+- Binger, C. & Light, J. (2007). The effect of aided AAC modeling on the expression of multi-symbol messages by preschoolers who use AAC. *AAC*, 23(1). <https://pubmed.ncbi.nlm.nih.gov/17364486>
+- Binger, C. & Light, J. (2008). The morphology and syntax of individuals who use AAC: research review and implications for effective practice. *AAC*, 24(2).
+- Brown, R. (1973). *A first language: the early stages.* Harvard University Press.
+- Bloom, L. & Lahey, M. (1978). *Language development and language disorders.* Wiley.
 - Dettmer, S. mfl. (2000). Using visual schedules to ease transitions for students with autism. *Focus on Autism and Other Developmental Disabilities*, 15.

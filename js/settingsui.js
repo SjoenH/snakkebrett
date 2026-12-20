@@ -17,6 +17,14 @@ export async function openSettings(app) {
     <fieldset><legend>Fase</legend>${Object.entries(PRESETS).map(([k, p]) =>
       `<label class="row phase"><input type="radio" name="fase" value="${k}" ${k === s.fase ? "checked" : ""}>
        <span><b>${k.replace("fase", "Fase ").replace("-", "–")}</b><br><small>${esc(p.info)}</small></span></label>`).join("")}</fieldset>
+    <fieldset><legend>Brett</legend>
+      <label class="row"><input type="radio" name="brett" value="rutenett" ${(s.brett || "rutenett") === "rutenett" ? "checked" : ""}>
+        <span><b>Rutenett</b><br><small>Faste ruter med mapper.</small></span></label>
+      <label class="row"><input type="radio" name="brett" value="ringer" ${s.brett === "ringer" ? "checked" : ""}>
+        <span><b>Ringer (prøveversjon)</b><br><small>Tre ringer fra midten og ut: hvem → vil eller gjøre → hva. Ett drag utover gir en hel setning, og trykk virker også. Ordene ligger alltid på samme sted. Voksenmodus viser rutenettet.</small></span></label>
+      <label class="row"><input type="checkbox" id="s-utvid" ${s.utvidTale ? "checked" : ""}>
+        <span>Si setningen med småordene («jeg spise» blir «Jeg vil spise»). Stripen viser fortsatt barnets egne ord.</span></label>
+    </fieldset>
     <fieldset><legend>Stemme</legend>
       <label class="row"><input type="radio" name="stemme" value="innspilt" ${(s.stemme || "innspilt") === "innspilt" ? "checked" : ""}>
         <span><b>Innspilt norsk stemme</b><br><small>Følger med appen og høres lik ut på alle enheter. Ord dere legger til selv, bruker stemmen på enheten.</small></span></label>
@@ -59,6 +67,8 @@ export async function openSettings(app) {
 
   const apply = async (patch) => { await saveSettings(patch); await app.reload(); };
   dlg.querySelectorAll('input[name="fase"]').forEach((r) => r.addEventListener("change", () => apply({ fase: r.value })));
+  dlg.querySelectorAll('input[name="brett"]').forEach((r) => r.addEventListener("change", () => apply({ brett: r.value })));
+  q("#s-utvid").addEventListener("change", (e) => apply({ utvidTale: e.target.checked }));
   dlg.querySelectorAll('input[name="stemme"]').forEach((r) => r.addEventListener("change", () => apply({ stemme: r.value })));
   q("#s-test-innspilt").addEventListener("click", () => {
     if (usesRecordedVoice()) speak("Hei, dette er Snakkebrett.");

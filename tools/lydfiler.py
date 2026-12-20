@@ -16,8 +16,9 @@ import json, os, re, subprocess, sys, tempfile, wave
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
-# Phrases the app says besides the symbol words (js/dagtavle-vis.js, js/firstthen.js, js/settingsui.js).
-FASTE = ["nå", "så", "først", "ferdig med", "dagen er ferdig", "hei, dette er Snakkebrett"]
+# Phrases the app says besides the symbol words (js/dagtavle-vis.js, js/firstthen.js, js/settingsui.js),
+# and the grammar words js/grammatikk.js adds when it says a sentence.
+FASTE = ["nå", "så", "først", "ferdig med", "dagen er ferdig", "hei, dette er Snakkebrett", "vil", "er", "har"]
 
 
 def norm(text):

@@ -1,7 +1,8 @@
 import { loadVocab, loadSettings, loadUser } from "./store.js";
 import { initSpeech, configureSpeech, speakSymbol, hasNorwegianVoice, usesRecordedVoice } from "./speech.js";
 import { renderBoard, makeCard, attachTouch } from "./board.js";
-import { initStrip, configureStrip, addToStrip } from "./strip.js";
+import { initStrip, configureStrip, addToStrip, sayWords, onStripEdit } from "./strip.js";
+import { renderRing, attachRing, loadRing } from "./ring.js";
 import { initAdult, adultTap, enterAdult, exitAdult, openEdit } from "./adult.js";
 import { openSettings } from "./settingsui.js";
 import { openFirstThen } from "./firstthen.js";
@@ -29,9 +30,13 @@ const app = {
     const s = app.settings;
     renderBoard($("board"), app.vocab, app.boardId, { limited: s.preset.limited, visible: s.visible,
       showLabels: s.showLabels, adult: app.adult, moveFrom: app.moveFrom && app.moveFrom.boardId === app.boardId ? app.moveFrom.idx : null });
+    const ring = s.brett === "ringer" && !app.adult; // adults edit on the grid
+    $("board").hidden = ring;
+    $("ring").hidden = !ring;
+    if (ring) renderRing($("ring"), app.vocab, { showLabels: s.showLabels });
     const core = $("core");
-    core.hidden = !s.preset.core;
-    if (s.preset.core) {
+    core.hidden = !s.preset.core || ring;
+    if (s.preset.core && !ring) {
       const ids = app.vocab.core.filter((id) => app.vocab.symbols[id]);
       core.style.setProperty("--ncore", ids.length);
       core.replaceChildren(...ids.map((id) => {
@@ -71,6 +76,17 @@ async function init() {
   const deb = () => (app.adult ? 0 : app.settings.debounceMs);
   attachTouch($("board"), onActivate, deb);
   attachTouch($("core"), onActivate, deb);
+  loadRing().catch(() => {});
+  attachRing($("ring"), {
+    pick(id) {
+      const sym = app.vocab.symbols[id];
+      if (!sym) return;
+      speakSymbol(sym);
+      recordTap(id);
+    },
+    say: sayWords,
+  });
+  onStripEdit(() => app.render());
   initAdult(app);
   initLaere(app);
   const showDag = (mode) => openDag(app, { mode, demo: params.get("demo") === "1" });

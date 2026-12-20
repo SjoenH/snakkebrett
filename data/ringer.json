@@ -1,0 +1,16 @@
+{
+ "info": "Ringer: the radial board. r1 = who, r2 = want/do, r3 = what, chosen by the word in r2. hjorner = ja/nei/stopp/ferdig in the corners. Order is position: index i sits at i * 360 / n degrees, clockwise from the top. Never reorder a list that children already use; add at the end or leave a gap.",
+ "r1": ["jeg", "mamma", "pappa", "venn", "sosken"],
+ "r2": ["vil-ha", "mer", "spise", "drikke-v", "leke-v", "liker", "ikke", "hjelp"],
+ "r3": {
+  "vil-ha": ["kjeks", "eple", "banan", "is", "vann", "melk", "ball", "bok"],
+  "mer": ["kjeks", "eple", "banan", "is", "vann", "melk", "ball", "bok"],
+  "liker": ["kjeks", "eple", "banan", "is", "vann", "melk", "ball", "bok"],
+  "spise": ["eple", "banan", "brod", "kjeks", "yoghurt", "pasta", "ost", "is"],
+  "drikke-v": ["vann", "melk", "saft", "juice", "kakao"],
+  "leke-v": ["ball", "klosser", "bil", "bok", "sapebobler", "huske", "sklie", "trampoline"],
+  "ikke": ["spise", "drikke-v", "leke-v", "sove", "ga", "se"],
+  "hjelp": ["apne", "ga", "gi-meg", "se", "sove"]
+ },
+ "hjorner": ["ja", "nei", "stopp", "ferdig"]
+}

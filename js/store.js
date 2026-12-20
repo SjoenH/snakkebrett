@@ -14,7 +14,8 @@ export const PRESETS = {
 };
 
 const DEFAULTS = { fase: "fase4", showLabels: true, rate: 0.9, voiceURI: null, debounceMs: 400,
-  visible: {}, firstThen: null, laerefase: null, log: false, lastExport: null, hud: "lys", stemme: "innspilt" };
+  visible: {}, firstThen: null, laerefase: null, log: false, lastExport: null, hud: "lys", stemme: "innspilt",
+  brett: "rutenett", utvidTale: true };
 
 // Skin tone for symbols that show people. data/hud.json lists the images that have a
 // variant in symbols/hud-<tone>/ (made by tools/hudfarge.py).

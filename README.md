@@ -68,6 +68,10 @@ Et visuelt dagsprogram med samme symboler, stemme og eksportfil som brettet.
 
 Eksportfilen (Innstillinger → Eksporter) inneholder dagtavlen. Barnehagen importerer den på sin enhet. Avkryssing ligger bare på enheten og følger ikke med.
 
+## Ringer (prøveversjon)
+
+Et alternativ til rutenettet: Innstillinger → Brett → **Ringer**. Tre ringer fra midten og ut, **hvem → vil eller gjøre → hva**. Dra fra midten og ut («jeg» → «spise» → «brød»), så sies setningen når du slipper. Barnet kan også trykke ett ord om gangen og trykke 🔊 i midten. Ordene ligger alltid på samme sted. Ja, nei, stopp og ferdig ligger i hjørnene. Voksenmodus viser rutenettet, og oppsettet står i `data/ringer.json`. Hvorfor: se [Ringer i forskningsnotatet](docs/forskning.md#ringer-prøveversjon).
+
 ## For voksne
 
 **Åpne voksenmodus:** hold fingeren på det lille tannhjulet nederst til høyre i 3 sekunder (ringen fylles), og trykk så 3 – 1 – 4 i riktig rekkefølge. Barnet kommer ikke inn ved et uhell. Trykk **Ferdig** for å gå ut igjen.
