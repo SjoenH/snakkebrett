@@ -75,16 +75,18 @@ export async function openDag(app, { mode = "dag", demo = false, onClose } = {})
     const hint = frac === 0 ? `<span class="ferdigq">ferdig?</span>` : "";
     const okBadge = `<span class="dok" aria-hidden="true">✓</span>`;
     const cardFor = (s, i) => {
-      if (s === cur) return card(s, "cur", `<span class="dtag">nå</span>${timerHtml}${hint}`);
+      if (s === cur) return card(s, "cur", `<span class="dtag">nå</span>${hint}`);
       if (st.done.includes(s.id) || (!cur && idx < 0)) return card(s, "done", okBadge);
       if (s === nxt) return card(s, "nxt", `<span class="dtag lys">så</span>`);
       return card(s, "");
     };
     let bottom = "";
     if (cur) {
+      // the timer sits in the bottom bar so it never covers the picture
+      bottom = timerHtml;
       if (ready()) {
         const lbl = sym(cur.sym).label;
-        bottom = `<button type="button" class="dtick" aria-label="Ferdig med ${esc(lbl)}">${sym("ferdig") ? `<img alt="" src="${esc(sym("ferdig").img)}">` : ""}<img class="mini" alt="" src="${esc(sym(cur.sym).img)}"><span>✓</span></button>`;
+        bottom += `<button type="button" class="dtick" aria-label="Ferdig med ${esc(lbl)}">${sym("ferdig") ? `<img alt="" src="${esc(sym("ferdig").img)}">` : ""}<img class="mini" alt="" src="${esc(sym(cur.sym).img)}"><span class="dft">ferdig</span><span>✓</span></button>`;
       }
     } else if (steps.length) {
       let tomorrow = "";
@@ -100,7 +102,7 @@ export async function openDag(app, { mode = "dag", demo = false, onClose } = {})
     const adultBar = app.adult ? `<div class="dadult"><button type="button" id="d-undo">Angre</button>${tv ? `<button type="button" id="d-full">Fullskjerm</button>` : ""}</div>` : "";
     const top = `<div class="dtop">${back}<header class="dhead"><b>${wd.navn}</b> ${S.now.getDate()}. ${MAANEDER[S.now.getMonth()]}</header>${adultBar}</div>`;
     const body = steps.length
-      ? `${top}<div class="dgrid">${steps.map(cardFor).join("")}</div><div class="dbottom">${bottom}</div>`
+      ? `${top}<div class="dgrid">${steps.map(cardFor).join("")}</div>${bottom || !tv ? `<div class="dbottom">${bottom}</div>` : ""}`
       : `${top}<p class="dmsg">Ingen plan i dag.</p>`;
     root.innerHTML = `<div class="dag ${tv ? "tv" : ""}">${band}${body}</div>`;
     fitGrid();

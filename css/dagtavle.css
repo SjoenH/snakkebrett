@@ -32,7 +32,7 @@
 .dcard.cur { border: calc(0.9vmin + 6px) solid #2b2b2b; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #8a8578; z-index: 1; }
 .dtag { position: absolute; top: 4px; left: 4px; z-index: 2; background: #fff; border-radius: 999px; padding: 0 .6em; font-weight: 700; font-size: .8em; color: #2b2b2b; }
 .dtag.lys { color: #6b6658; }
-.dcard .dtimer { position: absolute; top: 4px; right: 4px; width: 30cqi; height: 30cqi; z-index: 2; }
+.dbottom .dtimer { height: 100%; aspect-ratio: 1; margin-right: auto; }
 .dcard.cur .endr { top: auto; bottom: 4px; }
 .dtimer .disc { width: 100%; height: 100%; display: block; }
 .dtimer.zero .disc circle:first-child { fill: #d9d9d9; }
@@ -40,6 +40,8 @@
   border: 5px solid var(--desc); background: var(--desc-t); border-radius: 18px; cursor: pointer; font-size: 40px; color: #3a8a3a; font-weight: 700; }
 .dtick img { height: 80%; width: auto; }
 .dtick img.mini { border-radius: 8px; }
+.dtick .dft { font-size: clamp(16px, 3vmin, 30px); color: #222; }
+.dtick { min-width: min(46vw, 420px); }
 .dcard.faint { opacity: .5; }
 .dfin { margin: 0; font-size: clamp(20px, 4vmin, 40px); font-weight: 700; color: #6b6658; }
 .dmsg { margin: auto; font-size: clamp(22px, 5vmin, 48px); font-weight: 700; color: #6b6658; text-align: center; }
