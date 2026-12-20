@@ -33,6 +33,7 @@ const app = {
     const ring = s.brett === "ringer" && !app.adult; // adults edit on the grid
     $("board").hidden = ring;
     $("ring").hidden = !ring;
+    $("strip").hidden = !s.preset.strip || ring; // the rings show the sentence themselves
     if (ring) renderRing($("ring"), app.vocab, { showLabels: s.showLabels });
     const core = $("core");
     core.hidden = !s.preset.core || ring;

@@ -57,7 +57,7 @@ Rekkefølgen er viktigere enn klokka, så klokkeslett vises bare for voksne (og 
 
 ## Ringer (prøveversjon)
 
-Et alternativ til rutenettet, valgt i Innstillinger → Brett. Tre ringer fra midten og ut: **hvem** (jeg, mamma, pappa …) → **vil eller gjøre** (vil ha, mer, spise, ikke …) → **hva**, der den ytterste ringen hører til ordet i midten («spise» gir mat). Ett drag fra midten og ut lager en hel setning, og den sies når fingeren slippes. Trykk virker også. Ja, nei, stopp og ferdig ligger i hjørnene. Oppsettet står i `data/ringer.json`.
+Et alternativ til rutenettet, valgt i Innstillinger → Brett. Tre ringer fra midten og ut: **hvem** (jeg, mamma, pappa …) → **vil eller gjøre** (vil ha, mer, spise, ikke …) → **hva**, der den ytterste ringen hører til ordet i midten («spise» gir mat). Ett drag fra midten og ut lager en hel setning, og den sies når fingeren slippes. Trykk virker også. Ja, nei, stopp og ferdig ligger i hjørnene. Setningen vises som valgte ord og en strek gjennom ringene, ikke i en egen stripe: ett sted å se, og ingen ekstra navigering (Drager mfl. 2003/2004 fant at navigering er det som gjør det vanskelig for små barn). Oppsettet står i `data/ringer.json`.
 
 - **Ordene flytter seg aldri.** Førskolebarn ble raskere når symbolene lå fast, men ikke når plassene ble stokket (Thistle mfl. 2018). Ringmenyer blir raske, nesten blinde bevegelser bare når hvert valg har samme retning hver gang (Kurtenbach & Buxton 1994). Lister som sorterer seg etter hva som er sannsynlig, sparer ofte ikke tid, fordi brukeren må lete på nytt (Koester & Levine 1996). Derfor *uthever* ringene neste steg, men flytter aldri noe, og et ord som mangler gir et tomt hull.
 - **Høyst 8 ord per ring.** Ringmenyer med 8 valg var raskere og ga færre feil enn lister (Callahan mfl. 1988), og feilene øker tydelig ved 12 valg (Kurtenbach & Buxton 1993).
@@ -101,6 +101,8 @@ Et alternativ til rutenettet, valgt i Innstillinger → Brett. Tre ringer fra mi
 - Vatavu, R.-D., Cramariuc, G. & Schipor, D. M. (2015). Touch interaction for children aged 3 to 6 years. *Int. J. Human-Computer Studies*, 74.
 - Binger, C. & Light, J. (2007). The effect of aided AAC modeling on the expression of multi-symbol messages by preschoolers who use AAC. *AAC*, 23(1). <https://pubmed.ncbi.nlm.nih.gov/17364486>
 - Binger, C. & Light, J. (2008). The morphology and syntax of individuals who use AAC: research review and implications for effective practice. *AAC*, 24(2).
+- Drager, K. D. R., Light, J. C. mfl. (2003). The performance of typically developing 2½-year-olds on dynamic display AAC technologies with different system layouts. *AJSLP*, 12(3). <https://pubmed.ncbi.nlm.nih.gov/14700373>
+- Drager, K. D. R., Light, J. C. mfl. (2004). Learning of dynamic display AAC technologies by typically developing 3-year-olds: effect of different layouts and menu approaches. *JSLHR*, 47(5). <https://pubmed.ncbi.nlm.nih.gov/15603467>
 - Brown, R. (1973). *A first language: the early stages.* Harvard University Press.
 - Bloom, L. & Lahey, M. (1978). *Language development and language disorders.* Wiley.
 - Dettmer, S. mfl. (2000). Using visual schedules to ease transitions for students with autism. *Focus on Autism and Other Developmental Disabilities*, 15.

@@ -72,7 +72,7 @@ Eksportfilen (Innstillinger → Eksporter) inneholder dagtavlen. Barnehagen impo
 
 ## Ringer (prøveversjon)
 
-Et alternativ til rutenettet: Innstillinger → Brett → **Ringer**. Tre ringer fra midten og ut, **hvem → vil eller gjøre → hva**. Dra fra midten og ut («jeg» → «spise» → «brød»), så sies setningen når du slipper. Barnet kan også trykke ett ord om gangen og trykke 🔊 i midten. Ordene ligger alltid på samme sted. Ja, nei, stopp og ferdig ligger i hjørnene. Voksenmodus viser rutenettet, og oppsettet står i `data/ringer.json`. Hvorfor: se [Ringer i forskningsnotatet](docs/forskning.md#ringer-prøveversjon).
+Et alternativ til rutenettet: Innstillinger → Brett → **Ringer**. Tre ringer fra midten og ut, **hvem → vil eller gjøre → hva**. Dra fra midten og ut («jeg» → «spise» → «brød»), så sies setningen når du slipper. Barnet kan også trykke ett ord om gangen og trykke 🔊 i midten. Setningen vises i ringene selv, så stripen øverst er borte her: trykk på et valgt ord for å ta det bort, og et drag som starter i midten begynner en ny setning. Ordene ligger alltid på samme sted. Ringene virker også med tastatur og skjermleser (Tab mellom ringene, piltaster rundt, Enter velger). Ja, nei, stopp og ferdig ligger i hjørnene. Voksenmodus viser rutenettet, og oppsettet står i `data/ringer.json`. Hvorfor: se [Ringer i forskningsnotatet](docs/forskning.md#ringer-prøveversjon).
 
 ## For voksne
 

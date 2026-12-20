@@ -104,7 +104,8 @@ function draw() {
       stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
   }
   const done = !!slots[2];
-  s += `<g class="rb" data-key="hub" role="button" tabindex="0" aria-label="Si setningen">
+  const sentence = items.map((id) => st.vocab.symbols[id] && st.vocab.symbols[id].label).filter(Boolean).join(" ");
+  s += `<g class="rb" data-key="hub" role="button" tabindex="0" aria-label="${sentence ? `Si setningen: ${esc(sentence)}` : "Si setningen (tom)"}">
     <circle r="${HUB}" fill="${done ? "#5668af" : "#fff"}" stroke="${done ? "#2f3d7a" : "#D8D3C8"}" stroke-width="3"/>
     <text aria-hidden="true" y="7" text-anchor="middle" font-size="20">🔊</text></g>`;
   cfg.hjorner.forEach((id, i) => {
@@ -162,6 +163,15 @@ function choose(k, id) {
   draw();
 }
 
+// Tap a chosen word again to take it back (the rings' ⌫). The outer ring depends on the middle one.
+function unchoose(k) {
+  const slots = slotsFrom(getStrip());
+  slots[k] = null;
+  if (k === 1) slots[2] = null;
+  setStrip(slots.filter(Boolean));
+  draw();
+}
+
 // h: { pick(id) — say the word and count it, say(ids) — say the sentence }
 export function attachRing(el, h) {
   st.el = el; st.h = h;
@@ -169,14 +179,18 @@ export function attachRing(el, h) {
     if (st.drag || !cfg || !el.querySelector("svg")) return; // one finger at a time
     el.setPointerCapture(e.pointerId);
     const p = polar(e), hit = hitAt(p);
-    st.drag = { id: e.pointerId, x: p.x, y: p.y, start: hit, moved: false };
-    if (hit.ring != null) choose(hit.ring, hit.id);
+    const was = hit.ring != null && slotsFrom(getStrip())[hit.ring] === hit.id;
+    st.drag = { id: e.pointerId, x: p.x, y: p.y, start: hit, moved: false, was };
+    if (hit.ring != null && !was) choose(hit.ring, hit.id);
   });
   el.addEventListener("pointermove", (e) => {
     const d = st.drag;
     if (!d || e.pointerId !== d.id) return;
     const p = polar(e);
-    if (!d.moved && Math.hypot(p.x - d.x, p.y - d.y) > 14) d.moved = true;
+    if (!d.moved && Math.hypot(p.x - d.x, p.y - d.y) > 14) {
+      d.moved = true;
+      if (d.start.hub) { setStrip([]); draw(); } // a stroke from the middle starts a new sentence
+    }
     if (!d.moved) return;
     const hit = hitAt(p);
     if (hit.ring != null) choose(hit.ring, hit.id);
@@ -188,6 +202,7 @@ export function attachRing(el, h) {
     const hit = hitAt(polar(e));
     if (hit.hub && d.start.hub) { h.say(getStrip()); return; }
     if (hit.corner && d.start.corner === hit.corner) { setStrip([hit.corner]); h.pick(hit.corner); draw(); return; }
+    if (!d.moved && d.was && hit.ring === d.start.ring && hit.id === d.start.id) { unchoose(hit.ring); return; }
     if (d.moved && slotsFrom(getStrip()).some(Boolean)) setTimeout(() => h.say(getStrip()), 300); // one stroke = one sentence
   });
   el.addEventListener("pointercancel", (e) => { if (st.drag && e.pointerId === st.drag.id) st.drag = null; });
@@ -200,6 +215,7 @@ export function attachRing(el, h) {
       if (g.dataset.key === "hub") { h.say(getStrip()); return; }
       if (g.dataset.corner) { setStrip([g.dataset.corner]); h.pick(g.dataset.corner); draw(); focusKey(g.dataset.key); return; }
       const k = Number(g.dataset.k);
+      if (g.getAttribute("aria-pressed") === "true") { unchoose(k); focusKey(g.dataset.key); return; }
       choose(k, g.dataset.id);
       focusKey(k < 2 ? `ring:${k + 1}` : "hub"); // on to the next step of the sentence
       return;
