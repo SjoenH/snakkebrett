@@ -83,14 +83,20 @@ for a in [None] + r["r1"]:
 paths |= set(r["hjorner"])
 rows = {}
 lines = [l for l in open(os.path.join(ROOT, "data/setninger.tsv"), encoding="utf-8").read().split("\n") if l and not l.startswith("#")]
-if lines[0].split("\t") != ["ord", "barnet", "appen sier", "merknad"]:
-    err.append("setninger.tsv: header must be ord, barnet, appen sier, merknad")
+if lines[0].split("\t") != ["ord", "barnet", "appen sier", "struktur", "merknad"]:
+    err.append("setninger.tsv: header must be ord, barnet, appen sier, struktur, merknad")
+ROLES = {"S", "M", "V", "O", "A", "P", "I"}
 for line in lines[1:]:
     cols = line.split("\t")
-    if len(cols) != 4:
-        err.append(f"setninger.tsv: needs 4 columns: {line}")
+    if len(cols) != 5:
+        err.append(f"setninger.tsv: needs 5 columns: {line}")
         continue
-    ord_, barnet, sier, _ = cols
+    ord_, barnet, sier, struktur, _ = cols
+    parts = [p.rsplit(":", 1) for p in struktur.split(" | ")]
+    if any(len(p) != 2 or p[1] not in ROLES for p in parts):
+        err.append(f"setninger.tsv: bad struktur «{struktur}» (ledd:rolle, roles {''.join(sorted(ROLES))})")
+    elif " ".join(p[0] for p in parts) + sier[-1:] != sier:
+        err.append(f"setninger.tsv: struktur «{struktur}» does not spell «{sier}»")
     if ord_ in rows:
         err.append(f"setninger.tsv: {ord_} twice")
     rows[ord_] = sier

@@ -1,398 +1,401 @@
 # Det appen sier for hver setning på Ringer (js/ring.js), når «Si setningen med småordene» er på.
-# Kolonner (tab): ord = symbolene barnet valgte, i rekkefølge | barnet = ordene på symbolene | appen sier | merknad.
-# Regler: bare småord legges til (vil, en/et, med, på, meg, å …), aldri et subjekt barnet ikke valgte. Barnets egne ord står.
+# Hele setninger som lærer bort setningsbygning: «jeg» når barnet ikke valgte hvem; en valgt person er alltid subjekt;
+# «vil ha»/«liker» alene får «det»; navn og ja/nei/stopp/ferdig står alene (Henry, 2026-12-20).
+# Kolonner (tab): ord = symbolene barnet valgte | barnet = ordene på symbolene | appen sier |
+#   struktur = ledd:rolle (S subjekt, M modalverb, V verb, O objekt, A adverb, P preposisjonsledd, I interjeksjon) | merknad.
 # Mangler en sti her, lager js/grammatikk.js setningen selv. tools/check.py sjekker at alle stier i data/ringer.json finnes.
-ord	barnet	appen sier	merknad
-vil-ha	vil ha	Vil ha.	
-vil-ha kjeks	vil ha kjeks	Vil ha kjeks.	
-vil-ha eple	vil ha eple	Vil ha et eple.	
-vil-ha banan	vil ha banan	Vil ha en banan.	
-vil-ha is	vil ha is	Vil ha is.	
-vil-ha vann	vil ha vann	Vil ha vann.	
-vil-ha melk	vil ha melk	Vil ha melk.	
-vil-ha ball	vil ha ball	Vil ha ballen.	
-vil-ha bok	vil ha bok	Vil ha boka.	
-mer	mer	Mer.	
-mer kjeks	mer kjeks	Mer kjeks.	
-mer eple	mer eple	Mer eple.	
-mer banan	mer banan	Mer banan.	
-mer is	mer is	Mer is.	
-mer vann	mer vann	Mer vann.	
-mer melk	mer melk	Mer melk.	
-mer ball	mer ball	Leke mer med ballen.	«leke» lagt til: «mer ball» betyr å leke mer
-mer bok	mer bok	Lese mer i boka.	«lese» lagt til: «mer bok» betyr å lese mer
-spise	spise	Spise.	
-spise eple	spise eple	Spise et eple.	
-spise banan	spise banan	Spise en banan.	
-spise brod	spise brød	Spise brød.	
-spise kjeks	spise kjeks	Spise kjeks.	
-spise yoghurt	spise yoghurt	Spise yoghurt.	
-spise pasta	spise pasta	Spise pasta.	
-spise ost	spise ost	Spise ost.	
-spise is	spise is	Spise is.	
-drikke-v	drikke	Drikke.	
-drikke-v vann	drikke vann	Drikke vann.	
-drikke-v melk	drikke melk	Drikke melk.	
-drikke-v saft	drikke saft	Drikke saft.	
-drikke-v juice	drikke juice	Drikke juice.	
-drikke-v kakao	drikke kakao	Drikke kakao.	
-leke-v	leke	Leke.	
-leke-v ball	leke ball	Leke med ballen.	
-leke-v klosser	leke klosser	Leke med klossene.	
-leke-v bil	leke bil	Leke med bilen.	
-leke-v bok	leke bok	Leke med boka.	rart: man leser bok; kanskje bytte ut «bok» i leke-ringen
-leke-v sapebobler	leke såpebobler	Leke med såpebobler.	
-leke-v huske	leke huske	Leke på huska.	
-leke-v sklie	leke sklie	Leke på sklia.	
-leke-v trampoline	leke trampoline	Leke på trampolinen.	
-liker	liker	Liker det.	
-liker kjeks	liker kjeks	Liker kjeks.	
-liker eple	liker eple	Liker epler.	
-liker banan	liker banan	Liker bananer.	
-liker is	liker is	Liker is.	
-liker vann	liker vann	Liker vann.	
-liker melk	liker melk	Liker melk.	
-liker ball	liker ball	Liker baller.	
-liker bok	liker bok	Liker bøker.	
-ikke	ikke	Ikke.	
-ikke spise	ikke spise	Ikke spise.	
-ikke drikke-v	ikke drikke	Ikke drikke.	
-ikke leke-v	ikke leke	Ikke leke.	
-ikke sove	ikke sove	Ikke sove.	
-ikke ga	ikke gå	Ikke gå.	
-ikke se	ikke se	Ikke se.	
-hjelp	hjelp	Hjelp.	
-hjelp apne	hjelp åpne	Hjelp meg å åpne.	
-hjelp ga	hjelp gå	Hjelp meg å gå.	
-hjelp gi-meg	hjelp gi meg	Hjelp, gi meg den.	«hjelp» + «gi meg» gir ingen god setning; foreslår å bytte ut «gi meg» i hjelp-ringen
-hjelp se	hjelp se	Hjelp meg å se.	
-hjelp sove	hjelp sove	Hjelp meg å sove.	
-jeg	jeg	Jeg.	
-jeg vil-ha	jeg vil ha	Jeg vil ha.	
-jeg vil-ha kjeks	jeg vil ha kjeks	Jeg vil ha kjeks.	
-jeg vil-ha eple	jeg vil ha eple	Jeg vil ha et eple.	
-jeg vil-ha banan	jeg vil ha banan	Jeg vil ha en banan.	
-jeg vil-ha is	jeg vil ha is	Jeg vil ha is.	
-jeg vil-ha vann	jeg vil ha vann	Jeg vil ha vann.	
-jeg vil-ha melk	jeg vil ha melk	Jeg vil ha melk.	
-jeg vil-ha ball	jeg vil ha ball	Jeg vil ha ballen.	
-jeg vil-ha bok	jeg vil ha bok	Jeg vil ha boka.	
-jeg mer	jeg mer	Jeg vil ha mer.	
-jeg mer kjeks	jeg mer kjeks	Jeg vil ha mer kjeks.	
-jeg mer eple	jeg mer eple	Jeg vil ha mer eple.	
-jeg mer banan	jeg mer banan	Jeg vil ha mer banan.	
-jeg mer is	jeg mer is	Jeg vil ha mer is.	
-jeg mer vann	jeg mer vann	Jeg vil ha mer vann.	
-jeg mer melk	jeg mer melk	Jeg vil ha mer melk.	
-jeg mer ball	jeg mer ball	Jeg vil leke mer med ballen.	«leke» lagt til: «mer ball» betyr å leke mer
-jeg mer bok	jeg mer bok	Jeg vil lese mer i boka.	«lese» lagt til: «mer bok» betyr å lese mer
-jeg spise	jeg spise	Jeg vil spise.	
-jeg spise eple	jeg spise eple	Jeg vil spise et eple.	
-jeg spise banan	jeg spise banan	Jeg vil spise en banan.	
-jeg spise brod	jeg spise brød	Jeg vil spise brød.	
-jeg spise kjeks	jeg spise kjeks	Jeg vil spise kjeks.	
-jeg spise yoghurt	jeg spise yoghurt	Jeg vil spise yoghurt.	
-jeg spise pasta	jeg spise pasta	Jeg vil spise pasta.	
-jeg spise ost	jeg spise ost	Jeg vil spise ost.	
-jeg spise is	jeg spise is	Jeg vil spise is.	
-jeg drikke-v	jeg drikke	Jeg vil drikke.	
-jeg drikke-v vann	jeg drikke vann	Jeg vil drikke vann.	
-jeg drikke-v melk	jeg drikke melk	Jeg vil drikke melk.	
-jeg drikke-v saft	jeg drikke saft	Jeg vil drikke saft.	
-jeg drikke-v juice	jeg drikke juice	Jeg vil drikke juice.	
-jeg drikke-v kakao	jeg drikke kakao	Jeg vil drikke kakao.	
-jeg leke-v	jeg leke	Jeg vil leke.	
-jeg leke-v ball	jeg leke ball	Jeg vil leke med ballen.	
-jeg leke-v klosser	jeg leke klosser	Jeg vil leke med klossene.	
-jeg leke-v bil	jeg leke bil	Jeg vil leke med bilen.	
-jeg leke-v bok	jeg leke bok	Jeg vil leke med boka.	rart: man leser bok; kanskje bytte ut «bok» i leke-ringen
-jeg leke-v sapebobler	jeg leke såpebobler	Jeg vil leke med såpebobler.	
-jeg leke-v huske	jeg leke huske	Jeg vil leke på huska.	
-jeg leke-v sklie	jeg leke sklie	Jeg vil leke på sklia.	
-jeg leke-v trampoline	jeg leke trampoline	Jeg vil leke på trampolinen.	
-jeg liker	jeg liker	Jeg liker det.	
-jeg liker kjeks	jeg liker kjeks	Jeg liker kjeks.	
-jeg liker eple	jeg liker eple	Jeg liker epler.	
-jeg liker banan	jeg liker banan	Jeg liker bananer.	
-jeg liker is	jeg liker is	Jeg liker is.	
-jeg liker vann	jeg liker vann	Jeg liker vann.	
-jeg liker melk	jeg liker melk	Jeg liker melk.	
-jeg liker ball	jeg liker ball	Jeg liker baller.	
-jeg liker bok	jeg liker bok	Jeg liker bøker.	
-jeg ikke	jeg ikke	Jeg vil ikke.	
-jeg ikke spise	jeg ikke spise	Jeg vil ikke spise.	
-jeg ikke drikke-v	jeg ikke drikke	Jeg vil ikke drikke.	
-jeg ikke leke-v	jeg ikke leke	Jeg vil ikke leke.	
-jeg ikke sove	jeg ikke sove	Jeg vil ikke sove.	
-jeg ikke ga	jeg ikke gå	Jeg vil ikke gå.	
-jeg ikke se	jeg ikke se	Jeg vil ikke se.	
-jeg hjelp	jeg hjelp	Jeg trenger hjelp.	
-jeg hjelp apne	jeg hjelp åpne	Jeg trenger hjelp til å åpne.	
-jeg hjelp ga	jeg hjelp gå	Jeg trenger hjelp til å gå.	
-jeg hjelp gi-meg	jeg hjelp gi meg	Jeg trenger hjelp, gi meg den.	«hjelp» + «gi meg» gir ingen god setning; foreslår å bytte ut «gi meg» i hjelp-ringen
-jeg hjelp se	jeg hjelp se	Jeg trenger hjelp til å se.	
-jeg hjelp sove	jeg hjelp sove	Jeg trenger hjelp til å sove.	
-mamma	mamma	Mamma.	
-mamma vil-ha	mamma vil ha	Mamma vil ha.	
-mamma vil-ha kjeks	mamma vil ha kjeks	Mamma vil ha kjeks.	
-mamma vil-ha eple	mamma vil ha eple	Mamma vil ha et eple.	
-mamma vil-ha banan	mamma vil ha banan	Mamma vil ha en banan.	
-mamma vil-ha is	mamma vil ha is	Mamma vil ha is.	
-mamma vil-ha vann	mamma vil ha vann	Mamma vil ha vann.	
-mamma vil-ha melk	mamma vil ha melk	Mamma vil ha melk.	
-mamma vil-ha ball	mamma vil ha ball	Mamma vil ha ballen.	
-mamma vil-ha bok	mamma vil ha bok	Mamma vil ha boka.	
-mamma mer	mamma mer	Mamma vil ha mer.	
-mamma mer kjeks	mamma mer kjeks	Mamma vil ha mer kjeks.	
-mamma mer eple	mamma mer eple	Mamma vil ha mer eple.	
-mamma mer banan	mamma mer banan	Mamma vil ha mer banan.	
-mamma mer is	mamma mer is	Mamma vil ha mer is.	
-mamma mer vann	mamma mer vann	Mamma vil ha mer vann.	
-mamma mer melk	mamma mer melk	Mamma vil ha mer melk.	
-mamma mer ball	mamma mer ball	Mamma vil leke mer med ballen.	«leke» lagt til: «mer ball» betyr å leke mer
-mamma mer bok	mamma mer bok	Mamma vil lese mer i boka.	«lese» lagt til: «mer bok» betyr å lese mer
-mamma spise	mamma spise	Mamma vil spise.	
-mamma spise eple	mamma spise eple	Mamma vil spise et eple.	
-mamma spise banan	mamma spise banan	Mamma vil spise en banan.	
-mamma spise brod	mamma spise brød	Mamma vil spise brød.	
-mamma spise kjeks	mamma spise kjeks	Mamma vil spise kjeks.	
-mamma spise yoghurt	mamma spise yoghurt	Mamma vil spise yoghurt.	
-mamma spise pasta	mamma spise pasta	Mamma vil spise pasta.	
-mamma spise ost	mamma spise ost	Mamma vil spise ost.	
-mamma spise is	mamma spise is	Mamma vil spise is.	
-mamma drikke-v	mamma drikke	Mamma vil drikke.	
-mamma drikke-v vann	mamma drikke vann	Mamma vil drikke vann.	
-mamma drikke-v melk	mamma drikke melk	Mamma vil drikke melk.	
-mamma drikke-v saft	mamma drikke saft	Mamma vil drikke saft.	
-mamma drikke-v juice	mamma drikke juice	Mamma vil drikke juice.	
-mamma drikke-v kakao	mamma drikke kakao	Mamma vil drikke kakao.	
-mamma leke-v	mamma leke	Mamma vil leke.	
-mamma leke-v ball	mamma leke ball	Mamma vil leke med ballen.	
-mamma leke-v klosser	mamma leke klosser	Mamma vil leke med klossene.	
-mamma leke-v bil	mamma leke bil	Mamma vil leke med bilen.	
-mamma leke-v bok	mamma leke bok	Mamma vil leke med boka.	rart: man leser bok; kanskje bytte ut «bok» i leke-ringen
-mamma leke-v sapebobler	mamma leke såpebobler	Mamma vil leke med såpebobler.	
-mamma leke-v huske	mamma leke huske	Mamma vil leke på huska.	
-mamma leke-v sklie	mamma leke sklie	Mamma vil leke på sklia.	
-mamma leke-v trampoline	mamma leke trampoline	Mamma vil leke på trampolinen.	
-mamma liker	mamma liker	Mamma liker det.	
-mamma liker kjeks	mamma liker kjeks	Mamma liker kjeks.	
-mamma liker eple	mamma liker eple	Mamma liker epler.	
-mamma liker banan	mamma liker banan	Mamma liker bananer.	
-mamma liker is	mamma liker is	Mamma liker is.	
-mamma liker vann	mamma liker vann	Mamma liker vann.	
-mamma liker melk	mamma liker melk	Mamma liker melk.	
-mamma liker ball	mamma liker ball	Mamma liker baller.	
-mamma liker bok	mamma liker bok	Mamma liker bøker.	
-mamma ikke	mamma ikke	Mamma vil ikke.	
-mamma ikke spise	mamma ikke spise	Mamma vil ikke spise.	
-mamma ikke drikke-v	mamma ikke drikke	Mamma vil ikke drikke.	
-mamma ikke leke-v	mamma ikke leke	Mamma vil ikke leke.	
-mamma ikke sove	mamma ikke sove	Mamma vil ikke sove.	
-mamma ikke ga	mamma ikke gå	Mamma vil ikke gå.	
-mamma ikke se	mamma ikke se	Mamma vil ikke se.	
-mamma hjelp	mamma hjelp	Mamma, hjelp meg.	tiltale: barnet ber mamma/pappa om hjelp
-mamma hjelp apne	mamma hjelp åpne	Mamma, hjelp meg å åpne.	
-mamma hjelp ga	mamma hjelp gå	Mamma, hjelp meg å gå.	
-mamma hjelp gi-meg	mamma hjelp gi meg	Mamma, gi meg den.	«hjelp» + «gi meg» gir ingen god setning; foreslår å bytte ut «gi meg» i hjelp-ringen
-mamma hjelp se	mamma hjelp se	Mamma, hjelp meg å se.	
-mamma hjelp sove	mamma hjelp sove	Mamma, hjelp meg å sove.	
-pappa	pappa	Pappa.	
-pappa vil-ha	pappa vil ha	Pappa vil ha.	
-pappa vil-ha kjeks	pappa vil ha kjeks	Pappa vil ha kjeks.	
-pappa vil-ha eple	pappa vil ha eple	Pappa vil ha et eple.	
-pappa vil-ha banan	pappa vil ha banan	Pappa vil ha en banan.	
-pappa vil-ha is	pappa vil ha is	Pappa vil ha is.	
-pappa vil-ha vann	pappa vil ha vann	Pappa vil ha vann.	
-pappa vil-ha melk	pappa vil ha melk	Pappa vil ha melk.	
-pappa vil-ha ball	pappa vil ha ball	Pappa vil ha ballen.	
-pappa vil-ha bok	pappa vil ha bok	Pappa vil ha boka.	
-pappa mer	pappa mer	Pappa vil ha mer.	
-pappa mer kjeks	pappa mer kjeks	Pappa vil ha mer kjeks.	
-pappa mer eple	pappa mer eple	Pappa vil ha mer eple.	
-pappa mer banan	pappa mer banan	Pappa vil ha mer banan.	
-pappa mer is	pappa mer is	Pappa vil ha mer is.	
-pappa mer vann	pappa mer vann	Pappa vil ha mer vann.	
-pappa mer melk	pappa mer melk	Pappa vil ha mer melk.	
-pappa mer ball	pappa mer ball	Pappa vil leke mer med ballen.	«leke» lagt til: «mer ball» betyr å leke mer
-pappa mer bok	pappa mer bok	Pappa vil lese mer i boka.	«lese» lagt til: «mer bok» betyr å lese mer
-pappa spise	pappa spise	Pappa vil spise.	
-pappa spise eple	pappa spise eple	Pappa vil spise et eple.	
-pappa spise banan	pappa spise banan	Pappa vil spise en banan.	
-pappa spise brod	pappa spise brød	Pappa vil spise brød.	
-pappa spise kjeks	pappa spise kjeks	Pappa vil spise kjeks.	
-pappa spise yoghurt	pappa spise yoghurt	Pappa vil spise yoghurt.	
-pappa spise pasta	pappa spise pasta	Pappa vil spise pasta.	
-pappa spise ost	pappa spise ost	Pappa vil spise ost.	
-pappa spise is	pappa spise is	Pappa vil spise is.	
-pappa drikke-v	pappa drikke	Pappa vil drikke.	
-pappa drikke-v vann	pappa drikke vann	Pappa vil drikke vann.	
-pappa drikke-v melk	pappa drikke melk	Pappa vil drikke melk.	
-pappa drikke-v saft	pappa drikke saft	Pappa vil drikke saft.	
-pappa drikke-v juice	pappa drikke juice	Pappa vil drikke juice.	
-pappa drikke-v kakao	pappa drikke kakao	Pappa vil drikke kakao.	
-pappa leke-v	pappa leke	Pappa vil leke.	
-pappa leke-v ball	pappa leke ball	Pappa vil leke med ballen.	
-pappa leke-v klosser	pappa leke klosser	Pappa vil leke med klossene.	
-pappa leke-v bil	pappa leke bil	Pappa vil leke med bilen.	
-pappa leke-v bok	pappa leke bok	Pappa vil leke med boka.	rart: man leser bok; kanskje bytte ut «bok» i leke-ringen
-pappa leke-v sapebobler	pappa leke såpebobler	Pappa vil leke med såpebobler.	
-pappa leke-v huske	pappa leke huske	Pappa vil leke på huska.	
-pappa leke-v sklie	pappa leke sklie	Pappa vil leke på sklia.	
-pappa leke-v trampoline	pappa leke trampoline	Pappa vil leke på trampolinen.	
-pappa liker	pappa liker	Pappa liker det.	
-pappa liker kjeks	pappa liker kjeks	Pappa liker kjeks.	
-pappa liker eple	pappa liker eple	Pappa liker epler.	
-pappa liker banan	pappa liker banan	Pappa liker bananer.	
-pappa liker is	pappa liker is	Pappa liker is.	
-pappa liker vann	pappa liker vann	Pappa liker vann.	
-pappa liker melk	pappa liker melk	Pappa liker melk.	
-pappa liker ball	pappa liker ball	Pappa liker baller.	
-pappa liker bok	pappa liker bok	Pappa liker bøker.	
-pappa ikke	pappa ikke	Pappa vil ikke.	
-pappa ikke spise	pappa ikke spise	Pappa vil ikke spise.	
-pappa ikke drikke-v	pappa ikke drikke	Pappa vil ikke drikke.	
-pappa ikke leke-v	pappa ikke leke	Pappa vil ikke leke.	
-pappa ikke sove	pappa ikke sove	Pappa vil ikke sove.	
-pappa ikke ga	pappa ikke gå	Pappa vil ikke gå.	
-pappa ikke se	pappa ikke se	Pappa vil ikke se.	
-pappa hjelp	pappa hjelp	Pappa, hjelp meg.	tiltale: barnet ber mamma/pappa om hjelp
-pappa hjelp apne	pappa hjelp åpne	Pappa, hjelp meg å åpne.	
-pappa hjelp ga	pappa hjelp gå	Pappa, hjelp meg å gå.	
-pappa hjelp gi-meg	pappa hjelp gi meg	Pappa, gi meg den.	«hjelp» + «gi meg» gir ingen god setning; foreslår å bytte ut «gi meg» i hjelp-ringen
-pappa hjelp se	pappa hjelp se	Pappa, hjelp meg å se.	
-pappa hjelp sove	pappa hjelp sove	Pappa, hjelp meg å sove.	
-venn	venn	Vennen min.	«venn» blir «vennen min» i alle setninger
-venn vil-ha	venn vil ha	Vennen min vil ha.	
-venn vil-ha kjeks	venn vil ha kjeks	Vennen min vil ha kjeks.	
-venn vil-ha eple	venn vil ha eple	Vennen min vil ha et eple.	
-venn vil-ha banan	venn vil ha banan	Vennen min vil ha en banan.	
-venn vil-ha is	venn vil ha is	Vennen min vil ha is.	
-venn vil-ha vann	venn vil ha vann	Vennen min vil ha vann.	
-venn vil-ha melk	venn vil ha melk	Vennen min vil ha melk.	
-venn vil-ha ball	venn vil ha ball	Vennen min vil ha ballen.	
-venn vil-ha bok	venn vil ha bok	Vennen min vil ha boka.	
-venn mer	venn mer	Vennen min vil ha mer.	
-venn mer kjeks	venn mer kjeks	Vennen min vil ha mer kjeks.	
-venn mer eple	venn mer eple	Vennen min vil ha mer eple.	
-venn mer banan	venn mer banan	Vennen min vil ha mer banan.	
-venn mer is	venn mer is	Vennen min vil ha mer is.	
-venn mer vann	venn mer vann	Vennen min vil ha mer vann.	
-venn mer melk	venn mer melk	Vennen min vil ha mer melk.	
-venn mer ball	venn mer ball	Vennen min vil leke mer med ballen.	«leke» lagt til: «mer ball» betyr å leke mer
-venn mer bok	venn mer bok	Vennen min vil lese mer i boka.	«lese» lagt til: «mer bok» betyr å lese mer
-venn spise	venn spise	Vennen min vil spise.	
-venn spise eple	venn spise eple	Vennen min vil spise et eple.	
-venn spise banan	venn spise banan	Vennen min vil spise en banan.	
-venn spise brod	venn spise brød	Vennen min vil spise brød.	
-venn spise kjeks	venn spise kjeks	Vennen min vil spise kjeks.	
-venn spise yoghurt	venn spise yoghurt	Vennen min vil spise yoghurt.	
-venn spise pasta	venn spise pasta	Vennen min vil spise pasta.	
-venn spise ost	venn spise ost	Vennen min vil spise ost.	
-venn spise is	venn spise is	Vennen min vil spise is.	
-venn drikke-v	venn drikke	Vennen min vil drikke.	
-venn drikke-v vann	venn drikke vann	Vennen min vil drikke vann.	
-venn drikke-v melk	venn drikke melk	Vennen min vil drikke melk.	
-venn drikke-v saft	venn drikke saft	Vennen min vil drikke saft.	
-venn drikke-v juice	venn drikke juice	Vennen min vil drikke juice.	
-venn drikke-v kakao	venn drikke kakao	Vennen min vil drikke kakao.	
-venn leke-v	venn leke	Vennen min vil leke.	
-venn leke-v ball	venn leke ball	Vennen min vil leke med ballen.	
-venn leke-v klosser	venn leke klosser	Vennen min vil leke med klossene.	
-venn leke-v bil	venn leke bil	Vennen min vil leke med bilen.	
-venn leke-v bok	venn leke bok	Vennen min vil leke med boka.	rart: man leser bok; kanskje bytte ut «bok» i leke-ringen
-venn leke-v sapebobler	venn leke såpebobler	Vennen min vil leke med såpebobler.	
-venn leke-v huske	venn leke huske	Vennen min vil leke på huska.	
-venn leke-v sklie	venn leke sklie	Vennen min vil leke på sklia.	
-venn leke-v trampoline	venn leke trampoline	Vennen min vil leke på trampolinen.	
-venn liker	venn liker	Vennen min liker det.	
-venn liker kjeks	venn liker kjeks	Vennen min liker kjeks.	
-venn liker eple	venn liker eple	Vennen min liker epler.	
-venn liker banan	venn liker banan	Vennen min liker bananer.	
-venn liker is	venn liker is	Vennen min liker is.	
-venn liker vann	venn liker vann	Vennen min liker vann.	
-venn liker melk	venn liker melk	Vennen min liker melk.	
-venn liker ball	venn liker ball	Vennen min liker baller.	
-venn liker bok	venn liker bok	Vennen min liker bøker.	
-venn ikke	venn ikke	Vennen min vil ikke.	
-venn ikke spise	venn ikke spise	Vennen min vil ikke spise.	
-venn ikke drikke-v	venn ikke drikke	Vennen min vil ikke drikke.	
-venn ikke leke-v	venn ikke leke	Vennen min vil ikke leke.	
-venn ikke sove	venn ikke sove	Vennen min vil ikke sove.	
-venn ikke ga	venn ikke gå	Vennen min vil ikke gå.	
-venn ikke se	venn ikke se	Vennen min vil ikke se.	
-venn hjelp	venn hjelp	Vennen min trenger hjelp.	
-venn hjelp apne	venn hjelp åpne	Vennen min trenger hjelp til å åpne.	
-venn hjelp ga	venn hjelp gå	Vennen min trenger hjelp til å gå.	
-venn hjelp gi-meg	venn hjelp gi meg	Vennen min trenger hjelp, gi meg den.	«hjelp» + «gi meg» gir ingen god setning; foreslår å bytte ut «gi meg» i hjelp-ringen
-venn hjelp se	venn hjelp se	Vennen min trenger hjelp til å se.	
-venn hjelp sove	venn hjelp sove	Vennen min trenger hjelp til å sove.	
-sosken	søsken	Søsknene mine.	«søsken» blir «søsknene mine» i alle setninger
-sosken vil-ha	søsken vil ha	Søsknene mine vil ha.	
-sosken vil-ha kjeks	søsken vil ha kjeks	Søsknene mine vil ha kjeks.	
-sosken vil-ha eple	søsken vil ha eple	Søsknene mine vil ha et eple.	
-sosken vil-ha banan	søsken vil ha banan	Søsknene mine vil ha en banan.	
-sosken vil-ha is	søsken vil ha is	Søsknene mine vil ha is.	
-sosken vil-ha vann	søsken vil ha vann	Søsknene mine vil ha vann.	
-sosken vil-ha melk	søsken vil ha melk	Søsknene mine vil ha melk.	
-sosken vil-ha ball	søsken vil ha ball	Søsknene mine vil ha ballen.	
-sosken vil-ha bok	søsken vil ha bok	Søsknene mine vil ha boka.	
-sosken mer	søsken mer	Søsknene mine vil ha mer.	
-sosken mer kjeks	søsken mer kjeks	Søsknene mine vil ha mer kjeks.	
-sosken mer eple	søsken mer eple	Søsknene mine vil ha mer eple.	
-sosken mer banan	søsken mer banan	Søsknene mine vil ha mer banan.	
-sosken mer is	søsken mer is	Søsknene mine vil ha mer is.	
-sosken mer vann	søsken mer vann	Søsknene mine vil ha mer vann.	
-sosken mer melk	søsken mer melk	Søsknene mine vil ha mer melk.	
-sosken mer ball	søsken mer ball	Søsknene mine vil leke mer med ballen.	«leke» lagt til: «mer ball» betyr å leke mer
-sosken mer bok	søsken mer bok	Søsknene mine vil lese mer i boka.	«lese» lagt til: «mer bok» betyr å lese mer
-sosken spise	søsken spise	Søsknene mine vil spise.	
-sosken spise eple	søsken spise eple	Søsknene mine vil spise et eple.	
-sosken spise banan	søsken spise banan	Søsknene mine vil spise en banan.	
-sosken spise brod	søsken spise brød	Søsknene mine vil spise brød.	
-sosken spise kjeks	søsken spise kjeks	Søsknene mine vil spise kjeks.	
-sosken spise yoghurt	søsken spise yoghurt	Søsknene mine vil spise yoghurt.	
-sosken spise pasta	søsken spise pasta	Søsknene mine vil spise pasta.	
-sosken spise ost	søsken spise ost	Søsknene mine vil spise ost.	
-sosken spise is	søsken spise is	Søsknene mine vil spise is.	
-sosken drikke-v	søsken drikke	Søsknene mine vil drikke.	
-sosken drikke-v vann	søsken drikke vann	Søsknene mine vil drikke vann.	
-sosken drikke-v melk	søsken drikke melk	Søsknene mine vil drikke melk.	
-sosken drikke-v saft	søsken drikke saft	Søsknene mine vil drikke saft.	
-sosken drikke-v juice	søsken drikke juice	Søsknene mine vil drikke juice.	
-sosken drikke-v kakao	søsken drikke kakao	Søsknene mine vil drikke kakao.	
-sosken leke-v	søsken leke	Søsknene mine vil leke.	
-sosken leke-v ball	søsken leke ball	Søsknene mine vil leke med ballen.	
-sosken leke-v klosser	søsken leke klosser	Søsknene mine vil leke med klossene.	
-sosken leke-v bil	søsken leke bil	Søsknene mine vil leke med bilen.	
-sosken leke-v bok	søsken leke bok	Søsknene mine vil leke med boka.	rart: man leser bok; kanskje bytte ut «bok» i leke-ringen
-sosken leke-v sapebobler	søsken leke såpebobler	Søsknene mine vil leke med såpebobler.	
-sosken leke-v huske	søsken leke huske	Søsknene mine vil leke på huska.	
-sosken leke-v sklie	søsken leke sklie	Søsknene mine vil leke på sklia.	
-sosken leke-v trampoline	søsken leke trampoline	Søsknene mine vil leke på trampolinen.	
-sosken liker	søsken liker	Søsknene mine liker det.	
-sosken liker kjeks	søsken liker kjeks	Søsknene mine liker kjeks.	
-sosken liker eple	søsken liker eple	Søsknene mine liker epler.	
-sosken liker banan	søsken liker banan	Søsknene mine liker bananer.	
-sosken liker is	søsken liker is	Søsknene mine liker is.	
-sosken liker vann	søsken liker vann	Søsknene mine liker vann.	
-sosken liker melk	søsken liker melk	Søsknene mine liker melk.	
-sosken liker ball	søsken liker ball	Søsknene mine liker baller.	
-sosken liker bok	søsken liker bok	Søsknene mine liker bøker.	
-sosken ikke	søsken ikke	Søsknene mine vil ikke.	
-sosken ikke spise	søsken ikke spise	Søsknene mine vil ikke spise.	
-sosken ikke drikke-v	søsken ikke drikke	Søsknene mine vil ikke drikke.	
-sosken ikke leke-v	søsken ikke leke	Søsknene mine vil ikke leke.	
-sosken ikke sove	søsken ikke sove	Søsknene mine vil ikke sove.	
-sosken ikke ga	søsken ikke gå	Søsknene mine vil ikke gå.	
-sosken ikke se	søsken ikke se	Søsknene mine vil ikke se.	
-sosken hjelp	søsken hjelp	Søsknene mine trenger hjelp.	
-sosken hjelp apne	søsken hjelp åpne	Søsknene mine trenger hjelp til å åpne.	
-sosken hjelp ga	søsken hjelp gå	Søsknene mine trenger hjelp til å gå.	
-sosken hjelp gi-meg	søsken hjelp gi meg	Søsknene mine trenger hjelp, gi meg den.	«hjelp» + «gi meg» gir ingen god setning; foreslår å bytte ut «gi meg» i hjelp-ringen
-sosken hjelp se	søsken hjelp se	Søsknene mine trenger hjelp til å se.	
-sosken hjelp sove	søsken hjelp sove	Søsknene mine trenger hjelp til å sove.	
-ja	ja	Ja.	
-nei	nei	Nei.	
-stopp	stopp	Stopp.	
-ferdig	ferdig	Ferdig.	
+# Se dem med analyse: tools/setninger.html.
+ord	barnet	appen sier	struktur	merknad
+vil-ha	vil ha	Jeg vil ha det.	Jeg:S | vil:M | ha:V | det:O	«det» lagt til: «vil ha» trenger noe å ha
+vil-ha kjeks	vil ha kjeks	Jeg vil ha kjeks.	Jeg:S | vil:M | ha:V | kjeks:O	
+vil-ha eple	vil ha eple	Jeg vil ha et eple.	Jeg:S | vil:M | ha:V | et eple:O	«et»: eple er intetkjønn (et eple)
+vil-ha banan	vil ha banan	Jeg vil ha en banan.	Jeg:S | vil:M | ha:V | en banan:O	«en»: banan er hankjønn (en banan)
+vil-ha is	vil ha is	Jeg vil ha is.	Jeg:S | vil:M | ha:V | is:O	
+vil-ha vann	vil ha vann	Jeg vil ha vann.	Jeg:S | vil:M | ha:V | vann:O	
+vil-ha melk	vil ha melk	Jeg vil ha melk.	Jeg:S | vil:M | ha:V | melk:O	
+vil-ha ball	vil ha ball	Jeg vil ha ballen.	Jeg:S | vil:M | ha:V | ballen:O	bestemt form: en bestemt ball/bok
+vil-ha bok	vil ha bok	Jeg vil ha boka.	Jeg:S | vil:M | ha:V | boka:O	bestemt form: en bestemt ball/bok
+mer	mer	Jeg vil ha mer.	Jeg:S | vil:M | ha:V | mer:O	
+mer kjeks	mer kjeks	Jeg vil ha mer kjeks.	Jeg:S | vil:M | ha:V | mer kjeks:O	
+mer eple	mer eple	Jeg vil ha mer eple.	Jeg:S | vil:M | ha:V | mer eple:O	
+mer banan	mer banan	Jeg vil ha mer banan.	Jeg:S | vil:M | ha:V | mer banan:O	
+mer is	mer is	Jeg vil ha mer is.	Jeg:S | vil:M | ha:V | mer is:O	
+mer vann	mer vann	Jeg vil ha mer vann.	Jeg:S | vil:M | ha:V | mer vann:O	
+mer melk	mer melk	Jeg vil ha mer melk.	Jeg:S | vil:M | ha:V | mer melk:O	
+mer brod	mer brød	Jeg vil ha mer brød.	Jeg:S | vil:M | ha:V | mer brød:O	
+mer saft	mer saft	Jeg vil ha mer saft.	Jeg:S | vil:M | ha:V | mer saft:O	
+spise	spise	Jeg vil spise.	Jeg:S | vil:M | spise:V	
+spise eple	spise eple	Jeg vil spise et eple.	Jeg:S | vil:M | spise:V | et eple:O	«et»: eple er intetkjønn (et eple)
+spise banan	spise banan	Jeg vil spise en banan.	Jeg:S | vil:M | spise:V | en banan:O	«en»: banan er hankjønn (en banan)
+spise brod	spise brød	Jeg vil spise brød.	Jeg:S | vil:M | spise:V | brød:O	
+spise kjeks	spise kjeks	Jeg vil spise kjeks.	Jeg:S | vil:M | spise:V | kjeks:O	
+spise yoghurt	spise yoghurt	Jeg vil spise yoghurt.	Jeg:S | vil:M | spise:V | yoghurt:O	
+spise pasta	spise pasta	Jeg vil spise pasta.	Jeg:S | vil:M | spise:V | pasta:O	
+spise ost	spise ost	Jeg vil spise ost.	Jeg:S | vil:M | spise:V | ost:O	
+spise is	spise is	Jeg vil spise is.	Jeg:S | vil:M | spise:V | is:O	
+drikke-v	drikke	Jeg vil drikke.	Jeg:S | vil:M | drikke:V	
+drikke-v vann	drikke vann	Jeg vil drikke vann.	Jeg:S | vil:M | drikke:V | vann:O	
+drikke-v melk	drikke melk	Jeg vil drikke melk.	Jeg:S | vil:M | drikke:V | melk:O	
+drikke-v saft	drikke saft	Jeg vil drikke saft.	Jeg:S | vil:M | drikke:V | saft:O	
+drikke-v juice	drikke juice	Jeg vil drikke juice.	Jeg:S | vil:M | drikke:V | juice:O	
+drikke-v kakao	drikke kakao	Jeg vil drikke kakao.	Jeg:S | vil:M | drikke:V | kakao:O	
+leke-v	leke	Jeg vil leke.	Jeg:S | vil:M | leke:V	
+leke-v ball	leke ball	Jeg vil leke med ballen.	Jeg:S | vil:M | leke:V | med ballen:P	«med» lagt til: man leker med noe
+leke-v klosser	leke klosser	Jeg vil leke med klossene.	Jeg:S | vil:M | leke:V | med klossene:P	«med» lagt til: man leker med noe
+leke-v bil	leke bil	Jeg vil leke med bilen.	Jeg:S | vil:M | leke:V | med bilen:P	«med» lagt til: man leker med noe
+leke-v puslespill	leke puslespill	Jeg vil leke med puslespillet.	Jeg:S | vil:M | leke:V | med puslespillet:P	«med» lagt til: man leker med noe
+leke-v sapebobler	leke såpebobler	Jeg vil leke med såpebobler.	Jeg:S | vil:M | leke:V | med såpebobler:P	«med» lagt til: man leker med noe
+leke-v huske	leke huske	Jeg vil leke på huska.	Jeg:S | vil:M | leke:V | på huska:P	«på» lagt til: man leker på noe
+leke-v sklie	leke sklie	Jeg vil leke på sklia.	Jeg:S | vil:M | leke:V | på sklia:P	«på» lagt til: man leker på noe
+leke-v trampoline	leke trampoline	Jeg vil leke på trampolinen.	Jeg:S | vil:M | leke:V | på trampolinen:P	«på» lagt til: man leker på noe
+liker	liker	Jeg liker det.	Jeg:S | liker:V | det:O	«det» lagt til: «liker» trenger noe å like
+liker kjeks	liker kjeks	Jeg liker kjeks.	Jeg:S | liker:V | kjeks:O	
+liker eple	liker eple	Jeg liker epler.	Jeg:S | liker:V | epler:O	flertall: man liker epler generelt
+liker banan	liker banan	Jeg liker bananer.	Jeg:S | liker:V | bananer:O	flertall: man liker bananer generelt
+liker is	liker is	Jeg liker is.	Jeg:S | liker:V | is:O	
+liker vann	liker vann	Jeg liker vann.	Jeg:S | liker:V | vann:O	
+liker melk	liker melk	Jeg liker melk.	Jeg:S | liker:V | melk:O	
+liker ball	liker ball	Jeg liker baller.	Jeg:S | liker:V | baller:O	flertall: man liker baller generelt
+liker bok	liker bok	Jeg liker bøker.	Jeg:S | liker:V | bøker:O	flertall: man liker bøker generelt
+ikke	ikke	Jeg vil ikke.	Jeg:S | vil:M | ikke:A	
+ikke spise	ikke spise	Jeg vil ikke spise.	Jeg:S | vil:M | ikke:A | spise:V	
+ikke drikke-v	ikke drikke	Jeg vil ikke drikke.	Jeg:S | vil:M | ikke:A | drikke:V	
+ikke leke-v	ikke leke	Jeg vil ikke leke.	Jeg:S | vil:M | ikke:A | leke:V	
+ikke sove	ikke sove	Jeg vil ikke sove.	Jeg:S | vil:M | ikke:A | sove:V	
+ikke ga	ikke gå	Jeg vil ikke gå.	Jeg:S | vil:M | ikke:A | gå:V	
+ikke se	ikke se	Jeg vil ikke se.	Jeg:S | vil:M | ikke:A | se:V	
+hjelp	hjelp	Jeg trenger hjelp.	Jeg:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
+hjelp apne	hjelp åpne	Jeg trenger hjelp til å åpne.	Jeg:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+hjelp ga	hjelp gå	Jeg trenger hjelp til å gå.	Jeg:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+hjelp vaske-hender	hjelp vaske hender	Jeg trenger hjelp til å vaske hendene.	Jeg:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+hjelp pusse-tenner	hjelp pusse tenner	Jeg trenger hjelp til å pusse tennene.	Jeg:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+hjelp sove	hjelp sove	Jeg trenger hjelp til å sove.	Jeg:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+jeg	jeg	Jeg.	Jeg:S	
+jeg vil-ha	jeg vil ha	Jeg vil ha det.	Jeg:S | vil:M | ha:V | det:O	«det» lagt til: «vil ha» trenger noe å ha
+jeg vil-ha kjeks	jeg vil ha kjeks	Jeg vil ha kjeks.	Jeg:S | vil:M | ha:V | kjeks:O	
+jeg vil-ha eple	jeg vil ha eple	Jeg vil ha et eple.	Jeg:S | vil:M | ha:V | et eple:O	«et»: eple er intetkjønn (et eple)
+jeg vil-ha banan	jeg vil ha banan	Jeg vil ha en banan.	Jeg:S | vil:M | ha:V | en banan:O	«en»: banan er hankjønn (en banan)
+jeg vil-ha is	jeg vil ha is	Jeg vil ha is.	Jeg:S | vil:M | ha:V | is:O	
+jeg vil-ha vann	jeg vil ha vann	Jeg vil ha vann.	Jeg:S | vil:M | ha:V | vann:O	
+jeg vil-ha melk	jeg vil ha melk	Jeg vil ha melk.	Jeg:S | vil:M | ha:V | melk:O	
+jeg vil-ha ball	jeg vil ha ball	Jeg vil ha ballen.	Jeg:S | vil:M | ha:V | ballen:O	bestemt form: en bestemt ball/bok
+jeg vil-ha bok	jeg vil ha bok	Jeg vil ha boka.	Jeg:S | vil:M | ha:V | boka:O	bestemt form: en bestemt ball/bok
+jeg mer	jeg mer	Jeg vil ha mer.	Jeg:S | vil:M | ha:V | mer:O	
+jeg mer kjeks	jeg mer kjeks	Jeg vil ha mer kjeks.	Jeg:S | vil:M | ha:V | mer kjeks:O	
+jeg mer eple	jeg mer eple	Jeg vil ha mer eple.	Jeg:S | vil:M | ha:V | mer eple:O	
+jeg mer banan	jeg mer banan	Jeg vil ha mer banan.	Jeg:S | vil:M | ha:V | mer banan:O	
+jeg mer is	jeg mer is	Jeg vil ha mer is.	Jeg:S | vil:M | ha:V | mer is:O	
+jeg mer vann	jeg mer vann	Jeg vil ha mer vann.	Jeg:S | vil:M | ha:V | mer vann:O	
+jeg mer melk	jeg mer melk	Jeg vil ha mer melk.	Jeg:S | vil:M | ha:V | mer melk:O	
+jeg mer brod	jeg mer brød	Jeg vil ha mer brød.	Jeg:S | vil:M | ha:V | mer brød:O	
+jeg mer saft	jeg mer saft	Jeg vil ha mer saft.	Jeg:S | vil:M | ha:V | mer saft:O	
+jeg spise	jeg spise	Jeg vil spise.	Jeg:S | vil:M | spise:V	
+jeg spise eple	jeg spise eple	Jeg vil spise et eple.	Jeg:S | vil:M | spise:V | et eple:O	«et»: eple er intetkjønn (et eple)
+jeg spise banan	jeg spise banan	Jeg vil spise en banan.	Jeg:S | vil:M | spise:V | en banan:O	«en»: banan er hankjønn (en banan)
+jeg spise brod	jeg spise brød	Jeg vil spise brød.	Jeg:S | vil:M | spise:V | brød:O	
+jeg spise kjeks	jeg spise kjeks	Jeg vil spise kjeks.	Jeg:S | vil:M | spise:V | kjeks:O	
+jeg spise yoghurt	jeg spise yoghurt	Jeg vil spise yoghurt.	Jeg:S | vil:M | spise:V | yoghurt:O	
+jeg spise pasta	jeg spise pasta	Jeg vil spise pasta.	Jeg:S | vil:M | spise:V | pasta:O	
+jeg spise ost	jeg spise ost	Jeg vil spise ost.	Jeg:S | vil:M | spise:V | ost:O	
+jeg spise is	jeg spise is	Jeg vil spise is.	Jeg:S | vil:M | spise:V | is:O	
+jeg drikke-v	jeg drikke	Jeg vil drikke.	Jeg:S | vil:M | drikke:V	
+jeg drikke-v vann	jeg drikke vann	Jeg vil drikke vann.	Jeg:S | vil:M | drikke:V | vann:O	
+jeg drikke-v melk	jeg drikke melk	Jeg vil drikke melk.	Jeg:S | vil:M | drikke:V | melk:O	
+jeg drikke-v saft	jeg drikke saft	Jeg vil drikke saft.	Jeg:S | vil:M | drikke:V | saft:O	
+jeg drikke-v juice	jeg drikke juice	Jeg vil drikke juice.	Jeg:S | vil:M | drikke:V | juice:O	
+jeg drikke-v kakao	jeg drikke kakao	Jeg vil drikke kakao.	Jeg:S | vil:M | drikke:V | kakao:O	
+jeg leke-v	jeg leke	Jeg vil leke.	Jeg:S | vil:M | leke:V	
+jeg leke-v ball	jeg leke ball	Jeg vil leke med ballen.	Jeg:S | vil:M | leke:V | med ballen:P	«med» lagt til: man leker med noe
+jeg leke-v klosser	jeg leke klosser	Jeg vil leke med klossene.	Jeg:S | vil:M | leke:V | med klossene:P	«med» lagt til: man leker med noe
+jeg leke-v bil	jeg leke bil	Jeg vil leke med bilen.	Jeg:S | vil:M | leke:V | med bilen:P	«med» lagt til: man leker med noe
+jeg leke-v puslespill	jeg leke puslespill	Jeg vil leke med puslespillet.	Jeg:S | vil:M | leke:V | med puslespillet:P	«med» lagt til: man leker med noe
+jeg leke-v sapebobler	jeg leke såpebobler	Jeg vil leke med såpebobler.	Jeg:S | vil:M | leke:V | med såpebobler:P	«med» lagt til: man leker med noe
+jeg leke-v huske	jeg leke huske	Jeg vil leke på huska.	Jeg:S | vil:M | leke:V | på huska:P	«på» lagt til: man leker på noe
+jeg leke-v sklie	jeg leke sklie	Jeg vil leke på sklia.	Jeg:S | vil:M | leke:V | på sklia:P	«på» lagt til: man leker på noe
+jeg leke-v trampoline	jeg leke trampoline	Jeg vil leke på trampolinen.	Jeg:S | vil:M | leke:V | på trampolinen:P	«på» lagt til: man leker på noe
+jeg liker	jeg liker	Jeg liker det.	Jeg:S | liker:V | det:O	«det» lagt til: «liker» trenger noe å like
+jeg liker kjeks	jeg liker kjeks	Jeg liker kjeks.	Jeg:S | liker:V | kjeks:O	
+jeg liker eple	jeg liker eple	Jeg liker epler.	Jeg:S | liker:V | epler:O	flertall: man liker epler generelt
+jeg liker banan	jeg liker banan	Jeg liker bananer.	Jeg:S | liker:V | bananer:O	flertall: man liker bananer generelt
+jeg liker is	jeg liker is	Jeg liker is.	Jeg:S | liker:V | is:O	
+jeg liker vann	jeg liker vann	Jeg liker vann.	Jeg:S | liker:V | vann:O	
+jeg liker melk	jeg liker melk	Jeg liker melk.	Jeg:S | liker:V | melk:O	
+jeg liker ball	jeg liker ball	Jeg liker baller.	Jeg:S | liker:V | baller:O	flertall: man liker baller generelt
+jeg liker bok	jeg liker bok	Jeg liker bøker.	Jeg:S | liker:V | bøker:O	flertall: man liker bøker generelt
+jeg ikke	jeg ikke	Jeg vil ikke.	Jeg:S | vil:M | ikke:A	
+jeg ikke spise	jeg ikke spise	Jeg vil ikke spise.	Jeg:S | vil:M | ikke:A | spise:V	
+jeg ikke drikke-v	jeg ikke drikke	Jeg vil ikke drikke.	Jeg:S | vil:M | ikke:A | drikke:V	
+jeg ikke leke-v	jeg ikke leke	Jeg vil ikke leke.	Jeg:S | vil:M | ikke:A | leke:V	
+jeg ikke sove	jeg ikke sove	Jeg vil ikke sove.	Jeg:S | vil:M | ikke:A | sove:V	
+jeg ikke ga	jeg ikke gå	Jeg vil ikke gå.	Jeg:S | vil:M | ikke:A | gå:V	
+jeg ikke se	jeg ikke se	Jeg vil ikke se.	Jeg:S | vil:M | ikke:A | se:V	
+jeg hjelp	jeg hjelp	Jeg trenger hjelp.	Jeg:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
+jeg hjelp apne	jeg hjelp åpne	Jeg trenger hjelp til å åpne.	Jeg:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+jeg hjelp ga	jeg hjelp gå	Jeg trenger hjelp til å gå.	Jeg:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+jeg hjelp vaske-hender	jeg hjelp vaske hender	Jeg trenger hjelp til å vaske hendene.	Jeg:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+jeg hjelp pusse-tenner	jeg hjelp pusse tenner	Jeg trenger hjelp til å pusse tennene.	Jeg:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+jeg hjelp sove	jeg hjelp sove	Jeg trenger hjelp til å sove.	Jeg:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+mamma	mamma	Mamma.	Mamma:S	
+mamma vil-ha	mamma vil ha	Mamma vil ha det.	Mamma:S | vil:M | ha:V | det:O	«det» lagt til: «vil ha» trenger noe å ha
+mamma vil-ha kjeks	mamma vil ha kjeks	Mamma vil ha kjeks.	Mamma:S | vil:M | ha:V | kjeks:O	
+mamma vil-ha eple	mamma vil ha eple	Mamma vil ha et eple.	Mamma:S | vil:M | ha:V | et eple:O	«et»: eple er intetkjønn (et eple)
+mamma vil-ha banan	mamma vil ha banan	Mamma vil ha en banan.	Mamma:S | vil:M | ha:V | en banan:O	«en»: banan er hankjønn (en banan)
+mamma vil-ha is	mamma vil ha is	Mamma vil ha is.	Mamma:S | vil:M | ha:V | is:O	
+mamma vil-ha vann	mamma vil ha vann	Mamma vil ha vann.	Mamma:S | vil:M | ha:V | vann:O	
+mamma vil-ha melk	mamma vil ha melk	Mamma vil ha melk.	Mamma:S | vil:M | ha:V | melk:O	
+mamma vil-ha ball	mamma vil ha ball	Mamma vil ha ballen.	Mamma:S | vil:M | ha:V | ballen:O	bestemt form: en bestemt ball/bok
+mamma vil-ha bok	mamma vil ha bok	Mamma vil ha boka.	Mamma:S | vil:M | ha:V | boka:O	bestemt form: en bestemt ball/bok
+mamma mer	mamma mer	Mamma vil ha mer.	Mamma:S | vil:M | ha:V | mer:O	
+mamma mer kjeks	mamma mer kjeks	Mamma vil ha mer kjeks.	Mamma:S | vil:M | ha:V | mer kjeks:O	
+mamma mer eple	mamma mer eple	Mamma vil ha mer eple.	Mamma:S | vil:M | ha:V | mer eple:O	
+mamma mer banan	mamma mer banan	Mamma vil ha mer banan.	Mamma:S | vil:M | ha:V | mer banan:O	
+mamma mer is	mamma mer is	Mamma vil ha mer is.	Mamma:S | vil:M | ha:V | mer is:O	
+mamma mer vann	mamma mer vann	Mamma vil ha mer vann.	Mamma:S | vil:M | ha:V | mer vann:O	
+mamma mer melk	mamma mer melk	Mamma vil ha mer melk.	Mamma:S | vil:M | ha:V | mer melk:O	
+mamma mer brod	mamma mer brød	Mamma vil ha mer brød.	Mamma:S | vil:M | ha:V | mer brød:O	
+mamma mer saft	mamma mer saft	Mamma vil ha mer saft.	Mamma:S | vil:M | ha:V | mer saft:O	
+mamma spise	mamma spise	Mamma vil spise.	Mamma:S | vil:M | spise:V	
+mamma spise eple	mamma spise eple	Mamma vil spise et eple.	Mamma:S | vil:M | spise:V | et eple:O	«et»: eple er intetkjønn (et eple)
+mamma spise banan	mamma spise banan	Mamma vil spise en banan.	Mamma:S | vil:M | spise:V | en banan:O	«en»: banan er hankjønn (en banan)
+mamma spise brod	mamma spise brød	Mamma vil spise brød.	Mamma:S | vil:M | spise:V | brød:O	
+mamma spise kjeks	mamma spise kjeks	Mamma vil spise kjeks.	Mamma:S | vil:M | spise:V | kjeks:O	
+mamma spise yoghurt	mamma spise yoghurt	Mamma vil spise yoghurt.	Mamma:S | vil:M | spise:V | yoghurt:O	
+mamma spise pasta	mamma spise pasta	Mamma vil spise pasta.	Mamma:S | vil:M | spise:V | pasta:O	
+mamma spise ost	mamma spise ost	Mamma vil spise ost.	Mamma:S | vil:M | spise:V | ost:O	
+mamma spise is	mamma spise is	Mamma vil spise is.	Mamma:S | vil:M | spise:V | is:O	
+mamma drikke-v	mamma drikke	Mamma vil drikke.	Mamma:S | vil:M | drikke:V	
+mamma drikke-v vann	mamma drikke vann	Mamma vil drikke vann.	Mamma:S | vil:M | drikke:V | vann:O	
+mamma drikke-v melk	mamma drikke melk	Mamma vil drikke melk.	Mamma:S | vil:M | drikke:V | melk:O	
+mamma drikke-v saft	mamma drikke saft	Mamma vil drikke saft.	Mamma:S | vil:M | drikke:V | saft:O	
+mamma drikke-v juice	mamma drikke juice	Mamma vil drikke juice.	Mamma:S | vil:M | drikke:V | juice:O	
+mamma drikke-v kakao	mamma drikke kakao	Mamma vil drikke kakao.	Mamma:S | vil:M | drikke:V | kakao:O	
+mamma leke-v	mamma leke	Mamma vil leke.	Mamma:S | vil:M | leke:V	
+mamma leke-v ball	mamma leke ball	Mamma vil leke med ballen.	Mamma:S | vil:M | leke:V | med ballen:P	«med» lagt til: man leker med noe
+mamma leke-v klosser	mamma leke klosser	Mamma vil leke med klossene.	Mamma:S | vil:M | leke:V | med klossene:P	«med» lagt til: man leker med noe
+mamma leke-v bil	mamma leke bil	Mamma vil leke med bilen.	Mamma:S | vil:M | leke:V | med bilen:P	«med» lagt til: man leker med noe
+mamma leke-v puslespill	mamma leke puslespill	Mamma vil leke med puslespillet.	Mamma:S | vil:M | leke:V | med puslespillet:P	«med» lagt til: man leker med noe
+mamma leke-v sapebobler	mamma leke såpebobler	Mamma vil leke med såpebobler.	Mamma:S | vil:M | leke:V | med såpebobler:P	«med» lagt til: man leker med noe
+mamma leke-v huske	mamma leke huske	Mamma vil leke på huska.	Mamma:S | vil:M | leke:V | på huska:P	«på» lagt til: man leker på noe
+mamma leke-v sklie	mamma leke sklie	Mamma vil leke på sklia.	Mamma:S | vil:M | leke:V | på sklia:P	«på» lagt til: man leker på noe
+mamma leke-v trampoline	mamma leke trampoline	Mamma vil leke på trampolinen.	Mamma:S | vil:M | leke:V | på trampolinen:P	«på» lagt til: man leker på noe
+mamma liker	mamma liker	Mamma liker det.	Mamma:S | liker:V | det:O	«det» lagt til: «liker» trenger noe å like
+mamma liker kjeks	mamma liker kjeks	Mamma liker kjeks.	Mamma:S | liker:V | kjeks:O	
+mamma liker eple	mamma liker eple	Mamma liker epler.	Mamma:S | liker:V | epler:O	flertall: man liker epler generelt
+mamma liker banan	mamma liker banan	Mamma liker bananer.	Mamma:S | liker:V | bananer:O	flertall: man liker bananer generelt
+mamma liker is	mamma liker is	Mamma liker is.	Mamma:S | liker:V | is:O	
+mamma liker vann	mamma liker vann	Mamma liker vann.	Mamma:S | liker:V | vann:O	
+mamma liker melk	mamma liker melk	Mamma liker melk.	Mamma:S | liker:V | melk:O	
+mamma liker ball	mamma liker ball	Mamma liker baller.	Mamma:S | liker:V | baller:O	flertall: man liker baller generelt
+mamma liker bok	mamma liker bok	Mamma liker bøker.	Mamma:S | liker:V | bøker:O	flertall: man liker bøker generelt
+mamma ikke	mamma ikke	Mamma vil ikke.	Mamma:S | vil:M | ikke:A	
+mamma ikke spise	mamma ikke spise	Mamma vil ikke spise.	Mamma:S | vil:M | ikke:A | spise:V	
+mamma ikke drikke-v	mamma ikke drikke	Mamma vil ikke drikke.	Mamma:S | vil:M | ikke:A | drikke:V	
+mamma ikke leke-v	mamma ikke leke	Mamma vil ikke leke.	Mamma:S | vil:M | ikke:A | leke:V	
+mamma ikke sove	mamma ikke sove	Mamma vil ikke sove.	Mamma:S | vil:M | ikke:A | sove:V	
+mamma ikke ga	mamma ikke gå	Mamma vil ikke gå.	Mamma:S | vil:M | ikke:A | gå:V	
+mamma ikke se	mamma ikke se	Mamma vil ikke se.	Mamma:S | vil:M | ikke:A | se:V	
+mamma hjelp	mamma hjelp	Mamma trenger hjelp.	Mamma:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
+mamma hjelp apne	mamma hjelp åpne	Mamma trenger hjelp til å åpne.	Mamma:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+mamma hjelp ga	mamma hjelp gå	Mamma trenger hjelp til å gå.	Mamma:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+mamma hjelp vaske-hender	mamma hjelp vaske hender	Mamma trenger hjelp til å vaske hendene.	Mamma:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+mamma hjelp pusse-tenner	mamma hjelp pusse tenner	Mamma trenger hjelp til å pusse tennene.	Mamma:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+mamma hjelp sove	mamma hjelp sove	Mamma trenger hjelp til å sove.	Mamma:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+pappa	pappa	Pappa.	Pappa:S	
+pappa vil-ha	pappa vil ha	Pappa vil ha det.	Pappa:S | vil:M | ha:V | det:O	«det» lagt til: «vil ha» trenger noe å ha
+pappa vil-ha kjeks	pappa vil ha kjeks	Pappa vil ha kjeks.	Pappa:S | vil:M | ha:V | kjeks:O	
+pappa vil-ha eple	pappa vil ha eple	Pappa vil ha et eple.	Pappa:S | vil:M | ha:V | et eple:O	«et»: eple er intetkjønn (et eple)
+pappa vil-ha banan	pappa vil ha banan	Pappa vil ha en banan.	Pappa:S | vil:M | ha:V | en banan:O	«en»: banan er hankjønn (en banan)
+pappa vil-ha is	pappa vil ha is	Pappa vil ha is.	Pappa:S | vil:M | ha:V | is:O	
+pappa vil-ha vann	pappa vil ha vann	Pappa vil ha vann.	Pappa:S | vil:M | ha:V | vann:O	
+pappa vil-ha melk	pappa vil ha melk	Pappa vil ha melk.	Pappa:S | vil:M | ha:V | melk:O	
+pappa vil-ha ball	pappa vil ha ball	Pappa vil ha ballen.	Pappa:S | vil:M | ha:V | ballen:O	bestemt form: en bestemt ball/bok
+pappa vil-ha bok	pappa vil ha bok	Pappa vil ha boka.	Pappa:S | vil:M | ha:V | boka:O	bestemt form: en bestemt ball/bok
+pappa mer	pappa mer	Pappa vil ha mer.	Pappa:S | vil:M | ha:V | mer:O	
+pappa mer kjeks	pappa mer kjeks	Pappa vil ha mer kjeks.	Pappa:S | vil:M | ha:V | mer kjeks:O	
+pappa mer eple	pappa mer eple	Pappa vil ha mer eple.	Pappa:S | vil:M | ha:V | mer eple:O	
+pappa mer banan	pappa mer banan	Pappa vil ha mer banan.	Pappa:S | vil:M | ha:V | mer banan:O	
+pappa mer is	pappa mer is	Pappa vil ha mer is.	Pappa:S | vil:M | ha:V | mer is:O	
+pappa mer vann	pappa mer vann	Pappa vil ha mer vann.	Pappa:S | vil:M | ha:V | mer vann:O	
+pappa mer melk	pappa mer melk	Pappa vil ha mer melk.	Pappa:S | vil:M | ha:V | mer melk:O	
+pappa mer brod	pappa mer brød	Pappa vil ha mer brød.	Pappa:S | vil:M | ha:V | mer brød:O	
+pappa mer saft	pappa mer saft	Pappa vil ha mer saft.	Pappa:S | vil:M | ha:V | mer saft:O	
+pappa spise	pappa spise	Pappa vil spise.	Pappa:S | vil:M | spise:V	
+pappa spise eple	pappa spise eple	Pappa vil spise et eple.	Pappa:S | vil:M | spise:V | et eple:O	«et»: eple er intetkjønn (et eple)
+pappa spise banan	pappa spise banan	Pappa vil spise en banan.	Pappa:S | vil:M | spise:V | en banan:O	«en»: banan er hankjønn (en banan)
+pappa spise brod	pappa spise brød	Pappa vil spise brød.	Pappa:S | vil:M | spise:V | brød:O	
+pappa spise kjeks	pappa spise kjeks	Pappa vil spise kjeks.	Pappa:S | vil:M | spise:V | kjeks:O	
+pappa spise yoghurt	pappa spise yoghurt	Pappa vil spise yoghurt.	Pappa:S | vil:M | spise:V | yoghurt:O	
+pappa spise pasta	pappa spise pasta	Pappa vil spise pasta.	Pappa:S | vil:M | spise:V | pasta:O	
+pappa spise ost	pappa spise ost	Pappa vil spise ost.	Pappa:S | vil:M | spise:V | ost:O	
+pappa spise is	pappa spise is	Pappa vil spise is.	Pappa:S | vil:M | spise:V | is:O	
+pappa drikke-v	pappa drikke	Pappa vil drikke.	Pappa:S | vil:M | drikke:V	
+pappa drikke-v vann	pappa drikke vann	Pappa vil drikke vann.	Pappa:S | vil:M | drikke:V | vann:O	
+pappa drikke-v melk	pappa drikke melk	Pappa vil drikke melk.	Pappa:S | vil:M | drikke:V | melk:O	
+pappa drikke-v saft	pappa drikke saft	Pappa vil drikke saft.	Pappa:S | vil:M | drikke:V | saft:O	
+pappa drikke-v juice	pappa drikke juice	Pappa vil drikke juice.	Pappa:S | vil:M | drikke:V | juice:O	
+pappa drikke-v kakao	pappa drikke kakao	Pappa vil drikke kakao.	Pappa:S | vil:M | drikke:V | kakao:O	
+pappa leke-v	pappa leke	Pappa vil leke.	Pappa:S | vil:M | leke:V	
+pappa leke-v ball	pappa leke ball	Pappa vil leke med ballen.	Pappa:S | vil:M | leke:V | med ballen:P	«med» lagt til: man leker med noe
+pappa leke-v klosser	pappa leke klosser	Pappa vil leke med klossene.	Pappa:S | vil:M | leke:V | med klossene:P	«med» lagt til: man leker med noe
+pappa leke-v bil	pappa leke bil	Pappa vil leke med bilen.	Pappa:S | vil:M | leke:V | med bilen:P	«med» lagt til: man leker med noe
+pappa leke-v puslespill	pappa leke puslespill	Pappa vil leke med puslespillet.	Pappa:S | vil:M | leke:V | med puslespillet:P	«med» lagt til: man leker med noe
+pappa leke-v sapebobler	pappa leke såpebobler	Pappa vil leke med såpebobler.	Pappa:S | vil:M | leke:V | med såpebobler:P	«med» lagt til: man leker med noe
+pappa leke-v huske	pappa leke huske	Pappa vil leke på huska.	Pappa:S | vil:M | leke:V | på huska:P	«på» lagt til: man leker på noe
+pappa leke-v sklie	pappa leke sklie	Pappa vil leke på sklia.	Pappa:S | vil:M | leke:V | på sklia:P	«på» lagt til: man leker på noe
+pappa leke-v trampoline	pappa leke trampoline	Pappa vil leke på trampolinen.	Pappa:S | vil:M | leke:V | på trampolinen:P	«på» lagt til: man leker på noe
+pappa liker	pappa liker	Pappa liker det.	Pappa:S | liker:V | det:O	«det» lagt til: «liker» trenger noe å like
+pappa liker kjeks	pappa liker kjeks	Pappa liker kjeks.	Pappa:S | liker:V | kjeks:O	
+pappa liker eple	pappa liker eple	Pappa liker epler.	Pappa:S | liker:V | epler:O	flertall: man liker epler generelt
+pappa liker banan	pappa liker banan	Pappa liker bananer.	Pappa:S | liker:V | bananer:O	flertall: man liker bananer generelt
+pappa liker is	pappa liker is	Pappa liker is.	Pappa:S | liker:V | is:O	
+pappa liker vann	pappa liker vann	Pappa liker vann.	Pappa:S | liker:V | vann:O	
+pappa liker melk	pappa liker melk	Pappa liker melk.	Pappa:S | liker:V | melk:O	
+pappa liker ball	pappa liker ball	Pappa liker baller.	Pappa:S | liker:V | baller:O	flertall: man liker baller generelt
+pappa liker bok	pappa liker bok	Pappa liker bøker.	Pappa:S | liker:V | bøker:O	flertall: man liker bøker generelt
+pappa ikke	pappa ikke	Pappa vil ikke.	Pappa:S | vil:M | ikke:A	
+pappa ikke spise	pappa ikke spise	Pappa vil ikke spise.	Pappa:S | vil:M | ikke:A | spise:V	
+pappa ikke drikke-v	pappa ikke drikke	Pappa vil ikke drikke.	Pappa:S | vil:M | ikke:A | drikke:V	
+pappa ikke leke-v	pappa ikke leke	Pappa vil ikke leke.	Pappa:S | vil:M | ikke:A | leke:V	
+pappa ikke sove	pappa ikke sove	Pappa vil ikke sove.	Pappa:S | vil:M | ikke:A | sove:V	
+pappa ikke ga	pappa ikke gå	Pappa vil ikke gå.	Pappa:S | vil:M | ikke:A | gå:V	
+pappa ikke se	pappa ikke se	Pappa vil ikke se.	Pappa:S | vil:M | ikke:A | se:V	
+pappa hjelp	pappa hjelp	Pappa trenger hjelp.	Pappa:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
+pappa hjelp apne	pappa hjelp åpne	Pappa trenger hjelp til å åpne.	Pappa:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+pappa hjelp ga	pappa hjelp gå	Pappa trenger hjelp til å gå.	Pappa:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+pappa hjelp vaske-hender	pappa hjelp vaske hender	Pappa trenger hjelp til å vaske hendene.	Pappa:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+pappa hjelp pusse-tenner	pappa hjelp pusse tenner	Pappa trenger hjelp til å pusse tennene.	Pappa:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+pappa hjelp sove	pappa hjelp sove	Pappa trenger hjelp til å sove.	Pappa:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+venn	venn	Vennen min.	Vennen min:S	«venn» blir «vennen min» i alle setninger
+venn vil-ha	venn vil ha	Vennen min vil ha det.	Vennen min:S | vil:M | ha:V | det:O	«det» lagt til: «vil ha» trenger noe å ha
+venn vil-ha kjeks	venn vil ha kjeks	Vennen min vil ha kjeks.	Vennen min:S | vil:M | ha:V | kjeks:O	
+venn vil-ha eple	venn vil ha eple	Vennen min vil ha et eple.	Vennen min:S | vil:M | ha:V | et eple:O	«et»: eple er intetkjønn (et eple)
+venn vil-ha banan	venn vil ha banan	Vennen min vil ha en banan.	Vennen min:S | vil:M | ha:V | en banan:O	«en»: banan er hankjønn (en banan)
+venn vil-ha is	venn vil ha is	Vennen min vil ha is.	Vennen min:S | vil:M | ha:V | is:O	
+venn vil-ha vann	venn vil ha vann	Vennen min vil ha vann.	Vennen min:S | vil:M | ha:V | vann:O	
+venn vil-ha melk	venn vil ha melk	Vennen min vil ha melk.	Vennen min:S | vil:M | ha:V | melk:O	
+venn vil-ha ball	venn vil ha ball	Vennen min vil ha ballen.	Vennen min:S | vil:M | ha:V | ballen:O	bestemt form: en bestemt ball/bok
+venn vil-ha bok	venn vil ha bok	Vennen min vil ha boka.	Vennen min:S | vil:M | ha:V | boka:O	bestemt form: en bestemt ball/bok
+venn mer	venn mer	Vennen min vil ha mer.	Vennen min:S | vil:M | ha:V | mer:O	
+venn mer kjeks	venn mer kjeks	Vennen min vil ha mer kjeks.	Vennen min:S | vil:M | ha:V | mer kjeks:O	
+venn mer eple	venn mer eple	Vennen min vil ha mer eple.	Vennen min:S | vil:M | ha:V | mer eple:O	
+venn mer banan	venn mer banan	Vennen min vil ha mer banan.	Vennen min:S | vil:M | ha:V | mer banan:O	
+venn mer is	venn mer is	Vennen min vil ha mer is.	Vennen min:S | vil:M | ha:V | mer is:O	
+venn mer vann	venn mer vann	Vennen min vil ha mer vann.	Vennen min:S | vil:M | ha:V | mer vann:O	
+venn mer melk	venn mer melk	Vennen min vil ha mer melk.	Vennen min:S | vil:M | ha:V | mer melk:O	
+venn mer brod	venn mer brød	Vennen min vil ha mer brød.	Vennen min:S | vil:M | ha:V | mer brød:O	
+venn mer saft	venn mer saft	Vennen min vil ha mer saft.	Vennen min:S | vil:M | ha:V | mer saft:O	
+venn spise	venn spise	Vennen min vil spise.	Vennen min:S | vil:M | spise:V	
+venn spise eple	venn spise eple	Vennen min vil spise et eple.	Vennen min:S | vil:M | spise:V | et eple:O	«et»: eple er intetkjønn (et eple)
+venn spise banan	venn spise banan	Vennen min vil spise en banan.	Vennen min:S | vil:M | spise:V | en banan:O	«en»: banan er hankjønn (en banan)
+venn spise brod	venn spise brød	Vennen min vil spise brød.	Vennen min:S | vil:M | spise:V | brød:O	
+venn spise kjeks	venn spise kjeks	Vennen min vil spise kjeks.	Vennen min:S | vil:M | spise:V | kjeks:O	
+venn spise yoghurt	venn spise yoghurt	Vennen min vil spise yoghurt.	Vennen min:S | vil:M | spise:V | yoghurt:O	
+venn spise pasta	venn spise pasta	Vennen min vil spise pasta.	Vennen min:S | vil:M | spise:V | pasta:O	
+venn spise ost	venn spise ost	Vennen min vil spise ost.	Vennen min:S | vil:M | spise:V | ost:O	
+venn spise is	venn spise is	Vennen min vil spise is.	Vennen min:S | vil:M | spise:V | is:O	
+venn drikke-v	venn drikke	Vennen min vil drikke.	Vennen min:S | vil:M | drikke:V	
+venn drikke-v vann	venn drikke vann	Vennen min vil drikke vann.	Vennen min:S | vil:M | drikke:V | vann:O	
+venn drikke-v melk	venn drikke melk	Vennen min vil drikke melk.	Vennen min:S | vil:M | drikke:V | melk:O	
+venn drikke-v saft	venn drikke saft	Vennen min vil drikke saft.	Vennen min:S | vil:M | drikke:V | saft:O	
+venn drikke-v juice	venn drikke juice	Vennen min vil drikke juice.	Vennen min:S | vil:M | drikke:V | juice:O	
+venn drikke-v kakao	venn drikke kakao	Vennen min vil drikke kakao.	Vennen min:S | vil:M | drikke:V | kakao:O	
+venn leke-v	venn leke	Vennen min vil leke.	Vennen min:S | vil:M | leke:V	
+venn leke-v ball	venn leke ball	Vennen min vil leke med ballen.	Vennen min:S | vil:M | leke:V | med ballen:P	«med» lagt til: man leker med noe
+venn leke-v klosser	venn leke klosser	Vennen min vil leke med klossene.	Vennen min:S | vil:M | leke:V | med klossene:P	«med» lagt til: man leker med noe
+venn leke-v bil	venn leke bil	Vennen min vil leke med bilen.	Vennen min:S | vil:M | leke:V | med bilen:P	«med» lagt til: man leker med noe
+venn leke-v puslespill	venn leke puslespill	Vennen min vil leke med puslespillet.	Vennen min:S | vil:M | leke:V | med puslespillet:P	«med» lagt til: man leker med noe
+venn leke-v sapebobler	venn leke såpebobler	Vennen min vil leke med såpebobler.	Vennen min:S | vil:M | leke:V | med såpebobler:P	«med» lagt til: man leker med noe
+venn leke-v huske	venn leke huske	Vennen min vil leke på huska.	Vennen min:S | vil:M | leke:V | på huska:P	«på» lagt til: man leker på noe
+venn leke-v sklie	venn leke sklie	Vennen min vil leke på sklia.	Vennen min:S | vil:M | leke:V | på sklia:P	«på» lagt til: man leker på noe
+venn leke-v trampoline	venn leke trampoline	Vennen min vil leke på trampolinen.	Vennen min:S | vil:M | leke:V | på trampolinen:P	«på» lagt til: man leker på noe
+venn liker	venn liker	Vennen min liker det.	Vennen min:S | liker:V | det:O	«det» lagt til: «liker» trenger noe å like
+venn liker kjeks	venn liker kjeks	Vennen min liker kjeks.	Vennen min:S | liker:V | kjeks:O	
+venn liker eple	venn liker eple	Vennen min liker epler.	Vennen min:S | liker:V | epler:O	flertall: man liker epler generelt
+venn liker banan	venn liker banan	Vennen min liker bananer.	Vennen min:S | liker:V | bananer:O	flertall: man liker bananer generelt
+venn liker is	venn liker is	Vennen min liker is.	Vennen min:S | liker:V | is:O	
+venn liker vann	venn liker vann	Vennen min liker vann.	Vennen min:S | liker:V | vann:O	
+venn liker melk	venn liker melk	Vennen min liker melk.	Vennen min:S | liker:V | melk:O	
+venn liker ball	venn liker ball	Vennen min liker baller.	Vennen min:S | liker:V | baller:O	flertall: man liker baller generelt
+venn liker bok	venn liker bok	Vennen min liker bøker.	Vennen min:S | liker:V | bøker:O	flertall: man liker bøker generelt
+venn ikke	venn ikke	Vennen min vil ikke.	Vennen min:S | vil:M | ikke:A	
+venn ikke spise	venn ikke spise	Vennen min vil ikke spise.	Vennen min:S | vil:M | ikke:A | spise:V	
+venn ikke drikke-v	venn ikke drikke	Vennen min vil ikke drikke.	Vennen min:S | vil:M | ikke:A | drikke:V	
+venn ikke leke-v	venn ikke leke	Vennen min vil ikke leke.	Vennen min:S | vil:M | ikke:A | leke:V	
+venn ikke sove	venn ikke sove	Vennen min vil ikke sove.	Vennen min:S | vil:M | ikke:A | sove:V	
+venn ikke ga	venn ikke gå	Vennen min vil ikke gå.	Vennen min:S | vil:M | ikke:A | gå:V	
+venn ikke se	venn ikke se	Vennen min vil ikke se.	Vennen min:S | vil:M | ikke:A | se:V	
+venn hjelp	venn hjelp	Vennen min trenger hjelp.	Vennen min:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
+venn hjelp apne	venn hjelp åpne	Vennen min trenger hjelp til å åpne.	Vennen min:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+venn hjelp ga	venn hjelp gå	Vennen min trenger hjelp til å gå.	Vennen min:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+venn hjelp vaske-hender	venn hjelp vaske hender	Vennen min trenger hjelp til å vaske hendene.	Vennen min:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+venn hjelp pusse-tenner	venn hjelp pusse tenner	Vennen min trenger hjelp til å pusse tennene.	Vennen min:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+venn hjelp sove	venn hjelp sove	Vennen min trenger hjelp til å sove.	Vennen min:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+sosken	søsken	Søsknene mine.	Søsknene mine:S	«søsken» blir «søsknene mine» i alle setninger
+sosken vil-ha	søsken vil ha	Søsknene mine vil ha det.	Søsknene mine:S | vil:M | ha:V | det:O	«det» lagt til: «vil ha» trenger noe å ha
+sosken vil-ha kjeks	søsken vil ha kjeks	Søsknene mine vil ha kjeks.	Søsknene mine:S | vil:M | ha:V | kjeks:O	
+sosken vil-ha eple	søsken vil ha eple	Søsknene mine vil ha et eple.	Søsknene mine:S | vil:M | ha:V | et eple:O	«et»: eple er intetkjønn (et eple)
+sosken vil-ha banan	søsken vil ha banan	Søsknene mine vil ha en banan.	Søsknene mine:S | vil:M | ha:V | en banan:O	«en»: banan er hankjønn (en banan)
+sosken vil-ha is	søsken vil ha is	Søsknene mine vil ha is.	Søsknene mine:S | vil:M | ha:V | is:O	
+sosken vil-ha vann	søsken vil ha vann	Søsknene mine vil ha vann.	Søsknene mine:S | vil:M | ha:V | vann:O	
+sosken vil-ha melk	søsken vil ha melk	Søsknene mine vil ha melk.	Søsknene mine:S | vil:M | ha:V | melk:O	
+sosken vil-ha ball	søsken vil ha ball	Søsknene mine vil ha ballen.	Søsknene mine:S | vil:M | ha:V | ballen:O	bestemt form: en bestemt ball/bok
+sosken vil-ha bok	søsken vil ha bok	Søsknene mine vil ha boka.	Søsknene mine:S | vil:M | ha:V | boka:O	bestemt form: en bestemt ball/bok
+sosken mer	søsken mer	Søsknene mine vil ha mer.	Søsknene mine:S | vil:M | ha:V | mer:O	
+sosken mer kjeks	søsken mer kjeks	Søsknene mine vil ha mer kjeks.	Søsknene mine:S | vil:M | ha:V | mer kjeks:O	
+sosken mer eple	søsken mer eple	Søsknene mine vil ha mer eple.	Søsknene mine:S | vil:M | ha:V | mer eple:O	
+sosken mer banan	søsken mer banan	Søsknene mine vil ha mer banan.	Søsknene mine:S | vil:M | ha:V | mer banan:O	
+sosken mer is	søsken mer is	Søsknene mine vil ha mer is.	Søsknene mine:S | vil:M | ha:V | mer is:O	
+sosken mer vann	søsken mer vann	Søsknene mine vil ha mer vann.	Søsknene mine:S | vil:M | ha:V | mer vann:O	
+sosken mer melk	søsken mer melk	Søsknene mine vil ha mer melk.	Søsknene mine:S | vil:M | ha:V | mer melk:O	
+sosken mer brod	søsken mer brød	Søsknene mine vil ha mer brød.	Søsknene mine:S | vil:M | ha:V | mer brød:O	
+sosken mer saft	søsken mer saft	Søsknene mine vil ha mer saft.	Søsknene mine:S | vil:M | ha:V | mer saft:O	
+sosken spise	søsken spise	Søsknene mine vil spise.	Søsknene mine:S | vil:M | spise:V	
+sosken spise eple	søsken spise eple	Søsknene mine vil spise et eple.	Søsknene mine:S | vil:M | spise:V | et eple:O	«et»: eple er intetkjønn (et eple)
+sosken spise banan	søsken spise banan	Søsknene mine vil spise en banan.	Søsknene mine:S | vil:M | spise:V | en banan:O	«en»: banan er hankjønn (en banan)
+sosken spise brod	søsken spise brød	Søsknene mine vil spise brød.	Søsknene mine:S | vil:M | spise:V | brød:O	
+sosken spise kjeks	søsken spise kjeks	Søsknene mine vil spise kjeks.	Søsknene mine:S | vil:M | spise:V | kjeks:O	
+sosken spise yoghurt	søsken spise yoghurt	Søsknene mine vil spise yoghurt.	Søsknene mine:S | vil:M | spise:V | yoghurt:O	
+sosken spise pasta	søsken spise pasta	Søsknene mine vil spise pasta.	Søsknene mine:S | vil:M | spise:V | pasta:O	
+sosken spise ost	søsken spise ost	Søsknene mine vil spise ost.	Søsknene mine:S | vil:M | spise:V | ost:O	
+sosken spise is	søsken spise is	Søsknene mine vil spise is.	Søsknene mine:S | vil:M | spise:V | is:O	
+sosken drikke-v	søsken drikke	Søsknene mine vil drikke.	Søsknene mine:S | vil:M | drikke:V	
+sosken drikke-v vann	søsken drikke vann	Søsknene mine vil drikke vann.	Søsknene mine:S | vil:M | drikke:V | vann:O	
+sosken drikke-v melk	søsken drikke melk	Søsknene mine vil drikke melk.	Søsknene mine:S | vil:M | drikke:V | melk:O	
+sosken drikke-v saft	søsken drikke saft	Søsknene mine vil drikke saft.	Søsknene mine:S | vil:M | drikke:V | saft:O	
+sosken drikke-v juice	søsken drikke juice	Søsknene mine vil drikke juice.	Søsknene mine:S | vil:M | drikke:V | juice:O	
+sosken drikke-v kakao	søsken drikke kakao	Søsknene mine vil drikke kakao.	Søsknene mine:S | vil:M | drikke:V | kakao:O	
+sosken leke-v	søsken leke	Søsknene mine vil leke.	Søsknene mine:S | vil:M | leke:V	
+sosken leke-v ball	søsken leke ball	Søsknene mine vil leke med ballen.	Søsknene mine:S | vil:M | leke:V | med ballen:P	«med» lagt til: man leker med noe
+sosken leke-v klosser	søsken leke klosser	Søsknene mine vil leke med klossene.	Søsknene mine:S | vil:M | leke:V | med klossene:P	«med» lagt til: man leker med noe
+sosken leke-v bil	søsken leke bil	Søsknene mine vil leke med bilen.	Søsknene mine:S | vil:M | leke:V | med bilen:P	«med» lagt til: man leker med noe
+sosken leke-v puslespill	søsken leke puslespill	Søsknene mine vil leke med puslespillet.	Søsknene mine:S | vil:M | leke:V | med puslespillet:P	«med» lagt til: man leker med noe
+sosken leke-v sapebobler	søsken leke såpebobler	Søsknene mine vil leke med såpebobler.	Søsknene mine:S | vil:M | leke:V | med såpebobler:P	«med» lagt til: man leker med noe
+sosken leke-v huske	søsken leke huske	Søsknene mine vil leke på huska.	Søsknene mine:S | vil:M | leke:V | på huska:P	«på» lagt til: man leker på noe
+sosken leke-v sklie	søsken leke sklie	Søsknene mine vil leke på sklia.	Søsknene mine:S | vil:M | leke:V | på sklia:P	«på» lagt til: man leker på noe
+sosken leke-v trampoline	søsken leke trampoline	Søsknene mine vil leke på trampolinen.	Søsknene mine:S | vil:M | leke:V | på trampolinen:P	«på» lagt til: man leker på noe
+sosken liker	søsken liker	Søsknene mine liker det.	Søsknene mine:S | liker:V | det:O	«det» lagt til: «liker» trenger noe å like
+sosken liker kjeks	søsken liker kjeks	Søsknene mine liker kjeks.	Søsknene mine:S | liker:V | kjeks:O	
+sosken liker eple	søsken liker eple	Søsknene mine liker epler.	Søsknene mine:S | liker:V | epler:O	flertall: man liker epler generelt
+sosken liker banan	søsken liker banan	Søsknene mine liker bananer.	Søsknene mine:S | liker:V | bananer:O	flertall: man liker bananer generelt
+sosken liker is	søsken liker is	Søsknene mine liker is.	Søsknene mine:S | liker:V | is:O	
+sosken liker vann	søsken liker vann	Søsknene mine liker vann.	Søsknene mine:S | liker:V | vann:O	
+sosken liker melk	søsken liker melk	Søsknene mine liker melk.	Søsknene mine:S | liker:V | melk:O	
+sosken liker ball	søsken liker ball	Søsknene mine liker baller.	Søsknene mine:S | liker:V | baller:O	flertall: man liker baller generelt
+sosken liker bok	søsken liker bok	Søsknene mine liker bøker.	Søsknene mine:S | liker:V | bøker:O	flertall: man liker bøker generelt
+sosken ikke	søsken ikke	Søsknene mine vil ikke.	Søsknene mine:S | vil:M | ikke:A	
+sosken ikke spise	søsken ikke spise	Søsknene mine vil ikke spise.	Søsknene mine:S | vil:M | ikke:A | spise:V	
+sosken ikke drikke-v	søsken ikke drikke	Søsknene mine vil ikke drikke.	Søsknene mine:S | vil:M | ikke:A | drikke:V	
+sosken ikke leke-v	søsken ikke leke	Søsknene mine vil ikke leke.	Søsknene mine:S | vil:M | ikke:A | leke:V	
+sosken ikke sove	søsken ikke sove	Søsknene mine vil ikke sove.	Søsknene mine:S | vil:M | ikke:A | sove:V	
+sosken ikke ga	søsken ikke gå	Søsknene mine vil ikke gå.	Søsknene mine:S | vil:M | ikke:A | gå:V	
+sosken ikke se	søsken ikke se	Søsknene mine vil ikke se.	Søsknene mine:S | vil:M | ikke:A | se:V	
+sosken hjelp	søsken hjelp	Søsknene mine trenger hjelp.	Søsknene mine:S | trenger:V | hjelp:O	«hjelp» blir «trenger hjelp»: et verb i setningen
+sosken hjelp apne	søsken hjelp åpne	Søsknene mine trenger hjelp til å åpne.	Søsknene mine:S | trenger:V | hjelp:O | til å åpne:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+sosken hjelp ga	søsken hjelp gå	Søsknene mine trenger hjelp til å gå.	Søsknene mine:S | trenger:V | hjelp:O | til å gå:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+sosken hjelp vaske-hender	søsken hjelp vaske hender	Søsknene mine trenger hjelp til å vaske hendene.	Søsknene mine:S | trenger:V | hjelp:O | til å vaske hendene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+sosken hjelp pusse-tenner	søsken hjelp pusse tenner	Søsknene mine trenger hjelp til å pusse tennene.	Søsknene mine:S | trenger:V | hjelp:O | til å pusse tennene:P	«hjelp» blir «trenger hjelp»: et verb i setningen; bestemt form: hendene/tennene
+sosken hjelp sove	søsken hjelp sove	Søsknene mine trenger hjelp til å sove.	Søsknene mine:S | trenger:V | hjelp:O | til å sove:P	«hjelp» blir «trenger hjelp»: et verb i setningen
+ja	ja	Ja.	Ja:I	
+nei	nei	Nei.	Nei:I	
+stopp	stopp	Stopp.	Stopp:I	
+ferdig	ferdig	Ferdig.	Ferdig:I	

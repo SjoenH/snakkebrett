@@ -1,0 +1,223 @@
+<!doctype html>
+<!-- Every sentence the rings can make (data/setninger.tsv), with an analysis of each. Serve the repo root
+     (python3 -m http.server) and open /tools/setninger.html. A tool for adults; not part of the app. -->
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setningene på Ringer</title>
+<style>
+:root { --bg:#F6F4EF; --ink:#222; --line:#D8D3C8; --muted:#6b6658;
+  --S:#FFE680; --M:#C9E7BA; --V:#8FD18A; --O:#FFCC99; --A:#F4A3A3; --P:#A9D3F5; --I:#F7B8D2; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:20px 16px 60px; }
+h1 { font-size:24px; margin:0 0 4px; }
+h2 { font-size:17px; margin:22px 0 8px; }
+p { margin:6px 0; }
+.muted { color:var(--muted); }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+.card ul { margin:4px 0 0; padding-left:18px; }
+.role { display:inline-block; border-radius:6px; padding:1px 7px; margin:1px 2px 1px 0; font-weight:600; }
+.role small { font-weight:500; opacity:.7; margin-left:3px; font-size:11px; }
+.add { outline:2px dashed #333; outline-offset:-2px; }
+.form { box-shadow:inset 0 -3px 0 #333; }
+table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid #eee; }
+th { background:#faf8f3; font-size:13px; position:sticky; top:0; z-index:1; }
+tr.group td { background:#efece4; font-weight:700; }
+.syms { display:flex; gap:4px; flex-wrap:wrap; }
+.sym { display:flex; flex-direction:column; align-items:center; width:54px; font-size:11px; font-weight:700; }
+.sym img { width:40px; height:40px; object-fit:contain; }
+.said { font-size:17px; }
+.an { font-size:13px; }
+.an b { font-weight:600; }
+button.play { border:1px solid var(--line); background:#fff; border-radius:999px; width:36px; height:36px; font-size:15px; cursor:pointer; }
+button.play.on { background:#5668af; color:#fff; }
+.bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:10px 0; position:sticky; top:0; background:var(--bg); padding:8px 0; z-index:2; }
+.bar input, .bar select { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.pat { font-family:ui-monospace,Menlo,monospace; font-size:12.5px; }
+.count { font-variant-numeric:tabular-nums; }
+.note { background:#FFF8D6; border-radius:6px; padding:1px 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Setningene på Ringer</h1>
+  <p class="muted">Alt barnet kan si med ringene, og hva appen sier tilbake. Kilde: <code>data/setninger.tsv</code>. ▶ spiller setningen med den innspilte stemmen.</p>
+
+  <div class="cards">
+    <div class="card"><b>Reglene</b>
+      <ul>
+        <li>Hele setninger som lærer bort setningsbygning: hvem + verb + hva.</li>
+        <li>Valgte ikke barnet hvem, blir det <b>«jeg»</b>: appen er barnets stemme.</li>
+        <li>En valgt person er alltid <b>subjekt</b>: «Mamma vil ha kjeks.»</li>
+        <li>«vil ha» og «liker» alene får <b>«det»</b>. Navn og ja/nei/stopp/ferdig står alene.</li>
+        <li>Stripen og ringene viser barnets egne ord. Bare talen utvides.</li>
+      </ul></div>
+    <div class="card"><b>Rollene</b> (setningsledd)<p id="legend"></p>
+      <p class="muted"><span class="role add" style="background:#fff">stiplet</span> = lagt til av appen,
+        <span class="role form" style="background:#fff">strek under</span> = barnets ord i en annen form.</p></div>
+    <div class="card"><b>Endret i ringene</b> (2026-12-20, før noen barn har brukt dem)
+      <ul>
+        <li><b>mer</b>: «ball» og «bok» byttet med «brød» og «saft». «Mer ball» trenger et nytt verb.</li>
+        <li><b>leke</b>: «bok» byttet med «puslespill». Man leker ikke med en bok.</li>
+        <li><b>hjelp</b>: «gi meg» og «se» byttet med «vaske hender» og «pusse tenner». «Hjelp gi meg» blir ingen setning.</li>
+      </ul></div>
+  </div>
+
+  <h2>Oversikt</h2>
+  <div class="cards">
+    <div class="card"><b>Antall</b><p id="counts"></p></div>
+    <div class="card" style="grid-column:span 2"><b>Setningsmønstre</b><p id="patterns" class="pat"></p></div>
+  </div>
+
+  <h2>Alle setningene</h2>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Søk, f.eks. «mamma» eller «med»" size="30">
+    <select id="grp"><option value="">Alle</option></select>
+    <label><input type="checkbox" id="onlyNotes"> Bare med merknad</label>
+    <span id="shown" class="muted"></span>
+  </div>
+  <table>
+    <thead><tr><th></th><th>Barnet trykker</th><th>Appen sier</th><th>Analyse</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<script type="module">
+const ROLE = { S: "subjekt", M: "modalverb", V: "verb", O: "objekt", A: "adverb", P: "preposisjonsledd", I: "interjeksjon" };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = (t) => String(t).toLowerCase().replace(/[.,:;!?«»"()]/g, " ").replace(/\s+/g, " ").trim();
+const fold = (t) => t.replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a");
+
+const [tsv, std, ring, clips] = await Promise.all([
+  fetch("../data/setninger.tsv").then((r) => r.text()),
+  fetch("../data/standard.json").then((r) => r.json()),
+  fetch("../data/ringer.json").then((r) => r.json()),
+  fetch("../data/lyd.json").then((r) => r.json()),
+]);
+const S = std.symbols;
+const rows = tsv.split("\n").filter((l) => l && !l.startsWith("#")).slice(1).map((l) => {
+  const [ord, barnet, sier, struktur, merknad] = l.split("\t");
+  const ids = ord.split(" ");
+  const parts = struktur.split(" | ").map((p) => { const i = p.lastIndexOf(":"); return { text: p.slice(0, i), role: p.slice(i + 1) }; });
+  const middle = ring.r1.includes(ids[0]) ? ids[1] : ids[0]; // the word from the middle ring, if any
+  const group = ring.hjorner.includes(ids[0]) ? "hjorner" : middle && ring.r2.includes(middle) ? middle : "alene";
+  return { ids, barnet, sier, parts, merknad, group };
+});
+
+// What the app changed: a word the child didn't pick is «lagt til»; the child's word in another form is «ny form».
+function analyse(r) {
+  const own = norm(r.barnet).split(" ");
+  const left = [...own];
+  const words = [];
+  for (const part of r.parts) {
+    for (const w of norm(part.text).split(" ")) {
+      let kind = "egen";
+      const i = left.indexOf(w);
+      if (i >= 0) left.splice(i, 1);
+      else {
+        const j = left.findIndex((o) => fold(w).startsWith(fold(o).slice(0, 3)) && o.length >= 2);
+        if (j >= 0) { kind = "form"; words.push({ w, kind, from: left[j], role: part.role }); left.splice(j, 1); continue; }
+        kind = "lagt til";
+      }
+      words.push({ w, kind, role: part.role });
+    }
+  }
+  return words;
+}
+
+function saidHtml(r) {
+  const an = analyse(r);
+  let k = 0;
+  return r.parts.map((part) => {
+    const ws = norm(part.text).split(" ");
+    const shown = part.text.split(" ");
+    const inner = ws.map((w, i) => {
+      const a = an[k++];
+      const cls = a.kind === "lagt til" ? "add" : a.kind === "form" ? "form" : "";
+      return `<span class="${cls}" title="${a.kind === "form" ? `av «${esc(a.from)}»` : esc(a.kind)}">${esc(shown[i])}</span>`;
+    }).join(" ");
+    return `<span class="role" style="background:var(--${part.role})">${inner}<small>${part.role}</small></span>`;
+  }).join(" ") + esc(r.sier.slice(-1));
+}
+
+function analysisHtml(r) {
+  const an = analyse(r);
+  const added = an.filter((a) => a.kind === "lagt til").map((a) => `«${a.w}»`);
+  const forms = an.filter((a) => a.kind === "form").map((a) => `«${a.from}» → «${a.w}»`);
+  const out = [`<b>Mønster:</b> <span class="pat">${r.parts.map((p) => p.role).join(" + ")}</span>`];
+  if (added.length) out.push(`<b>Lagt til:</b> ${added.join(", ")}`);
+  if (forms.length) out.push(`<b>Ny form:</b> ${forms.join(", ")}`);
+  if (r.merknad) out.push(`<span class="note">${esc(r.merknad)}</span>`);
+  return out.join("<br>");
+}
+
+// ▶: the recorded voice, longest phrase first, like js/speech.js
+const longest = Math.max(...Object.keys(clips).map((k) => k.split(" ").length));
+function toClips(text) {
+  const w = norm(text).split(" "), out = [];
+  for (let i = 0; i < w.length;) {
+    let hit = null;
+    for (let n = Math.min(longest, w.length - i); n > 0 && !hit; n--) {
+      const key = w.slice(i, i + n).join(" ");
+      if (clips[key]) { hit = "../" + clips[key]; i += n; }
+    }
+    if (!hit) return null;
+    out.push(hit);
+  }
+  return out;
+}
+const player = new Audio();
+let queue = [], playing = null;
+player.addEventListener("ended", () => { const n = queue.shift(); if (n) { player.src = n; player.play(); } else stopMark(); });
+function stopMark() { if (playing) playing.classList.remove("on"); playing = null; }
+function play(btn, text) {
+  stopMark(); player.pause();
+  const list = toClips(text);
+  if (!list) { speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(text), { lang: "nb-NO" })); return; }
+  playing = btn; btn.classList.add("on");
+  queue = list.slice(1); player.src = list[0]; player.play();
+}
+
+// overview
+$("legend").innerHTML = Object.entries(ROLE).map(([k, v]) => `<span class="role" style="background:var(--${k})">${v}<small>${k}</small></span>`).join(" ");
+const byLen = {};
+for (const r of rows) byLen[r.ids.length] = (byLen[r.ids.length] || 0) + 1;
+const withAdd = rows.filter((r) => analyse(r).some((a) => a.kind !== "egen")).length;
+$("counts").innerHTML = `<span class="count">${rows.length}</span> setninger: ` +
+  Object.entries(byLen).map(([n, c]) => `${c} med ${n} ${n === "1" ? "ord" : "ord"}`).join(", ") +
+  `.<br><span class="count">${withAdd}</span> av dem får småord eller en ny form i talen.`;
+const pats = {};
+for (const r of rows) { const p = r.parts.map((x) => x.role).join(" + "); (pats[p] ||= []).push(r.sier); }
+$("patterns").innerHTML = Object.entries(pats).sort((a, b) => b[1].length - a[1].length)
+  .map(([p, list]) => `<span class="count">${String(list.length).padStart(3, " ")}</span>  ${esc(p)}  <span class="muted">· ${esc(list[0])}</span>`).join("<br>");
+
+// table
+const GROUPS = { "vil-ha": "vil ha", mer: "mer", spise: "spise", "drikke-v": "drikke", "leke-v": "leke", liker: "liker", ikke: "ikke", hjelp: "hjelp", alene: "bare hvem", hjorner: "hjørnene" };
+const ORDER = Object.keys(GROUPS);
+$("grp").innerHTML += Object.entries(GROUPS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+function render() {
+  const q = norm($("q").value), g = $("grp").value, notes = $("onlyNotes").checked;
+  const list = rows.filter((r) => (!g || r.group === g) && (!notes || r.merknad) &&
+    (!q || norm(r.barnet + " " + r.sier + " " + r.merknad).includes(q)))
+    .sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group)); // stable: people stay in ring order
+  $("shown").textContent = `${list.length} av ${rows.length}`;
+  let last = null, html = "";
+  for (const r of list) {
+    if (r.group !== last) { last = r.group; html += `<tr class="group"><td colspan="4">${esc(GROUPS[r.group])}</td></tr>`; }
+    const syms = r.ids.map((id) => `<span class="sym"><img src="../${esc(S[id].img)}" alt="">${esc(S[id].label)}</span>`).join("");
+    html += `<tr><td><button class="play" type="button" data-say="${esc(r.sier)}" aria-label="Spill «${esc(r.sier)}»">▶</button></td>
+      <td><div class="syms">${syms}</div></td><td class="said">${saidHtml(r)}</td><td class="an">${analysisHtml(r)}</td></tr>`;
+  }
+  $("rows").innerHTML = html;
+}
+$("rows").addEventListener("click", (e) => { const b = e.target.closest("button.play"); if (b) play(b, b.dataset.say); });
+for (const id of ["q", "grp", "onlyNotes"]) $(id).addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
